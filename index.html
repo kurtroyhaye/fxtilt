@@ -109,7 +109,7 @@ td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 <header><div class="wrap bar">
   <a class="brand" href="#overview"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="11" width="24" height="4" rx="2" fill="currentColor" opacity=".25"/><path d="M13 4l5 7H8z" fill="#ff4f00"/><circle cx="13" cy="13" r="3" fill="currentColor"/></svg>FX Tilt</a>
   <span class="asof" id="asof">Loading...</span>
-  <nav id="nav"><a href="#overview">Overview</a><a href="#pairs">Pairs</a><a href="#ccy-usd" data-k="ccy">Currencies</a><a href="#indices" data-k="idx">Indices</a><a href="#calendar">Calendar</a><a href="#briefing">Briefing</a><a href="#method">Method</a></nav>
+  <nav id="nav"><a href="#overview">Overview</a><a href="#pairs">Pairs</a><a href="#rates">Rates &amp; inflation</a><a href="#ccy-usd" data-k="ccy">Currencies</a><a href="#indices" data-k="idx">Indices</a><a href="#calendar">Calendar</a><a href="#briefing">Briefing</a><a href="#method">Method</a></nav>
 </div></header>
 <main class="wrap" id="main">
 
@@ -135,6 +135,13 @@ td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
   </div>
   <div class="panel scroll"><table><thead><tr><th>Pair</th><th>Call</th><th class="num">Gap</th><th style="min-width:110px">Bearish to bullish</th><th class="num why-col">Rate</th><th class="why-col">Main driver</th><th>Watch</th></tr></thead><tbody id="pairBody"></tbody></table></div>
   <p class="note" id="pxNote"></p>
+</section>
+
+<section data-v="rates">
+  <h1 id="rtTitle">Interest rates and inflation</h1>
+  <p class="lede">Every central bank's policy rate, its last move, and the inflation figures it watches. The real rate is the policy rate minus that inflation measure: the higher it is, the more a currency pays to hold. Pulled from official sources each day.</p>
+  <div class="panel scroll"><table id="rtTable"><thead><tr><th>Currency</th><th>Central bank</th><th class="num">Policy rate</th><th>Last move</th><th class="num">Headline CPI</th><th class="num">Watched measure</th><th class="num">Target</th><th class="num">Real rate</th><th>Next decision</th></tr></thead><tbody id="rtBody"></tbody></table></div>
+  <p class="note">Headline CPI from the BIS, with Australia's monthly figure from the RBA. The watched measure is the inflation gauge each central bank focuses on: core CPI or HICP, CPI-trim and CPI-median for Canada, trimmed mean for Australia, CPIF for Sweden, CPI-ATE for Norway. New Zealand has no monthly core measure, so its headline is used. Policy rates are from the BIS, dated when each change took effect.</p>
 </section>
 
 <section data-v="ccy"><div class="tabs" id="ctabs"></div><div id="cview"></div></section>
@@ -175,7 +182,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('fxtilt-'+k));localStorage.setItem('fxtilt-'+k,JSON.stringify(v))}catch(e){return null}};
 const sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
 const col=l=>l>0?'var(--bull)':l<0?'var(--bear)':'var(--mute)';
-const fmtD=(iso,o)=>new Date(iso+'T12:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',...o});
+const fmtD=(iso,o)=>{const t=new Date(iso+'T12:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',...o});return t.replace('Sept','Sep')};
 let D=null,L={},watch=store('watch')||['EUR/USD','USD/JPY','AUD/NZD'],pf='all';
 const tagBy=by=>by==='AI'?'<span class="tag">AI</span>':by==='you'?'<span class="tag">set by you</span>':'';
 
@@ -248,6 +255,13 @@ function idxView(k){
   <div class="panel"><h2>All five indices</h2><ul class="rows">${keys.map(x=>{const i=D.indices[x];return `<li><span class="pair"><a href="#idx-${x.toLowerCase()}">${esc(x)}</a></span><span class="why">${esc(i.name)}, score ${sg(i.score)}</span><span class="pill b${i.bias}">${L[i.bias]}</span></li>`}).join('')}</ul>
   <p class="note">Stocks read rates the other way round from currencies: a central bank leaning to hike helps its currency but weighs on its stock market. The Russell 2000 is weighted most to rates and growth; the Japan 225 is weighted most to the yen.</p></div></div>`;
 }
+function rates(){
+  const C=D.currencies,ord=[...D.order].sort((a,b)=>(C[b].facts?.rate??-9)-(C[a].facts?.rate??-9));
+  const top=ord[0],bot=ord[ord.length-1];
+  $('rtTitle').textContent=`${top} pays the most at ${C[top].facts.rateLabel}, ${bot} the least at ${C[bot].facts.rateLabel}`;
+  $('rtBody').innerHTML=ord.map(c=>{const f=C[c].facts||{},ch=f.rateChange,mv=ch?`${ch.to>ch.from?'Raised':'Cut'} ${Math.round(Math.abs(ch.to-ch.from)*100)}bp, ${fmtD(ch.date,{day:'numeric',month:'short',year:'numeric'})}`:'\u2013',rl=f.real==null?0:f.real>=1?2:f.real>=0.4?1:f.real>-0.4?0:f.real>-0.9?-1:-2;
+    return `<tr><td class="pair"><a href="#ccy-${c.toLowerCase()}">${esc(c)}</a></td><td>${esc(C[c].cbShort||C[c].cb)}</td><td class="num"><b>${esc(f.rateLabel)}</b></td><td class="reason" style="white-space:nowrap">${esc(mv)}</td><td class="num">${f.head!=null?esc(f.head)+'%':'\u2013'}<div class="why">${esc(f.headPeriod||'')}</div></td><td class="num">${f.core!=null?esc(f.core)+'%':'\u2013'}<div class="why">${esc(f.coreLabel||'')}, ${esc(f.corePeriod||'')}</div></td><td class="num">${esc(f.targetLabel||'')}</td><td class="num"><b class="b${rl}">${f.real!=null?sg(f.real)+'%':'\u2013'}</b></td><td class="reason" style="white-space:nowrap">${esc((C[c].next||'').replace(/^.*decision /,''))}</td></tr>`}).join('');
+}
 function calendar(){
   $('cal').innerHTML=D.calendar.length?D.calendar.map(e=>`<li><div class="d">${fmtD(e[0],{day:'numeric',month:'short'})}<small>${fmtD(e[0],{weekday:'long'})}</small></div><div class="c">${esc(e[1])}</div><div class="t"><b>${esc(e[2])}</b><div class="reason">${esc(e[3])}</div></div></li>`).join(''):'<li class="reason">No events loaded.</li>';
 }
@@ -269,7 +283,7 @@ function method(){
   $('mf').innerHTML=D.factors.map(f=>`<tr><td><b>${esc(f.n)}</b></td><td class="reason">${esc(f.d)}</td><td>${f.how==='AI'?'AI':'Formula'}</td><td class="num">${f.w}</td></tr>`).join('');
   $('mi').innerHTML=D.indexFactors.map(f=>`<tr><td><b>${esc(f.n)}</b></td><td class="reason">${esc(f.d)}</td><td>${f.how==='AI'?'AI':'Formula'}</td></tr>`).join('');
   const s=D.status||{},fd=s.feeds;
-  $('runStatus').innerHTML=`<p>Last run ${esc(new Date(D.updated).toUTCString())}.</p><ul>${[['AI judgement',s.ai],['US data (FRED)',s.fred],['ECB data',s.ecb],['Bank of Canada data',s.boc],['FX rates',s.fx],['Index prices',s.indexPrices],['News feeds',fd?`${fd.ok.length} working, ${fd.items} recent headlines${fd.failed.length?'. Not reachable: '+fd.failed.join(', '):''}`:null],['Mode',s.mode]].filter(r=>r[1]).map(r=>`<li>${esc(r[0])}: ${esc(r[1])}</li>`).join('')}</ul>`;
+  $('runStatus').innerHTML=`<p>Last run ${esc(new Date(D.updated).toUTCString())}.</p><ul>${[['AI judgement',s.ai],['Central bank statements',s.statements],...Object.entries(s.sources||{}),['FX rates',s.fx],['News feeds',fd?`${fd.ok.length} working, ${fd.items} recent headlines${fd.failed.length?'. Not reachable: '+fd.failed.join(', '):''}`:null],['Mode',s.mode]].filter(r=>r[1]).map(r=>`<li>${esc(r[0])}: ${esc(r[1])}</li>`).join('')}</ul>`;
   $('srcs').innerHTML=D.sources.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('');
 }
 function route(){
@@ -279,7 +293,7 @@ function route(){
   if(!document.querySelector(`section[data-v="${v}"]`))v='overview';
   document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',(a.dataset.k||a.getAttribute('href').slice(1))===v));
-  ({overview,pairs:pairTable,calendar,briefing,method})[v]?.();if(v==='ccy')ccyView(c);if(v==='idx')idxView(c);
+  ({overview,pairs:pairTable,rates,calendar,briefing,method})[v]?.();if(v==='ccy')ccyView(c);if(v==='idx')idxView(c);
   window.scrollTo(0,0);
 }
 fetch('data/scores.json?t='+Date.now()).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{

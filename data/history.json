@@ -1,6 +1,78 @@
 [
  {
   "date": "2026-11-28",
+  "asset": "EUR",
+  "what": "bias",
+  "from": "Neutral",
+  "to": "Bullish",
+  "why": "Score +9 to +16"
+ },
+ {
+  "date": "2026-11-28",
+  "asset": "EUR/USD",
+  "what": "call",
+  "from": "Strong bearish",
+  "to": "Bearish",
+  "why": "Gap -50 to -39"
+ },
+ {
+  "date": "2026-11-28",
+  "asset": "EUR/CHF",
+  "what": "call",
+  "from": "Neutral",
+  "to": "Bullish",
+  "why": "Gap +5 to +19"
+ },
+ {
+  "date": "2026-11-28",
+  "asset": "EUR/JPY",
+  "what": "call",
+  "from": "Neutral",
+  "to": "Bullish",
+  "why": "Gap +13 to +23"
+ },
+ {
+  "date": "2026-11-28",
+  "asset": "GBP/AUD",
+  "what": "call",
+  "from": "Strong bullish",
+  "to": "Bullish",
+  "why": "Gap +46 to +36"
+ },
+ {
+  "date": "2026-11-28",
+  "asset": "AUD/NOK",
+  "what": "call",
+  "from": "Bearish",
+  "to": "Neutral",
+  "why": "Gap -20 to -12"
+ },
+ {
+  "date": "2026-11-28",
+  "asset": "AUD/SEK",
+  "what": "call",
+  "from": "Bearish",
+  "to": "Neutral",
+  "why": "Gap -16 to -9"
+ },
+ {
+  "date": "2026-11-28",
+  "asset": "NZD/NOK",
+  "what": "call",
+  "from": "Strong bearish",
+  "to": "Bearish",
+  "why": "Gap -41 to -31"
+ },
+ {
+  "date": "2026-11-28",
+  "asset": "NZD/JPY",
+  "what": "call",
+  "from": "Bearish",
+  "to": "Neutral",
+  "why": "Gap -26 to -14"
+ },
+ {
+  "date": "2026-11-28",
   "asset": "USD",
   "what": "rate",
   "from": 3.88,

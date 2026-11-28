@@ -540,7 +540,8 @@
     "earn": 1.5,
     "risk": 1,
     "fx": 0.5,
-    "surp": 0.75
+    "surp": 0.75,
+    "cot": 0.5
    },
    "judge": {
     "earn": {
@@ -551,7 +552,9 @@
      "score": 0,
      "reason": "Midterms are over; the Middle East energy shock stays in the background."
     }
-   }
+   },
+   "kind": "index",
+   "cot": "209742"
   },
   "ES": {
    "name": "S&P 500",
@@ -565,7 +568,8 @@
     "earn": 1.25,
     "risk": 1,
     "fx": 0.5,
-    "surp": 0.75
+    "surp": 0.75,
+    "cot": 0.5
    },
    "judge": {
     "earn": {
@@ -576,7 +580,9 @@
      "score": 0,
      "reason": "Midterms are over; the Middle East energy shock stays in the background."
     }
-   }
+   },
+   "kind": "index",
+   "cot": "13874A"
   },
   "RTY": {
    "name": "Russell 2000",
@@ -590,7 +596,8 @@
     "earn": 0.75,
     "risk": 1,
     "fx": 0.25,
-    "surp": 0.75
+    "surp": 0.75,
+    "cot": 0.5
    },
    "judge": {
     "earn": {
@@ -600,6 +607,35 @@
     "risk": {
      "score": 0,
      "reason": "Mostly domestic businesses, so less exposed to world events than the big indices."
+    }
+   },
+   "kind": "index",
+   "cot": "239742"
+  },
+  "US30": {
+   "name": "Dow Jones 30",
+   "contract": "YM futures",
+   "home": "USD",
+   "kind": "index",
+   "cot": "124603",
+   "w": {
+    "rates": 1.25,
+    "grow": 1,
+    "infl": 0.75,
+    "earn": 1.25,
+    "risk": 1,
+    "fx": 0.5,
+    "surp": 0.75,
+    "cot": 0.5
+   },
+   "judge": {
+    "earn": {
+     "score": 0,
+     "reason": "Blue-chip earnings track strong US growth, but higher rates weigh on valuations."
+    },
+    "risk": {
+     "score": 0,
+     "reason": "Less exposed to the tech sell-off than the Nasdaq; the Middle East energy shock stays in the background."
     }
    }
   },
@@ -615,7 +651,8 @@
     "earn": 1,
     "risk": 1.25,
     "fx": 0.75,
-    "surp": 0.75
+    "surp": 0.75,
+    "cot": 0.5
    },
    "judge": {
     "earn": {
@@ -626,7 +663,8 @@
      "score": -1,
      "reason": "Europe imports most of its energy, so the Middle East shock squeezes company margins."
     }
-   }
+   },
+   "kind": "index"
   },
   "JP225": {
    "name": "Japan 225 (Nikkei)",
@@ -640,7 +678,8 @@
     "earn": 1,
     "risk": 1,
     "fx": 1.5,
-    "surp": 0.75
+    "surp": 0.75,
+    "cot": 0.5
    },
    "judge": {
     "earn": {
@@ -651,8 +690,202 @@
      "score": -1,
      "reason": "Japan imports its energy, and yen intervention risk near 157 per dollar can jolt exporters."
     }
+   },
+   "kind": "index",
+   "cot": "240743"
+  },
+  "XAUUSD": {
+   "name": "Gold",
+   "contract": "XAUUSD / GC futures",
+   "home": "USD",
+   "kind": "metal",
+   "cot": "088691",
+   "w": {
+    "rates": 1.25,
+    "real": 1.25,
+    "usd": 1,
+    "hedge": 0.5,
+    "demand": 1,
+    "risk": 1,
+    "cot": 0.5
+   },
+   "judge": {
+    "demand": {
+     "score": 1,
+     "reason": "Central bank buying and 211 tonnes of ETF inflows in Q3 support demand, though Poland may have paused purchases."
+    },
+    "risk": {
+     "score": 0,
+     "reason": "Middle East tension adds haven demand, but higher oil feeds inflation fears and rate-hike bets that weigh on gold."
+    }
+   }
+  },
+  "XAGUSD": {
+   "name": "Silver",
+   "contract": "XAGUSD / SI futures",
+   "home": "USD",
+   "kind": "metal",
+   "cot": "084691",
+   "w": {
+    "rates": 1,
+    "real": 1,
+    "usd": 1,
+    "hedge": 0.5,
+    "demand": 1.25,
+    "risk": 0.75,
+    "cot": 0.5
+   },
+   "judge": {
+    "demand": {
+     "score": -1,
+     "reason": "Metals Focus expects global silver demand to fall 5% in 2026 on weaker jewellery and solar use."
+    },
+    "risk": {
+     "score": 0,
+     "reason": "Moves with gold on haven demand, but also with factory demand, which the tech sell-off has hurt."
+    }
+   }
+  },
+  "BTCUSD": {
+   "name": "Bitcoin",
+   "contract": "BTCUSD / CME BTC futures",
+   "home": "USD",
+   "kind": "crypto",
+   "cot": "133741",
+   "w": {
+    "rates": 1.25,
+    "real": 0.75,
+    "usd": 0.75,
+    "hedge": 0.25,
+    "demand": 1.25,
+    "risk": 1.25,
+    "cot": 0.5
+   },
+   "judge": {
+    "demand": {
+     "score": -1,
+     "reason": "US spot Bitcoin ETFs had net outflows for 2026 through 5 Nov, with a five-day outflow run to 11 Nov."
+    },
+    "risk": {
+     "score": -1,
+     "reason": "Bitcoin trades with risk appetite, and the tech sell-off (Nvidia down $1.9tn since early October) has hit it."
+    }
    }
   }
  },
- "started": "2026-11-28"
+ "started": "2026-11-28",
+ "cot": {
+  "c:NZD": {
+   "date": "2026-11-17",
+   "net": -63245,
+   "chg": -7879,
+   "pct": 1,
+   "weeks": 156
+  },
+  "m:US30": {
+   "date": "2026-11-17",
+   "net": 4428,
+   "chg": -3993,
+   "pct": 47,
+   "weeks": 156
+  },
+  "m:BTCUSD": {
+   "date": "2026-11-17",
+   "net": 1528,
+   "chg": -847,
+   "pct": 78,
+   "weeks": 156
+  },
+  "m:NQ": {
+   "date": "2026-11-17",
+   "net": 4305,
+   "chg": -24826,
+   "pct": 19,
+   "weeks": 156
+  },
+  "c:AUD": {
+   "date": "2026-11-17",
+   "net": -182060,
+   "chg": -30307,
+   "pct": 0,
+   "weeks": 156
+  },
+  "m:RTY": {
+   "date": "2026-11-17",
+   "net": -15704,
+   "chg": -9949,
+   "pct": 61,
+   "weeks": 156
+  },
+  "m:JP225": {
+   "date": "2026-11-17",
+   "net": 2632,
+   "chg": 947,
+   "pct": 22,
+   "weeks": 156
+  },
+  "c:USD": {
+   "date": "2026-11-17",
+   "net": 13345,
+   "chg": -468,
+   "pct": 77,
+   "weeks": 156
+  },
+  "c:EUR": {
+   "date": "2026-11-17",
+   "net": -142710,
+   "chg": -6314,
+   "pct": 1,
+   "weeks": 156
+  },
+  "c:GBP": {
+   "date": "2026-11-17",
+   "net": -32304,
+   "chg": 10912,
+   "pct": 34,
+   "weeks": 156
+  },
+  "c:JPY": {
+   "date": "2026-11-17",
+   "net": 116317,
+   "chg": -6796,
+   "pct": 87,
+   "weeks": 156
+  },
+  "c:CAD": {
+   "date": "2026-11-17",
+   "net": -45048,
+   "chg": -12456,
+   "pct": 78,
+   "weeks": 156
+  },
+  "c:CHF": {
+   "date": "2026-11-17",
+   "net": -8281,
+   "chg": 872,
+   "pct": 94,
+   "weeks": 156
+  },
+  "m:ES": {
+   "date": "2026-11-17",
+   "net": -93966,
+   "chg": 44668,
+   "pct": 50,
+   "weeks": 156
+  },
+  "m:XAUUSD": {
+   "date": "2026-11-17",
+   "net": 166132,
+   "chg": -23975,
+   "pct": 15,
+   "weeks": 156
+  },
+  "m:XAGUSD": {
+   "date": "2026-11-17",
+   "net": 18291,
+   "chg": -1073,
+   "pct": 3,
+   "weeks": 156
+  }
+ }
 }

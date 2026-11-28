@@ -69,22 +69,21 @@ const IKEYS = {
 const GLOBAL = ['middle east', 'iran', 'oil', 'crude', 'energy', 'war', 'tariff', 'geopolit', 'risk', 'opec', 'china'];
 
 const FEEDS = [
-  ['Fed', 'https://www.federalreserve.gov/feeds/press_monetary.xml'],
-  ['ECB', 'https://www.ecb.europa.eu/rss/press.html'],
-  ['BoE', 'https://www.bankofengland.co.uk/rss/news'],
-  ['BoC', 'https://www.bankofcanada.ca/content_type/press-releases/feed/'],
-  ['RBA', 'https://www.rba.gov.au/rss/rss-cb-media-releases.xml'],
-  ['BoJ', 'https://www.boj.or.jp/en/rss/whatsnew.xml'],
-  ['SNB', 'https://www.snb.ch/public/en/rss/pressrel'],
-  ['Riksbank', 'https://www.riksbank.se/en-gb/rss/press-releases/'],
-  ['Norges Bank', 'https://www.norges-bank.no/en/rss/press-releases/'],
-  ['RBNZ', 'https://www.rbnz.govt.nz/feeds/news'],
-  ['FXStreet', 'https://www.fxstreet.com/rss/news'],
-  ['investingLive', 'https://investinglive.com/feed/'],
-  ['Action Forex', 'https://www.actionforex.com/feed/'],
-  ['CNBC Economy', 'https://www.cnbc.com/id/20910258/device/rss/rss.html'],
-  ['CNBC Markets', 'https://www.cnbc.com/id/15839069/device/rss/rss.html'],
-  ['BBC Business', 'https://feeds.bbci.co.uk/news/business/rss.xml']
+  ['Fed', 'https://www.federalreserve.gov/feeds/press_monetary.xml', 'USD'],
+  ['Fed speeches', 'https://www.federalreserve.gov/feeds/speeches.xml', 'USD'],
+  ['ECB', 'https://www.ecb.europa.eu/rss/press.html', 'EUR'],
+  ['BoE', 'https://www.bankofengland.co.uk/rss/news', 'GBP'],
+  ['BoE speeches', 'https://www.bankofengland.co.uk/rss/speeches', 'GBP'],
+  ['BoC', 'https://www.bankofcanada.ca/content_type/press-releases/feed/', 'CAD'],
+  ['BoC speeches', 'https://www.bankofcanada.ca/content_type/speeches/feed/', 'CAD'],
+  ['RBA', 'https://www.rba.gov.au/rss/rss-cb-media-releases.xml', 'AUD'],
+  ['BoJ', 'https://www.boj.or.jp/en/rss/whatsnew.xml', 'JPY'],
+  ['SNB', 'https://www.snb.ch/public/en/rss/pressrel', 'CHF'],
+  ['Riksbank', 'https://www.riksbank.se/en-gb/rss/press-releases/', 'SEK'],
+  ['Norges Bank', 'https://www.norges-bank.no/en/rss-feeds/Press-releases---Norges-Bank/', 'NOK'],
+  ['RBNZ', 'https://www.rbnz.govt.nz/feeds/news', 'NZD'],
+  ['investingLive', 'https://investinglive.com/feed/', null],
+  ['Action Forex', 'https://www.actionforex.com/feed/', null]
 ];
 
 async function get(url, opt = {}, ms = 20000) {
@@ -95,7 +94,8 @@ async function get(url, opt = {}, ms = 20000) {
     return r;
   } finally { clearTimeout(t); }
 }
-const mon = d => new Date(d + 'T12:00:00Z').toLocaleString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const mon = d => { const x = new Date(d.slice(0, 10) + 'T12:00:00Z'); return `${MN[x.getUTCMonth()]} ${x.getUTCFullYear()}`; };
 const status = {};
 
 // ---------- official numbers ----------
@@ -114,32 +114,98 @@ function yoy(obs) {
 function setFact(st, c, key, val, period, label) {
   const f = st.currencies[c].facts; if (val == null || Number.isNaN(val)) return;
   if (key === 'unemp' && f.unemp != null && f.unempPeriod !== period) f.unempPrev = f.unemp;
-  if (f[key] !== val || f[key + 'Period'] !== period) st.changes.push({ date: TODAY, asset: c, what: key, from: f[key], to: val, why: `New figure: ${period}` });
-  f[key] = val; if (period) f[key + 'Period'] = period; if (label) f[key + 'Label'] = label;
+  if (f[key] != null && f[key] !== val) st.changes.push({ date: TODAY, asset: c, what: key, from: f[key], to: val, why: `New figure: ${period}` });
+  f[key] = val; if (period) f[key + 'Period'] = period; if (label) f[key + 'Label'] = label; f[key + 'Src'] = 'official';
 }
+function parseCSV(t, sep = ',') {
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (q) { if (ch === '"') { if (t[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"') q = true; else if (ch === sep) { row.push(cur); cur = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && t[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += ch;
+  }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  return rows.filter(r => r.length > 1 || r[0]);
+}
+const csvObjects = (t, sep) => { const r = parseCSV(t.replace(/^﻿/, ''), sep); const h = r[0]; return r.slice(1).map(x => Object.fromEntries(h.map((k, i) => [k, x[i]]))); };
+const BIS = { USD: 'US', EUR: 'XM', GBP: 'GB', JPY: 'JP', CAD: 'CA', AUD: 'AU', NZD: 'NZ', CHF: 'CH', SEK: 'SE', NOK: 'NO' };
+const dmy = d => { const x = new Date(d + 'T12:00:00Z'); return `${x.getUTCDate()} ${MN[x.getUTCMonth()]} ${x.getUTCFullYear()}`; };
+const jstat = async url => { const j = await (await get(url)).json(); const idx = Object.entries(j.dimension.Tid?.category.index || j.dimension.time?.category.index || {}).sort((a, b) => a[1] - b[1]).map(x => x[0]); const vals = Array.isArray(j.value) ? j.value : idx.map((_, i) => j.value[i]); return idx.map((p, i) => ({ p, v: vals[i] })).filter(x => x.v != null); };
+const pmon = p => { const m = p.match(/^(\d{4})M?-?(\d{2})$/); return m ? mon(`${m[1]}-${m[2]}-01`) : p; };
+async function src(name, fn) { try { await fn(); status.sources[name] = 'ok'; } catch (e) { status.sources[name] = 'error: ' + String(e.message).slice(0, 80); } }
+
 async function officialNumbers(st) {
-  // United States via FRED (free key)
-  try {
-    const [u, l] = await Promise.all([fred('DFEDTARU', 5), fred('DFEDTARL', 5)]);
-    if (u[0] && l[0]) setFact(st, 'USD', 'rate', r2((u[0].v + l[0].v) / 2), `as of ${u[0].d}`, `${l[0].v.toFixed(2)} to ${u[0].v.toFixed(2)}%`);
-    const core = yoy(await fred('CPILFESL')); if (core) setFact(st, 'USD', 'core', core.v, mon(core.d));
-    const head = yoy(await fred('CPIAUCSL')); if (head) setFact(st, 'USD', 'head', head.v, mon(head.d));
+  status.sources = {};
+  const A = Object.values(BIS).join('+');
+  const sdmx = { headers: { accept: 'application/vnd.sdmx.data+csv;version=1.0.0' } };
+  // Policy rates for all 10 central banks, with the date and size of the last change (BIS, no key)
+  await src('BIS policy rates (all 10)', async () => {
+    const rows = csvObjects(await (await get(`https://stats.bis.org/api/v1/data/WS_CBPOL/D.${A}/all?lastNObservations=500&detail=dataonly`, sdmx)).text());
+    for (const [c, code] of Object.entries(BIS)) {
+      const ser = rows.filter(r => r.REF_AREA === code && r.OBS_VALUE !== 'NaN' && r.OBS_VALUE !== '').map(r => ({ d: r.TIME_PERIOD, v: +r.OBS_VALUE })).sort((x, y) => x.d.localeCompare(y.d));
+      if (!ser.length) continue;
+      const last = ser[ser.length - 1]; let chg = null;
+      for (let i = ser.length - 1; i > 0; i--) if (ser[i].v !== ser[i - 1].v) { chg = { date: ser[i].d, from: ser[i - 1].v, to: ser[i].v }; break; }
+      const label = c === 'USD' ? `${(last.v - 0.125).toFixed(2)} to ${(last.v + 0.125).toFixed(2)}%` : `${last.v.toFixed(2)}%`;
+      const per = chg ? `${chg.to > chg.from ? 'raised' : 'cut'} ${Math.round(Math.abs(chg.to - chg.from) * 100)}bp, effective ${dmy(chg.date)}` : 'unchanged in the last 500 days';
+      setFact(st, c, 'rate', last.v, per, label);
+      st.currencies[c].facts.rateChange = chg; st.currencies[c].facts.rateAsOf = last.d;
+    }
+  });
+  // Headline inflation for all 10 (BIS, no key)
+  await src('BIS headline inflation (all 10)', async () => {
+    const rows = csvObjects(await (await get(`https://stats.bis.org/api/v1/data/WS_LONG_CPI/M.${A}.771/all?lastNObservations=3&detail=dataonly`, sdmx)).text());
+    for (const [c, code] of Object.entries(BIS)) {
+      const ser = rows.filter(r => r.REF_AREA === code && r.OBS_VALUE && r.OBS_VALUE !== 'NaN').sort((x, y) => x.TIME_PERIOD.localeCompare(y.TIME_PERIOD));
+      const last = ser[ser.length - 1]; if (!last) continue;
+      if (c !== 'AUD') setFact(st, c, 'head', r1(+last.OBS_VALUE), pmon(last.TIME_PERIOD));
+      if (/no core/i.test(st.currencies[c].facts.coreLabel || '')) setFact(st, c, 'core', r1(+last.OBS_VALUE), pmon(last.TIME_PERIOD));
+    }
+  });
+  // The inflation measure each central bank watches
+  await src('US core CPI and jobs (FRED)', async () => {
+    const core = yoy(await fred('CPILFESL')); if (core) setFact(st, 'USD', 'core', core.v, mon(core.d), 'Core CPI');
     const un = await fred('UNRATE', 3); if (un[0]) { const f = st.currencies.USD.facts; const per = mon(un[0].d); if (f.unempPeriod !== per && un[1]) f.unempPrev = un[1].v; setFact(st, 'USD', 'unemp', un[0].v, per); }
-    status.fred = 'ok';
-  } catch (e) { status.fred = 'skipped: ' + e.message; }
-  // Eurozone via the ECB Data Portal (no key)
-  try {
-    const csv = async key => { const t = await (await get(`https://data-api.ecb.europa.eu/service/data/${key}?lastNObservations=1&format=csvdata`)).text(); const rows = t.trim().split(/\r?\n/); const h = rows[0].split(','); const v = rows[rows.length - 1].split(','); return { d: v[h.indexOf('TIME_PERIOD')], v: +v[h.indexOf('OBS_VALUE')] }; };
-    const dfr = await csv('FM/D.U2.EUR.4F.KR.DFR.LEV'); if (!Number.isNaN(dfr.v)) setFact(st, 'EUR', 'rate', dfr.v, `deposit rate, ${dfr.d}`, `${dfr.v.toFixed(2)}%`);
-    const hicp = await csv('ICP/M.U2.N.000000.4.ANR'); if (!Number.isNaN(hicp.v)) setFact(st, 'EUR', 'head', hicp.v, mon(hicp.d + '-01'));
-    status.ecb = 'ok';
-  } catch (e) { status.ecb = 'error: ' + e.message; }
-  // Canada via the Bank of Canada Valet API (no key)
-  try {
-    const j = await (await get('https://www.bankofcanada.ca/valet/observations/V39079/json?recent=1')).json();
-    const o = j.observations?.[0]; if (o?.V39079?.v) { const v = +o.V39079.v; setFact(st, 'CAD', 'rate', v, `as of ${o.d}`, `${v.toFixed(2)}%`); }
-    status.boc = 'ok';
-  } catch (e) { status.boc = 'error: ' + e.message; }
+  });
+  await src('Eurozone core HICP (Eurostat)', async () => {
+    const s = await jstat('https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?geo=EA&coicop18=TOT_X_NRG_FOOD&unit=RCH_A&lastTimePeriod=1&format=JSON&lang=EN');
+    const x = s[s.length - 1]; if (x) setFact(st, 'EUR', 'core', r1(x.v), pmon(x.p), 'Core HICP');
+  });
+  await src('UK core CPI (ONS)', async () => {
+    const j = await (await get('https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/data')).json();
+    const x = j.months?.[j.months.length - 1]; if (x) setFact(st, 'GBP', 'core', +x.value, `${x.month.slice(0, 3)} ${x.year}`, 'Core CPI');
+  });
+  await src('Canada CPI-trim and CPI-median (Bank of Canada)', async () => {
+    const j = await (await get('https://www.bankofcanada.ca/valet/observations/group/CPI_MONTHLY/json?recent=1')).json();
+    const o = j.observations?.[0]; const t = +o?.CPI_TRIM?.v, m = +o?.CPI_MEDIAN?.v;
+    if (o && !Number.isNaN(t) && !Number.isNaN(m)) setFact(st, 'CAD', 'core', r2((t + m) / 2), mon(o.d), 'CPI-trim and CPI-median, average');
+  });
+  await src('Australia trimmed mean (RBA)', async () => {
+    const rows = parseCSV((await (await get('https://www.rba.gov.au/statistics/tables/csv/g1-data.csv')).text()).replace(/^﻿/, ''));
+    const hi = rows.findIndex(r => r[0] === 'Series ID'); const col = rows[hi].indexOf('GCPIOCPMTMYP');
+    const data = rows.slice(hi + 1).filter(r => /^\d{2}\/\d{2}\/\d{4}$/.test(r[0]) && r[col] !== '' && r[col] != null);
+    const x = data[data.length - 1]; if (x) { const [d, m, y] = x[0].split('/'); setFact(st, 'AUD', 'core', +x[col], `quarter to ${mon(`${y}-${m}-01`)}`, 'Trimmed mean CPI'); }
+    const g4 = parseCSV((await (await get('https://www.rba.gov.au/statistics/tables/csv/g4-data.csv')).text()).replace(/^\uFEFF/, ''));
+    const h4 = g4.findIndex(r => r[0] === 'Series ID'); const c4 = g4[h4].indexOf('GCPIAGYPM');
+    const m4 = g4.slice(h4 + 1).filter(r => /^\d{2}\/\d{2}\/\d{4}$/.test(r[0]) && r[c4]); const z = m4[m4.length - 1];
+    if (z) { const [, mm, yy] = z[0].split('/'); setFact(st, 'AUD', 'head', +z[c4], mon(`${yy}-${mm}-01`)); }
+  });
+  await src('Swiss core CPI (SNB)', async () => {
+    const t = (await (await get('https://data.snb.ch/api/cube/plkoprinfla/data/csv/en')).text()).replace(/^﻿/, '');
+    const rows = parseCSV(t, ';').filter(r => r[1] === 'K1' && r[2]); const x = rows[rows.length - 1];
+    if (x) setFact(st, 'CHF', 'core', r1(+x[2]), mon(x[0] + '-01'), 'Core CPI');
+  });
+  await src('Sweden CPIF (Statistics Sweden)', async () => {
+    const s = await jstat('https://statistikdatabasen.scb.se/api/v2/tables/TAB6590/data?lang=en&valueCodes[ContentsCode]=000007ZM&valueCodes[Tid]=top(1)&outputFormat=json-stat2');
+    const x = s[s.length - 1]; if (x) setFact(st, 'SEK', 'core', +x.v, pmon(x.p), 'CPIF');
+  });
+  await src('Norway CPI-ATE (Statistics Norway)', async () => {
+    const s = await jstat('https://data.ssb.no/api/pxwebapi/v2/tables/14706/data?lang=en&valueCodes[KPIavledetSerie]=KPI-JAE&valueCodes[ContentsCode]=Tolvmanedersendring&valueCodes[Tid]=top(1)&outputFormat=json-stat2');
+    const x = s[s.length - 1]; if (x) setFact(st, 'NOK', 'core', +x.v, pmon(x.p), 'CPI-ATE (core)');
+  });
+  status.fred = process.env.FRED_API_KEY ? status.sources['US core CPI and jobs (FRED)'] : 'skipped: no FRED_API_KEY secret';
 }
 
 // ---------- prices (optional) ----------
@@ -149,11 +215,6 @@ async function prices() {
     const j = await (await get('https://api.frankfurter.app/latest?from=USD&to=EUR,GBP,JPY,CAD,AUD,NZD,CHF,SEK,NOK')).json();
     out.fx = { USD: 1, ...j.rates }; out.fxDate = j.date; status.fx = 'ok';
   } catch (e) { status.fx = 'error: ' + e.message; }
-  try {
-    const t = await (await get('https://stooq.com/q/l/?s=%5Endx+%5Espx+%5Edax+%5Enkx+%5Erut&f=sd2c&h&e=csv')).text();
-    for (const line of t.trim().split(/\r?\n/).slice(1)) { const [s, d, c] = line.split(','); if (c && !Number.isNaN(+c)) out.idx[s.toLowerCase()] = { v: +c, d }; }
-    status.indexPrices = Object.keys(out.idx).length ? 'ok' : 'no data';
-  } catch (e) { status.indexPrices = 'error: ' + e.message; }
   return out;
 }
 
@@ -171,8 +232,8 @@ function parseFeed(xml, src) {
 }
 async function headlines() {
   const ok = [], failed = []; let items = [];
-  await Promise.all(FEEDS.map(async ([src, url]) => {
-    try { const its = parseFeed(await (await get(url)).text(), src); if (!its.length) throw new Error('empty'); items.push(...its.slice(0, 40)); ok.push(src); }
+  await Promise.all(FEEDS.map(async ([src, url, cb]) => {
+    try { const its = parseFeed(await (await get(url)).text(), src).map(i => ({ ...i, cb })); if (!its.length) throw new Error('empty'); items.push(...its.slice(0, 40)); ok.push(src); }
     catch (e) { failed.push(`${src} (${e.message})`); }
   }));
   const cutoff = Date.now() - 5 * 864e5;
@@ -187,6 +248,25 @@ function pick(items, words, n = 26) {
   const own = items.filter(hit).slice(0, n - 6);
   const glob = items.filter(i => !own.includes(i) && GLOBAL.some(w => (' ' + i.t.toLowerCase() + ' ').includes(w))).slice(0, 6);
   return [...own, ...glob];
+}
+
+// On a decision day, read the central bank's own statement in full, not just the headline
+const DECISION = /(monetary policy|policy rate|interest rate|bank rate|official cash rate|ocr|cash rate|rate decision|fomc statement|federal open market committee statement|keeps|raises|lowers|cuts|holds|unchanged)/i;
+async function statements(items) {
+  const out = {}; const cutoff = Date.now() - 3 * 864e5;
+  for (const c of Object.keys(BIS)) {
+    const it = items.find(i => i.cb === c && i.l && i.d && +new Date(i.d) >= cutoff && DECISION.test(i.t) && !/speech|minutes|account of|summary of opinions|financial stability|in addition to decisions|other decisions|decisions taken by|appoint|consultation|banknote/i.test(i.t));
+    if (!it) continue;
+    try {
+      let h = await (await get(it.l)).text();
+      h = h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<nav[\s\S]*?<\/nav>|<header[\s\S]*?<\/header>|<footer[\s\S]*?<\/footer>/gi, ' ');
+      const main = h.match(/<main[\s\S]*?<\/main>/i)?.[0] || h.match(/<article[\s\S]*?<\/article>/i)?.[0] || h;
+      const text = clean(main).slice(0, 6000);
+      if (text.length > 400) out[c] = { title: it.t, url: it.l, date: it.d.slice(0, 10), text };
+    } catch (e) { /* the headline is still used */ }
+  }
+  status.statements = Object.keys(out).length ? `read in full: ${Object.entries(out).map(([c, v]) => `${c} (${v.title.slice(0, 60)})`).join('; ')}` : 'no new central bank decisions in the last 3 days';
+  return out;
 }
 
 // ---------- AI ----------
@@ -245,7 +325,7 @@ function applyFacts(st, c, facts, items) {
     st.currencies[c].facts[f.key + 'Src'] = it.l || it.src;
   }
 }
-async function judgeAll(st, items, cal) {
+async function judgeAll(st, items, cal, stmts = {}) {
   if (!process.env.GROQ_API_KEY || OFFLINE) { status.ai = OFFLINE ? 'skipped: offline test' : 'skipped: no GROQ_API_KEY secret'; return; }
   for (const [c, a] of Object.entries(st.currencies)) {
     const its = pick(items, KEYS[c]);
@@ -256,6 +336,7 @@ async function judgeAll(st, items, cal) {
       currentFacts: { policyRate: f.rateLabel, [f.coreLabel]: f.core, headlineCPI: f.head, [f.pmiLabel || 'PMI']: f.pmi, unemployment: f.unemp },
       previous: Object.fromEntries(['dir', 'risk', 'surp'].map(k => [k, { score: a.judge[k].score, reason: a.judge[k].reason }])),
       upcoming: cal.filter(e => e[1] === c && e[0] >= TODAY).slice(0, 3),
+      officialStatement: stmts[c] ? { title: stmts[c].title, date: stmts[c].date, text: stmts[c].text } : undefined,
       headlines: its.map(i => ({ title: i.t, summary: i.s, date: i.d?.slice(0, 10), source: i.src }))
     }) + `
 
@@ -263,13 +344,14 @@ Score three factors for ${c} as integers from -2 to 2:
 - dir: the likely next move of the ${a.cb}. 2 = hike very likely at the next meeting, 1 = leaning to hike, 0 = on hold or balanced, -1 = leaning to cut, -2 = cut very likely at the next meeting.
 - risk: how geopolitics, energy prices, domestic politics and global risk mood affect ${c} right now. 2 = strong support, -2 = strong drag.
 - surp: how recent ${a.country} data compares with forecasts. 2 = clearly beating, -2 = clearly missing.
-Keep the previous score unless the headlines give a clear, specific reason to change it. Each reason is one plain sentence under 200 characters with a concrete fact. "evidence" lists the exact titles of headlines you relied on; leave it empty if nothing changed.
+Keep the previous score unless the headlines or the official statement give a clear, specific reason to change it. If an officialStatement is given, read its forward guidance closely: what it says about future rate moves, the vote, and the balance of risks. Each reason is one plain sentence under 200 characters with a concrete fact. "evidence" lists the exact titles of headlines you relied on (the official statement's title counts as a headline); leave it empty if nothing changed.
 Also list new official ${a.country} figures only if a headline states the exact number: key is one of rate (the ${a.cbShort} policy rate), core (${f.coreLabel}, annual %), head (headline CPI, annual %), unemp (unemployment rate %), pmi (${f.pmiLabel || 'composite PMI'}), gdp. Copy the headline title exactly.
 Reply as {"dir":{"score":0,"reason":"","evidence":[]},"risk":{"score":0,"reason":"","evidence":[]},"surp":{"score":0,"reason":"","evidence":[]},"facts":[{"key":"","value":0,"period":"","headline":""}]}`;
     const out = await ask(prompt);
     if (out) {
-      const step = meetingToday(cal, c) ? 2 : 1;
-      for (const k of ['dir', 'risk', 'surp']) a.judge[k] = applyJudge(c, k, a.judge[k], out[k], its, k === 'dir' ? step : 1, st.changes);
+      const step = meetingToday(cal, c) || stmts[c] ? 2 : 1;
+      const pool = stmts[c] ? [{ t: stmts[c].title, s: '', l: stmts[c].url, src: a.cbShort + ' statement' }, ...its] : its;
+      for (const k of ['dir', 'risk', 'surp']) a.judge[k] = applyJudge(c, k, a.judge[k], out[k], pool, k === 'dir' ? step : 1, st.changes);
       applyFacts(st, c, out.facts, its);
     }
     await sleep(9000); // stay well inside the free tier's per-minute limits
@@ -331,7 +413,7 @@ function scoreAll(st, ovr, px, cal, base) {
     const score = Math.round(factors.reduce((s, x, i) => s + x.score * F[i].w, 0) / (2 * wt) * 100);
     const fa = a.facts;
     const key = [['Policy rate', fa.rateLabel, fa.ratePeriod], [fa.coreLabel, fa.core != null ? fa.core + '%' : null, fa.corePeriod], ['Headline CPI', fa.head != null ? fa.head + '%' : null, fa.headPeriod], [fa.pmiLabel, fa.pmi, fa.pmiPeriod], ['GDP', fa.gdpLabel, fa.gdpPeriod], ['Unemployment', fa.unemp != null ? fa.unemp + '%' : null, fa.unempPeriod]].filter(r => r[0] && r[1] != null);
-    cur[c] = { name: a.name, cb: a.cb, country: a.country, next: a.next, score, bias: lvl(score, 45, 15), factors, keyData: key, price: px.fx && c !== 'USD' ? { perUSD: px.fx[c], date: px.fxDate } : null };
+    cur[c] = { name: a.name, cb: a.cb, cbShort: a.cbShort, country: a.country, next: a.next, facts: { rate: fa.rate, rateLabel: fa.rateLabel, ratePeriod: fa.ratePeriod, rateChange: fa.rateChange || null, head: fa.head, headPeriod: fa.headPeriod, core: fa.core, coreLabel: fa.coreLabel, corePeriod: fa.corePeriod, target: fa.target, targetLabel: fa.targetLabel, real: fa.rate != null && fa.core != null ? r1(fa.rate - fa.core) : null }, score, bias: lvl(score, 45, 15), factors, keyData: key, price: px.fx && c !== 'USD' ? { perUSD: px.fx[c], date: px.fxDate } : null };
   }
   const order = base.pairOrder, pairs = [];
   for (let i = 0; i < order.length; i++) for (let j = i + 1; j < order.length; j++) {
@@ -379,7 +461,8 @@ async function main() {
   if (!OFFLINE) {
     await officialNumbers(st);
     [px, items] = await Promise.all([prices(), headlines()]);
-    await judgeAll(st, items, cal);
+    const stmts = await statements(items);
+    await judgeAll(st, items, cal, stmts);
   } else { status.mode = 'offline test: no network calls'; }
 
   const { cur, pairs, idx } = scoreAll(st, ovr, px, cal, base);

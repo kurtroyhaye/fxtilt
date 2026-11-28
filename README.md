@@ -1,6 +1,6 @@
 # FX Tilt
 
-A free forex and index fundamentals site. Every day it scores 10 currencies (USD, EUR, GBP, JPY, CAD, AUD, NZD, CHF, SEK, NOK), gives a call for all 45 pairs, and scores 5 indices (NQ, ES, Russell 2000, GER40, Japan 225).
+A free forex and market fundamentals site. Every day it scores 10 currencies (USD, EUR, GBP, JPY, CAD, AUD, NZD, CHF, SEK, NOK), gives a call for all 45 pairs, and scores NQ, ES, Russell 2000, US30, GER40, Japan 225, gold (XAUUSD), silver (XAGUSD) and Bitcoin (BTCUSD). It also tracks every central bank's rate and inflation figures, and COT positioning from the CFTC.
 
 - **Hosting:** GitHub Pages (free on a public repo).
 - **Daily update:** GitHub Actions runs `scripts/update.mjs` every day at 05:23 UTC.
@@ -67,8 +67,9 @@ If you disagree with a score, you can set it yourself. Your score always wins ov
 4. To hand the score back to the AI, delete your line and commit again.
 
 Factor names:
-- **Currencies:** `real`, `dir`, `infl`, `grow`, `jobs`, `risk`, `surp`.
-- **Indices:** `rates`, `grow`, `infl`, `earn`, `risk`, `fx`, `surp`.
+- **Currencies:** `real`, `dir`, `infl`, `grow`, `jobs`, `risk`, `surp`, `cot`.
+- **Indices** (NQ, ES, RTY, US30, GER40, JP225): `rates`, `grow`, `infl`, `earn`, `risk`, `fx`, `surp`, `cot`.
+- **Gold, silver, Bitcoin** (XAUUSD, XAGUSD, BTCUSD): `rates`, `real`, `usd`, `hedge`, `demand`, `risk`, `cot`.
 
 Scores run from -2 to 2.
 
@@ -92,11 +93,11 @@ Upcoming events are listed in `data/base.json` under `calendar`. Add a line in t
 
 ### Where the numbers come from
 
-- **US:** FRED (Fed target range, CPI, core CPI, unemployment). Needs the free FRED key.
-- **Eurozone:** the ECB Data Portal (deposit rate, headline inflation). No key needed.
-- **Canada:** the Bank of Canada Valet API (policy rate). No key needed.
-- **Everything else:** new figures reported in headlines. A figure is only accepted if the exact number appears in a real headline, and big jumps are ignored.
-- **Prices:** ECB reference rates (Frankfurter) and Stooq index closes. These are for context only and don't affect any score.
+- **Policy rates and headline inflation, all 10 currencies:** the BIS (Bank for International Settlements). No key needed.
+- **The inflation measure each central bank watches:** FRED for US core CPI (needs the free FRED key), Eurostat, the UK's ONS, the Bank of Canada, the RBA, the SNB, Statistics Sweden and Statistics Norway. No keys needed.
+- **COT positioning:** the CFTC's weekly Commitments of Traders report. No key needed. Large speculators' net position is compared with the past 3 years, and only the top or bottom 15% counts.
+- **Japan and New Zealand core inflation, PMIs and other figures:** new figures reported in headlines. A figure is only accepted if the exact number appears in a real headline, and big jumps are ignored.
+- **FX rates:** ECB reference rates (Frankfurter). For context only.
 
 ### What the AI may and may not do
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FX Tilt fundamentals</title>
-<meta name="description" content="Free daily forex and index fundamentals: a bias for 10 currencies, a call for 45 pairs, and NQ, ES, Russell 2000, GER40 and Japan 225.">
+<meta name="description" content="Free daily forex and market fundamentals: a bias for 10 currencies, a call for 45 pairs, plus NQ, ES, Russell 2000, US30, GER40, Japan 225, gold, silver and Bitcoin.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -48,6 +48,8 @@ svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;font-family:Gei
 .chip b{font-size:20px;font-weight:600}
 .chip .sc{float:right;font-weight:600;font-variant-numeric:tabular-nums}
 .chip small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.chip small.b2,.chip small.b1{color:var(--bull)}
+.chip small.b-1,.chip small.b-2{color:var(--bear)}
 .bias{font-weight:600;white-space:nowrap}
 .b2,.b1{color:var(--bull)}
 .b-1,.b-2{color:var(--bear)}
@@ -93,14 +95,14 @@ td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 .cal .d{font-size:22px;font-weight:600;line-height:1.1;white-space:nowrap}
 .cal .d small{display:block;font-size:13px;color:var(--mute);font-weight:400}
 .cal .c{font-weight:700}
-.idx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.idx{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5em,1fr));gap:10px}
 .brief{max-width:900px}
 .brief p{max-width:70ch}
 .brief h3{font-size:18px;margin:22px 0 6px}
 .brief .rows li{grid-template-columns:7.5em minmax(0,1fr)}
 .note{font-size:14px;color:var(--mute);margin-top:18px;max-width:80ch}
 .err{border-color:var(--bear)}
-@media(max-width:1000px){.chips,.idx{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1000px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.frow{grid-template-columns:10em 3em minmax(0,1fr)}.frow .reason{grid-column:1/-1}}
 @media(max-width:600px){.chips,.idx{grid-template-columns:repeat(2,minmax(0,1fr))}nav{margin-left:0;width:100%}.fig{min-height:310px}.cal li{grid-template-columns:5.5em minmax(0,1fr)}.cal .c,.cal .t{grid-column:2}table{font-size:13px}th,td{padding:6px 4px}.why-col{display:none}.frow{grid-template-columns:minmax(0,1fr) 3em}.frow .meter{grid-column:1/-1}.rows li{grid-template-columns:5.5em minmax(0,1fr)}.rows li .pill{grid-column:2;justify-self:start}}
 </style>
@@ -109,7 +111,7 @@ td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 <header><div class="wrap bar">
   <a class="brand" href="#overview"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="11" width="24" height="4" rx="2" fill="currentColor" opacity=".25"/><path d="M13 4l5 7H8z" fill="#ff4f00"/><circle cx="13" cy="13" r="3" fill="currentColor"/></svg>FX Tilt</a>
   <span class="asof" id="asof">Loading...</span>
-  <nav id="nav"><a href="#overview">Overview</a><a href="#pairs">Pairs</a><a href="#rates">Rates &amp; inflation</a><a href="#ccy-usd" data-k="ccy">Currencies</a><a href="#indices" data-k="idx">Indices</a><a href="#calendar">Calendar</a><a href="#briefing">Briefing</a><a href="#method">Method</a></nav>
+  <nav id="nav"><a href="#overview">Overview</a><a href="#pairs">Pairs</a><a href="#rates">Rates &amp; inflation</a><a href="#ccy-usd" data-k="ccy">Currencies</a><a href="#indices" data-k="idx">Markets</a><a href="#calendar">Calendar</a><a href="#briefing">Briefing</a><a href="#method">Method</a></nav>
 </div></header>
 <main class="wrap" id="main">
 
@@ -118,7 +120,7 @@ td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
   <p class="lede" id="ovLede"></p>
   <div class="panel"><div class="fig" id="scale" role="img" aria-label="Currency strength scale from bearish to bullish"></div></div>
   <div class="chips" id="chips"></div>
-  <h2 style="margin-top:24px">Indices</h2>
+  <h2 style="margin-top:24px">Indices, metals and crypto</h2>
   <div class="idx" id="idxChips"></div>
   <div class="two">
     <div class="panel"><h2>Strongest pair calls</h2><ul class="rows" id="topPairs"></ul><p class="note"><a href="#pairs">See all 45 pairs</a></p></div>
@@ -157,10 +159,10 @@ td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 
 <section data-v="method">
   <h1>How the scores work</h1>
-  <p class="lede">Each currency and index gets a score from -2 to +2 on seven factors. Weighted together they give a score from -100 to +100, which sets the bias. A pair's call is the gap between its two currencies. The site updates itself once a day.</p>
+  <p class="lede">Each currency and market gets a score from -2 to +2 on each of its factors. Weighted together they give a score from -100 to +100, which sets the bias. A pair's call is the gap between its two currencies. The site updates itself once a day.</p>
   <div class="two" style="margin-top:0">
     <div class="panel scroll"><h2>Currency factors</h2><table><thead><tr><th>Factor</th><th>What it reads</th><th>Scored by</th><th class="num">Weight</th></tr></thead><tbody id="mf"></tbody></table>
-    <h2 style="margin-top:20px">Index factors</h2><table><thead><tr><th>Factor</th><th>What it reads</th><th>Scored by</th></tr></thead><tbody id="mi"></tbody></table></div>
+    <h2 style="margin-top:20px">Market factors</h2><p class="reason">Indices, gold, silver and Bitcoin each use the factors that matter to them. Weights are on each market's page.</p><table><thead><tr><th>Factor</th><th>What it reads</th><th>Scored by</th></tr></thead><tbody id="mi"></tbody></table></div>
     <div class="panel"><h2>Thresholds</h2><table><thead><tr><th>Bias</th><th class="num">Score</th><th class="num">Pair gap</th></tr></thead><tbody>
       <tr><td class="bias b2">Strong bullish</td><td class="num">45 or more</td><td class="num">40 or more</td></tr>
       <tr><td class="bias b1">Bullish</td><td class="num">15 to 44</td><td class="num">15 to 39</td></tr>
@@ -172,7 +174,7 @@ td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
   </div>
   <div class="panel" style="margin-top:16px"><h2>Today's data run</h2><div id="runStatus" class="reason"></div>
   <h2 style="margin-top:20px">Seed sources, checked 27 Nov 2026</h2><ul id="srcs"></ul>
-  <p class="note">FX Tilt is free educational information, not financial advice. Scores are a structured opinion on fundamentals and leave out price action, positioning and your own risk. Index scores describe the cash index behind each futures contract.</p></div>
+  <p class="note">FX Tilt is free educational information, not financial advice. Scores are a structured opinion on fundamentals and positioning, and leave out price action and your own risk. Index scores describe the cash index behind each futures contract. COT data comes from the CFTC's weekly report on positions as of each Tuesday, published on Friday.</p></div>
 </section>
 </main>
 <script>
@@ -233,9 +235,9 @@ function pairTable(){
 $('q').addEventListener('input',pairTable);
 document.querySelectorAll('#pf button').forEach(b=>b.onclick=()=>{pf=b.dataset.f;document.querySelectorAll('#pf button').forEach(x=>x.setAttribute('aria-pressed',x===b));pairTable()});
 
-function factorRows(a,defs,w){
+function factorRows(a,defs){
   return a.factors.map((f,i)=>{const wd=Math.abs(f.score)*25;const ev=(f.evidence||[]).map(e=>e.l?`<a href="${esc(e.l)}" target="_blank" rel="noopener">${esc(e.t)}</a>`:esc(e.t)).join('; ');
-    return `<div class="frow"><div class="nm">${esc(defs[i].n)}${tagBy(f.by)}<small>weight ${w?w[defs[i].k]:defs[i].w}</small></div><output>${sg(f.score)}</output><div class="meter"><i style="${f.score>=0?'left:50%':'right:50%'};width:${wd}%;background:${col(f.score)}"></i></div><div class="reason">${esc(f.reason)}${f.asOf?` <span class="ev">(${fmtD(f.asOf,{day:'numeric',month:'short'})})</span>`:''}${ev?`<div class="ev">Based on: ${ev}</div>`:''}</div></div>`}).join('');
+    return `<div class="frow"><div class="nm">${esc(defs[i].n)}${tagBy(f.by)}<small>weight ${defs[i].w}</small></div><output>${sg(f.score)}</output><div class="meter"><i style="${f.score>=0?'left:50%':'right:50%'};width:${wd}%;background:${col(f.score)}"></i></div><div class="reason">${esc(f.reason)}${f.asOf?` <span class="ev">(${fmtD(f.asOf,{day:'numeric',month:'short'})})</span>`:''}${ev?`<div class="ev">Based on: ${ev}</div>`:''}</div></div>`}).join('');
 }
 function ccyView(c){
   $('ctabs').innerHTML=D.order.map(x=>`<a href="#ccy-${x.toLowerCase()}" class="${x===c?'on':''}">${esc(x)}</a>`).join('');
@@ -250,10 +252,10 @@ function idxView(k){
   const keys=Object.keys(D.indices);if(!D.indices[k])k=keys[0];
   $('itabs').innerHTML=keys.map(x=>`<a href="#idx-${x.toLowerCase()}" class="${x===k?'on':''}">${esc(x)}</a>`).join('');
   const a=D.indices[k],h=D.currencies[a.home];
-  $('iview').innerHTML=`<div class="ch"><h1 style="margin:0">${esc(a.name)}</h1><span class="reason">${esc(a.contract)}. Home economy: ${esc(h.country)}${a.price?`. Last close ${esc(a.price.v.toLocaleString('en-GB'))} (${esc(a.price.date)})`:''}.</span></div>
-  <div class="two" style="margin-top:0"><div class="panel"><div class="ch"><span class="big b${a.bias}">${sg(a.score)}</span><span class="bias b${a.bias}" style="font-size:22px">${L[a.bias]}</span></div>${factorRows(a,D.indexFactors,a.weights)}</div>
-  <div class="panel"><h2>All five indices</h2><ul class="rows">${keys.map(x=>{const i=D.indices[x];return `<li><span class="pair"><a href="#idx-${x.toLowerCase()}">${esc(x)}</a></span><span class="why">${esc(i.name)}, score ${sg(i.score)}</span><span class="pill b${i.bias}">${L[i.bias]}</span></li>`}).join('')}</ul>
-  <p class="note">Stocks read rates the other way round from currencies: a central bank leaning to hike helps its currency but weighs on its stock market. The Russell 2000 is weighted most to rates and growth; the Japan 225 is weighted most to the yen.</p></div></div>`;
+  $('iview').innerHTML=`<div class="ch"><h1 style="margin:0">${esc(a.name)}</h1><span class="reason">${esc(a.contract)}. ${a.kind==='index'?'Home economy: '+esc(h.country):'Priced in US dollars'}.</span></div>
+  <div class="two" style="margin-top:0"><div class="panel"><div class="ch"><span class="big b${a.bias}">${sg(a.score)}</span><span class="bias b${a.bias}" style="font-size:22px">${L[a.bias]}</span></div>${factorRows(a,a.defs)}</div>
+  <div class="panel"><h2>All markets</h2><ul class="rows">${keys.map(x=>{const i=D.indices[x];return `<li><span class="pair"><a href="#idx-${x.toLowerCase()}">${esc(x)}</a></span><span class="why">${esc(i.name)}, score ${sg(i.score)}</span><span class="pill b${i.bias}">${L[i.bias]}</span></li>`}).join('')}</ul>
+  <p class="note">Stocks, metals and crypto read rates the other way round from currencies: a central bank leaning to hike helps its currency but weighs on them. The Russell 2000 is weighted most to rates and growth, the Japan 225 to the yen, gold and silver to real yields and the dollar, and Bitcoin to rates and risk appetite.</p></div></div>`;
 }
 function rates(){
   const C=D.currencies,ord=[...D.order].sort((a,b)=>(C[b].facts?.rate??-9)-(C[a].facts?.rate??-9));
@@ -272,7 +274,7 @@ function briefing(){
   const ix=Object.entries(D.indices).sort((a,b)=>b[1].score-a[1].score);
   $('brief').innerHTML=`<h1>Daily brief</h1><p class="reason">${fmtD(D.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p>
   <h3>The board</h3><p>Strongest to weakest: ${ranked.map(r=>`${esc(r.c)} ${sg(r.score)}`).join(', ')}.</p>
-  <h3>Indices</h3><p>${ix.map(([k,a])=>`${esc(k)} ${sg(a.score)} (${L[a.bias].toLowerCase()})`).join(', ')}.</p>
+  <h3>Indices, metals and crypto</h3><p>${ix.map(([k,a])=>`${esc(k)} ${sg(a.score)} (${L[a.bias].toLowerCase()})`).join(', ')}.</p>
   <h3>Strongest calls</h3><p>${ps.slice(0,4).map(p=>`${esc(p.p)} is ${L[p.l].toLowerCase()} (gap ${sg(p.g)}): ${esc(p.drv)}.`).join(' ')}</p>
   <h3>What changed today</h3>${ch.length?`<ul class="rows">${ch.map(chRow).join('')}</ul>`:'<p class="reason">No scores, biases or calls changed on today’s run.</p>'}
   ${rc.length?`<h3>Earlier changes</h3><ul class="rows">${rc.map(x=>chRow({...x,asset:x.asset+' '+fmtD(x.date,{day:'numeric',month:'short'})})).join('')}</ul>`:''}
@@ -281,9 +283,9 @@ function briefing(){
 }
 function method(){
   $('mf').innerHTML=D.factors.map(f=>`<tr><td><b>${esc(f.n)}</b></td><td class="reason">${esc(f.d)}</td><td>${f.how==='AI'?'AI':'Formula'}</td><td class="num">${f.w}</td></tr>`).join('');
-  $('mi').innerHTML=D.indexFactors.map(f=>`<tr><td><b>${esc(f.n)}</b></td><td class="reason">${esc(f.d)}</td><td>${f.how==='AI'?'AI':'Formula'}</td></tr>`).join('');
+  $('mi').innerHTML=Object.values(D.marketFactors).map(f=>`<tr><td><b>${esc(f.n)}</b></td><td class="reason">${esc(f.d)}</td><td>${f.how==='AI'?'AI':'Formula'}</td></tr>`).join('');
   const s=D.status||{},fd=s.feeds;
-  $('runStatus').innerHTML=`<p>Last run ${esc(new Date(D.updated).toUTCString())}.</p><ul>${[['AI judgement',s.ai],['Central bank statements',s.statements],...Object.entries(s.sources||{}),['FX rates',s.fx],['News feeds',fd?`${fd.ok.length} working, ${fd.items} recent headlines${fd.failed.length?'. Not reachable: '+fd.failed.join(', '):''}`:null],['Mode',s.mode]].filter(r=>r[1]).map(r=>`<li>${esc(r[0])}: ${esc(r[1])}</li>`).join('')}</ul>`;
+  $('runStatus').innerHTML=`<p>Last run ${esc(new Date(D.updated).toUTCString())}.</p><ul>${[['AI judgement',s.ai],['Central bank statements',s.statements],['COT positioning (CFTC)',s.cot],...Object.entries(s.sources||{}),['FX rates',s.fx],['News feeds',fd?`${fd.ok.length} working, ${fd.items} recent headlines${fd.failed.length?'. Not reachable: '+fd.failed.join(', '):''}`:null],['Mode',s.mode]].filter(r=>r[1]).map(r=>`<li>${esc(r[0])}: ${esc(r[1])}</li>`).join('')}</ul>`;
   $('srcs').innerHTML=D.sources.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('');
 }
 function route(){

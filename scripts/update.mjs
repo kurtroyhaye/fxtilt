@@ -33,17 +33,29 @@ const F = [
   { k: 'grow', n: 'Growth', w: 1, how: 'formula', d: 'Latest PMI survey, with a cut for shrinking GDP' },
   { k: 'jobs', n: 'Jobs', w: 0.75, how: 'formula', d: 'Change in the unemployment rate' },
   { k: 'risk', n: 'Risk and geopolitics', w: 1, how: 'AI', d: 'Energy shock exposure, safe-haven pull, politics' },
-  { k: 'surp', n: 'Data surprises', w: 0.75, how: 'AI', d: 'Recent releases against forecast' }
+  { k: 'surp', n: 'Data surprises', w: 0.75, how: 'AI', d: 'Recent releases against forecast' },
+  { k: 'cot', n: 'Positioning (COT)', w: 0.5, how: 'formula', d: 'Large speculators in CFTC futures data. Only an extreme counts, scored against the crowd' }
 ];
-const IF = [
-  { k: 'rates', n: 'Rate path', how: 'formula', d: 'The home central bank direction, reversed: hikes weigh on stocks' },
-  { k: 'grow', n: 'Growth', how: 'formula', d: 'Home economy growth score' },
-  { k: 'infl', n: 'Inflation drag', how: 'formula', d: 'Inflation pressure, reversed' },
-  { k: 'earn', n: 'Earnings and investment', how: 'AI', d: 'Earnings momentum, investment spending, valuations' },
-  { k: 'risk', n: 'Risk and geopolitics', how: 'AI', d: 'Energy, conflict, politics and market mood' },
-  { k: 'fx', n: 'Currency effect', how: 'formula', d: 'A strong home currency hurts exporters, a weak one helps' },
-  { k: 'surp', n: 'Data surprises', how: 'formula', d: 'Home economy data against forecast' }
-];
+const MF = {
+  rates: { n: 'Rate path', how: 'formula', d: 'The home central bank direction, reversed: hikes weigh on stocks, metals and crypto' },
+  grow: { n: 'Growth', how: 'formula', d: 'Home economy growth score' },
+  infl: { n: 'Inflation drag', how: 'formula', d: 'Inflation pressure, reversed' },
+  earn: { n: 'Earnings and investment', how: 'AI', d: 'Earnings momentum, investment spending, valuations' },
+  risk: { n: 'Risk and geopolitics', how: 'AI', d: 'Energy, conflict, politics and market mood' },
+  fx: { n: 'Currency effect', how: 'formula', d: 'A strong home currency hurts exporters, a weak one helps' },
+  surp: { n: 'Data surprises', how: 'formula', d: 'Home economy data against forecast' },
+  real: { n: 'Real yields', how: 'formula', d: 'US real rate, reversed: high real rates make non-paying assets less attractive' },
+  usd: { n: 'Dollar strength', how: 'formula', d: 'Priced in dollars, so a strong dollar weighs on it' },
+  hedge: { n: 'Inflation hedge', how: 'formula', d: 'Inflation pressure, read as demand for a store of value' },
+  demand: { n: 'Demand and flows', how: 'AI', d: 'Central bank and ETF buying, industrial use, adoption and fund flows' },
+  cot: { n: 'Positioning (COT)', how: 'formula', d: 'Large speculators in CFTC futures data. Only an extreme counts, scored against the crowd' }
+};
+const KIND_JUDGE = {
+  index: { earn: 'earnings momentum, investment spending and valuation support for the companies in this index', risk: 'how geopolitics, energy prices, politics and market mood affect this index right now' },
+  metal: { demand: 'physical and investment demand: central bank buying, ETF flows, jewellery and industrial use, supply', risk: 'how geopolitics, conflict and market fear affect it as a haven right now (haven demand is support, inflation-driven rate-hike fears are a drag)' },
+  crypto: { demand: 'spot ETF flows, institutional adoption, regulation and on-chain demand', risk: 'risk appetite and market mood, which Bitcoin tends to follow, plus crypto-specific shocks' }
+};
+
 const LBL = { 2: 'Strong bullish', 1: 'Bullish', 0: 'Neutral', '-1': 'Bearish', '-2': 'Strong bearish' };
 const lvl = (v, hi, lo) => v >= hi ? 2 : v >= lo ? 1 : v > -lo ? 0 : v > -hi ? -1 : -2;
 
@@ -64,7 +76,11 @@ const IKEYS = {
   ES: ['s&p', 'stocks', 'wall street', 'earnings', 'equit'],
   RTY: ['russell', 'small cap', 'small-cap', 'regional bank', 'small business'],
   GER40: ['dax', 'german', 'stoxx', 'european stocks', 'europe stocks'],
-  JP225: ['nikkei', 'topix', 'japanese stocks', 'japan stocks']
+  JP225: ['nikkei', 'topix', 'japanese stocks', 'japan stocks'],
+  US30: ['dow', 'djia', 'blue chip', 'blue-chip', 'industrials', 'wall street'],
+  XAUUSD: ['gold', 'bullion', 'precious metal', 'xau'],
+  XAGUSD: ['silver', 'precious metal', 'xag', 'solar'],
+  BTCUSD: ['bitcoin', 'btc', 'crypto', 'digital asset', 'stablecoin', 'ether']
 };
 const GLOBAL = ['middle east', 'iran', 'oil', 'crude', 'energy', 'war', 'tariff', 'geopolit', 'risk', 'opec', 'china'];
 
@@ -218,6 +234,39 @@ async function prices() {
   return out;
 }
 
+// ---------- COT positioning (CFTC, no key) ----------
+async function cot(st, base) {
+  const codes = { ...Object.fromEntries(Object.entries(base.cotCodes).map(([c, v]) => [v, 'c:' + c])), ...Object.fromEntries(Object.entries(base.indices).filter(([, v]) => v.cot).map(([k, v]) => [v.cot, 'm:' + k])) };
+  try {
+    const since = new Date(NOW - 3 * 365.25 * 864e5).toISOString().slice(0, 10);
+    const q = new URLSearchParams({
+      $select: 'cftc_contract_market_code,report_date_as_yyyy_mm_dd,noncomm_positions_long_all,noncomm_positions_short_all,open_interest_all',
+      $where: `cftc_contract_market_code in(${Object.keys(codes).map(c => `'${c}'`).join(',')}) AND report_date_as_yyyy_mm_dd >= '${since}T00:00:00'`,
+      $limit: '20000'
+    });
+    const rows = await (await get('https://publicreporting.cftc.gov/resource/6dca-aqww.json?' + q, {}, 40000)).json();
+    if (!Array.isArray(rows) || !rows.length) throw new Error('no rows');
+    st.cot = st.cot || {}; let n = 0, latest = '';
+    for (const [code, who] of Object.entries(codes)) {
+      const ser = rows.filter(r => r.cftc_contract_market_code === code).map(r => ({ d: r.report_date_as_yyyy_mm_dd.slice(0, 10), net: +r.noncomm_positions_long_all - +r.noncomm_positions_short_all, oi: +r.open_interest_all })).sort((a, b) => a.d.localeCompare(b.d));
+      if (ser.length < 52) continue;
+      const last = ser[ser.length - 1], prev = ser[ser.length - 2];
+      const pct = Math.round(ser.filter(x => x.net < last.net).length / (ser.length - 1) * 100);
+      st.cot[who] = { date: last.d, net: last.net, chg: prev ? last.net - prev.net : null, pct, weeks: ser.length };
+      n++; if (last.d > latest) latest = last.d;
+    }
+    status.cot = `ok: ${n} markets, latest report for ${latest}`;
+  } catch (e) { status.cot = 'error: ' + String(e.message).slice(0, 80) + (st.cot ? ' (kept the last report)' : ''); }
+}
+function cotFactor(x, label) {
+  if (!x) return { score: 0, reason: `No CFTC futures positioning data for ${label}.`, by: 'formula' };
+  const s = x.pct >= 90 ? -2 : x.pct >= 85 ? -1 : x.pct <= 10 ? 2 : x.pct <= 15 ? 1 : 0;
+  const side = x.net >= 0 ? 'long' : 'short';
+  const rank = x.pct >= 50 ? `more bullish than in ${x.pct}% of weeks over the past 3 years` : `more bearish than in ${100 - x.pct}% of weeks over the past 3 years`;
+  const verdict = s < 0 ? 'Stretched to the bullish side, which leaves room for a pullback.' : s > 0 ? 'Stretched to the bearish side, which leaves room for a rebound.' : 'Not extreme, so it does not count either way.';
+  return { score: s, by: 'formula', asOf: x.date, reason: `Large speculators are net ${side} ${Math.abs(x.net).toLocaleString('en-US')} contracts (${dmy(x.date)}${x.chg != null ? `, ${x.chg >= 0 ? '+' : '−'}${Math.abs(x.chg).toLocaleString('en-US')} on the week` : ''}), ${rank}. ${verdict}`, cot: x };
+}
+
 // ---------- headlines ----------
 const clean = x => x.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&#(\d+);/g, (m, n) => String.fromCharCode(+n)).replace(/\s+/g, ' ').trim();
 function parseFeed(xml, src) {
@@ -357,21 +406,21 @@ Reply as {"dir":{"score":0,"reason":"","evidence":[]},"risk":{"score":0,"reason"
     await sleep(9000); // stay well inside the free tier's per-minute limits
   }
   for (const [x, ix] of Object.entries(st.indices)) {
-    const its = pick(items, [...IKEYS[x], ...KEYS[ix.home].slice(0, 4)]);
+    const its = pick(items, [...(IKEYS[x] || []), ...(ix.kind === 'index' ? KEYS[ix.home].slice(0, 4) : [])]);
     if (!its.length) continue;
+    const J = KIND_JUDGE[ix.kind || 'index'], keys = Object.keys(J);
     const prompt = JSON.stringify({
-      today: TODAY, index: ix.name, contract: ix.contract, homeEconomy: st.currencies[ix.home].country,
-      previous: { earn: { score: ix.judge.earn.score, reason: ix.judge.earn.reason }, risk: { score: ix.judge.risk.score, reason: ix.judge.risk.reason } },
+      today: TODAY, market: ix.name, contract: ix.contract, kind: ix.kind, homeEconomy: st.currencies[ix.home].country,
+      previous: Object.fromEntries(keys.map(k => [k, { score: ix.judge[k].score, reason: ix.judge[k].reason }])),
       headlines: its.map(i => ({ title: i.t, summary: i.s, date: i.d?.slice(0, 10), source: i.src }))
     }) + `
 
-Score two factors for the ${ix.name} as integers from -2 to 2:
-- earn: earnings momentum, investment spending and valuation support for the companies in this index. 2 = strong tailwind, -2 = strong headwind.
-- risk: how geopolitics, energy prices, politics and market mood affect this index right now. 2 = strong support, -2 = strong drag.
+Score ${keys.length} factors for ${ix.name} as integers from -2 to 2 (2 = strong tailwind for the price, -2 = strong headwind):
+${keys.map(k => `- ${k}: ${J[k]}.`).join('\n')}
 Keep the previous score unless the headlines give a clear, specific reason to change it. One plain sentence per reason, under 200 characters, with a concrete fact. "evidence" lists the exact headline titles you relied on.
-Reply as {"earn":{"score":0,"reason":"","evidence":[]},"risk":{"score":0,"reason":"","evidence":[]}}`;
+Reply as {${keys.map(k => `"${k}":{"score":0,"reason":"","evidence":[]}`).join(',')}}`;
     const out = await ask(prompt);
-    if (out) for (const k of ['earn', 'risk']) ix.judge[k] = applyJudge(x, k, ix.judge[k], out[k], its, 1, st.changes);
+    if (out) for (const k of keys) ix.judge[k] = applyJudge(x, k, ix.judge[k], out[k], its, 1, st.changes);
     await sleep(9000);
   }
   status.ai = `ok: ${aiOk} of ${Object.keys(st.currencies).length + Object.keys(st.indices).length} assets judged`;
@@ -409,10 +458,11 @@ function scoreAll(st, ovr, px, cal, base) {
   const cur = {}, wt = F.reduce((s, f) => s + f.w, 0);
   for (const [c, a] of Object.entries(st.currencies)) {
     const fm = formula(c, a);
+    fm.cot = cotFactor(st.cot?.['c:' + c], c);
     const factors = F.map(f => ({ k: f.k, ...withOverride(fm[f.k] || a.judge[f.k], ovr.currencies?.[c]?.[f.k]) }));
     const score = Math.round(factors.reduce((s, x, i) => s + x.score * F[i].w, 0) / (2 * wt) * 100);
     const fa = a.facts;
-    const key = [['Policy rate', fa.rateLabel, fa.ratePeriod], [fa.coreLabel, fa.core != null ? fa.core + '%' : null, fa.corePeriod], ['Headline CPI', fa.head != null ? fa.head + '%' : null, fa.headPeriod], [fa.pmiLabel, fa.pmi, fa.pmiPeriod], ['GDP', fa.gdpLabel, fa.gdpPeriod], ['Unemployment', fa.unemp != null ? fa.unemp + '%' : null, fa.unempPeriod]].filter(r => r[0] && r[1] != null);
+    const key = [['Policy rate', fa.rateLabel, fa.ratePeriod], [fa.coreLabel, fa.core != null ? fa.core + '%' : null, fa.corePeriod], ['Headline CPI', fa.head != null ? fa.head + '%' : null, fa.headPeriod], [fa.pmiLabel, fa.pmi, fa.pmiPeriod], ['GDP', fa.gdpLabel, fa.gdpPeriod], ['Unemployment', fa.unemp != null ? fa.unemp + '%' : null, fa.unempPeriod], ...(st.cot?.['c:' + c] ? [['Speculators (COT)', `net ${st.cot['c:' + c].net >= 0 ? 'long' : 'short'} ${Math.abs(st.cot['c:' + c].net).toLocaleString('en-US')}`, `${st.cot['c:' + c].pct}th percentile, ${dmy(st.cot['c:' + c].date)}`]] : [])].filter(r => r[0] && r[1] != null);
     cur[c] = { name: a.name, cb: a.cb, cbShort: a.cbShort, country: a.country, next: a.next, facts: { rate: fa.rate, rateLabel: fa.rateLabel, ratePeriod: fa.ratePeriod, rateChange: fa.rateChange || null, head: fa.head, headPeriod: fa.headPeriod, core: fa.core, coreLabel: fa.coreLabel, corePeriod: fa.corePeriod, target: fa.target, targetLabel: fa.targetLabel, real: fa.rate != null && fa.core != null ? r1(fa.rate - fa.core) : null }, score, bias: lvl(score, 45, 15), factors, keyData: key, price: px.fx && c !== 'USD' ? { perUSD: px.fx[c], date: px.fxDate } : null };
   }
   const order = base.pairOrder, pairs = [];
@@ -423,21 +473,26 @@ function scoreAll(st, ovr, px, cal, base) {
     pairs.push({ p, b, q, g, l: lvl(g, 40, 15), drv: best === 0 ? 'Evenly matched' : `${best > 0 ? b : q} ahead on ${F[bi].n.toLowerCase()}`, note: base.pairNotes[p] || '', price: px.fx ? +(px.fx[q] / px.fx[b]).toPrecision(6) : null });
   }
   const idx = {};
+  const U = cur.USD, uf = k => U.factors.find(f => f.k === k);
   for (const [x, ix] of Object.entries(st.indices)) {
-    const h = cur[ix.home], hf = k => h.factors.find(f => f.k === k);
-    const fxs = clamp(-h.score / 50);
+    const h = cur[ix.home], hf = k => h.factors.find(f => f.k === k), cbS = st.currencies[ix.home].cbShort;
+    const fxs = clamp(-h.score / 50), us = clamp(-U.score / 40);
     const auto = {
-      rates: { score: clamp(-hf('dir').score), reason: `${st.currencies[ix.home].cbShort} direction scores ${sg(hf('dir').score)}, read the other way round for stocks. ${hf('dir').reason}`, by: 'formula' },
+      rates: { score: clamp(-hf('dir').score), reason: `${cbS} direction scores ${sg(hf('dir').score)}, read the other way round here. ${hf('dir').reason}`, by: 'formula' },
       grow: { score: hf('grow').score, reason: hf('grow').reason, by: 'formula' },
       infl: { score: clamp(-hf('infl').score), reason: `Inflation pressure is read the other way round for stocks. ${hf('infl').reason}`, by: 'formula' },
-      fx: { score: fxs, reason: `${ix.home} scores ${sg(h.score)}. ${fxs < 0 ? 'A strong currency squeezes exporters’ overseas earnings.' : fxs > 0 ? 'A weak currency lifts exporters’ overseas earnings.' : 'No strong currency effect either way.'}`, by: 'formula' },
-      surp: { score: hf('surp').score, reason: hf('surp').reason, by: 'formula' }
+      fx: { score: fxs, reason: `${ix.home} scores ${sg(h.score)}. ${fxs < 0 ? 'A strong currency squeezes exporters\u2019 overseas earnings.' : fxs > 0 ? 'A weak currency lifts exporters\u2019 overseas earnings.' : 'No strong currency effect either way.'}`, by: 'formula' },
+      surp: { score: hf('surp').score, reason: hf('surp').reason, by: 'formula' },
+      real: { score: clamp(-uf('real').score), reason: `The US real rate scores ${sg(uf('real').score)}, read the other way round: it pays no interest, so high real rates are a headwind. ${uf('real').reason}`, by: 'formula' },
+      usd: { score: us, reason: `USD scores ${sg(U.score)} (${LBL[U.bias].toLowerCase()}). ${us < 0 ? 'A strong dollar makes it dearer for buyers using other currencies.' : us > 0 ? 'A weak dollar makes it cheaper for buyers using other currencies.' : 'No strong dollar effect either way.'}`, by: 'formula' },
+      hedge: { score: uf('infl').score, reason: `Inflation pressure adds demand for a store of value. ${uf('infl').reason}`, by: 'formula' },
+      cot: cotFactor(st.cot?.['m:' + x], ix.name)
     };
-    const factors = IF.map(f => ({ k: f.k, ...withOverride(auto[f.k] || ix.judge[f.k], ovr.indices?.[x]?.[f.k]) }));
-    const w = IF.map(f => ix.w[f.k]); const tw = w.reduce((a, b) => a + b, 0);
-    const score = Math.round(factors.reduce((s, f, i) => s + f.score * w[i], 0) / (2 * tw) * 100);
-    const pr = px.idx[ix.stooq];
-    idx[x] = { name: ix.name, contract: ix.contract, home: ix.home, score, bias: lvl(score, 45, 15), weights: ix.w, factors, price: pr ? { v: pr.v, date: pr.d } : null };
+    const keys = Object.keys(ix.w);
+    const factors = keys.map(k => ({ k, ...withOverride(auto[k] && !MF[k].how.startsWith('AI') ? auto[k] : (ix.judge[k] || { score: 0, reason: 'Not scored yet.' }), ovr.indices?.[x]?.[k]) }));
+    const tw = keys.reduce((a, k) => a + ix.w[k], 0);
+    const score = Math.round(factors.reduce((s, f) => s + f.score * ix.w[f.k], 0) / (2 * tw) * 100);
+    idx[x] = { name: ix.name, contract: ix.contract, home: ix.home, kind: ix.kind || 'index', score, bias: lvl(score, 45, 15), defs: keys.map(k => ({ k, ...MF[k], w: ix.w[k] })), factors, cot: st.cot?.['m:' + x] || null };
   }
   return { cur, pairs, idx };
 }
@@ -449,7 +504,8 @@ async function main() {
   if (!st) { st = { currencies: structuredClone(base.currencies), indices: structuredClone(base.indices), started: TODAY }; log('First run: seeded state from base.json'); }
   for (const c in base.currencies) if (!st.currencies[c]) st.currencies[c] = structuredClone(base.currencies[c]);
   for (const x in base.indices) if (!st.indices[x]) st.indices[x] = structuredClone(base.indices[x]);
-  for (const x in st.indices) { st.indices[x].w = base.indices[x].w; st.indices[x].stooq = base.indices[x].stooq; }
+  for (const x of Object.keys(st.indices)) { if (!base.indices[x]) { delete st.indices[x]; continue; } const b = base.indices[x]; Object.assign(st.indices[x], { w: b.w, kind: b.kind, cot: b.cot, name: b.name, contract: b.contract, home: b.home }); for (const k in b.judge) if (!st.indices[x].judge[k]) st.indices[x].judge[k] = structuredClone(b.judge[k]); }
+  const ordered = {}; for (const x in base.indices) ordered[x] = st.indices[x]; st.indices = ordered;
   for (const c in st.currencies) { const b = base.currencies[c]; Object.assign(st.currencies[c], { next: b.next, name: b.name, cb: b.cb, cbShort: b.cbShort, country: b.country }); st.currencies[c].fallback = { ...b.fallback, ...st.currencies[c].fallback }; }
   st.changes = [];
   const ovr = await rj('data/overrides.json', {});
@@ -460,6 +516,7 @@ async function main() {
   let px = { fx: null, idx: {} }, items = [];
   if (!OFFLINE) {
     await officialNumbers(st);
+    await cot(st, base);
     [px, items] = await Promise.all([prices(), headlines()]);
     const stmts = await statements(items);
     await judgeAll(st, items, cal, stmts);
@@ -478,7 +535,7 @@ async function main() {
 
   const out = {
     updated: NOW.toISOString(), date: TODAY, status,
-    factors: F, indexFactors: IF, labels: LBL,
+    factors: F, marketFactors: MF, labels: LBL,
     order: Object.keys(cur), currencies: cur, pairs, indices: idx,
     calendar: cal.filter(e => e[0] >= TODAY), sources: base.sources,
     changesToday: changes, recentChanges: hist.slice(0, 40)

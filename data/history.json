@@ -3,6 +3,54 @@
   "date": "2026-11-28",
   "asset": "USD",
   "what": "rate",
+  "from": 3.88,
+  "to": 3.875,
+  "why": "New figure: raised 25bp, effective 17 Sep 2026"
+ },
+ {
+  "date": "2026-11-28",
+  "asset": "EUR",
+  "what": "head",
+  "from": 1.9,
+  "to": 4,
+  "why": "New figure: Oct 2026"
+ },
+ {
+  "date": "2026-11-28",
+  "asset": "EUR",
+  "what": "core",
+  "from": 2.5,
+  "to": 2.6,
+  "why": "New figure: Oct 2026"
+ },
+ {
+  "date": "2026-11-28",
+  "asset": "CAD",
+  "what": "core",
+  "from": 2,
+  "to": 1.9,
+  "why": "New figure: Oct 2026"
+ },
+ {
+  "date": "2026-11-28",
+  "asset": "AUD",
+  "what": "core",
+  "from": 3.6,
+  "to": 3.7,
+  "why": "New figure: quarter to Sep 2026"
+ },
+ {
+  "date": "2026-11-28",
+  "asset": "AUD",
+  "what": "head",
+  "from": 4.3,
+  "to": 4.9,
+  "why": "New figure: Oct 2026"
+ },
+ {
+  "date": "2026-11-28",
+  "asset": "USD",
+  "what": "rate",
   "from": 3.875,
   "to": 3.88,
   "why": "New figure: as of 2026-11-27"

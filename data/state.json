@@ -7,14 +7,14 @@
    "country": "United States",
    "next": "Fed decision 9 Dec",
    "facts": {
-    "rate": 3.88,
+    "rate": 3.875,
     "rateLabel": "3.75 to 4.00%",
-    "ratePeriod": "as of 2026-11-27",
+    "ratePeriod": "raised 25bp, effective 17 Sep 2026",
     "core": 2.6,
     "coreLabel": "Core CPI",
     "corePeriod": "Sep",
     "head": 3.7,
-    "headPeriod": "Sep",
+    "headPeriod": "Sep 2026",
     "target": 2,
     "targetLabel": "2%",
     "pmi": 55.9,
@@ -25,7 +25,16 @@
     "gdpPeriod": "Q3",
     "unemp": 4.1,
     "unempPrev": 4.1,
-    "unempPeriod": "Oct 2026"
+    "unempPeriod": "Oct 2026",
+    "rateSrc": "official",
+    "rateChange": {
+     "date": "2026-09-17",
+     "from": 3.625,
+     "to": 3.875
+    },
+    "rateAsOf": "2026-11-24",
+    "headSrc": "official",
+    "unempSrc": "official"
    },
    "judge": {
     "dir": {
@@ -52,12 +61,12 @@
    "facts": {
     "rate": 2.5,
     "rateLabel": "2.50%",
-    "ratePeriod": "deposit rate, 2026-11-28",
-    "core": 2.5,
+    "ratePeriod": "raised 25bp, effective 16 Sep 2026",
+    "core": 2.6,
     "coreLabel": "Core HICP",
-    "corePeriod": "Oct flash",
-    "head": 1.9,
-    "headPeriod": "Dec 2025",
+    "corePeriod": "Oct 2026",
+    "head": 4,
+    "headPeriod": "Oct 2026",
     "target": 2,
     "targetLabel": "2%",
     "pmi": 51.7,
@@ -68,7 +77,16 @@
     "gdpPeriod": "Q3",
     "unemp": 6.5,
     "unempPrev": 6.5,
-    "unempPeriod": "Sep"
+    "unempPeriod": "Sep",
+    "rateSrc": "official",
+    "rateChange": {
+     "date": "2026-09-16",
+     "from": 2.25,
+     "to": 2.5
+    },
+    "rateAsOf": "2026-11-24",
+    "headSrc": "official",
+    "coreSrc": "official"
    },
    "judge": {
     "dir": {
@@ -95,12 +113,12 @@
    "facts": {
     "rate": 4,
     "rateLabel": "4.00%",
-    "ratePeriod": "raised 5 Nov",
+    "ratePeriod": "raised 25bp, effective 5 Nov 2026",
     "core": 2.8,
     "coreLabel": "Core CPI",
-    "corePeriod": "Oct",
+    "corePeriod": "Oct 2026",
     "head": 3.6,
-    "headPeriod": "Oct",
+    "headPeriod": "Oct 2026",
     "target": 2,
     "targetLabel": "2%",
     "pmi": 52.9,
@@ -109,7 +127,16 @@
     "gdp": null,
     "unemp": 4.6,
     "unempPrev": 4.7,
-    "unempPeriod": "Jul to Sep"
+    "unempPeriod": "Jul to Sep",
+    "rateSrc": "official",
+    "rateChange": {
+     "date": "2026-11-05",
+     "from": 3.75,
+     "to": 4
+    },
+    "rateAsOf": "2026-11-23",
+    "headSrc": "official",
+    "coreSrc": "official"
    },
    "judge": {
     "dir": {
@@ -136,11 +163,11 @@
    "facts": {
     "rate": 1.25,
     "rateLabel": "1.25%",
-    "ratePeriod": "held 30 Oct",
+    "ratePeriod": "raised 25bp, effective 24 Sep 2026",
     "core": 2.1,
     "coreLabel": "Core CPI (ex fresh food)",
     "corePeriod": "Sep",
-    "head": null,
+    "head": 2.1,
     "target": 2,
     "targetLabel": "2%",
     "pmi": 52.1,
@@ -151,7 +178,16 @@
     "gdpPeriod": "Q3",
     "unemp": 2.4,
     "unempPrev": 2.5,
-    "unempPeriod": "Sep"
+    "unempPeriod": "Sep",
+    "rateSrc": "official",
+    "rateChange": {
+     "date": "2026-09-24",
+     "from": 1,
+     "to": 1.25
+    },
+    "rateAsOf": "2026-11-24",
+    "headPeriod": "Sep 2026",
+    "headSrc": "official"
    },
    "judge": {
     "dir": {
@@ -178,12 +214,12 @@
    "facts": {
     "rate": 2.5,
     "rateLabel": "2.50%",
-    "ratePeriod": "as of 2026-11-26",
-    "core": 2,
-    "coreLabel": "CPI excluding energy",
-    "corePeriod": "Oct",
+    "ratePeriod": "raised 25bp, effective 29 Oct 2026",
+    "core": 1.9,
+    "coreLabel": "CPI-trim and CPI-median, average",
+    "corePeriod": "Oct 2026",
     "head": 3.1,
-    "headPeriod": "Oct",
+    "headPeriod": "Oct 2026",
     "target": 2,
     "targetLabel": "2%",
     "pmi": 48.1,
@@ -192,7 +228,16 @@
     "gdp": null,
     "unemp": 6.7,
     "unempPrev": 6.5,
-    "unempPeriod": "Oct"
+    "unempPeriod": "Oct",
+    "rateSrc": "official",
+    "rateChange": {
+     "date": "2026-10-29",
+     "from": 2.25,
+     "to": 2.5
+    },
+    "rateAsOf": "2026-11-23",
+    "headSrc": "official",
+    "coreSrc": "official"
    },
    "judge": {
     "dir": {
@@ -219,12 +264,12 @@
    "facts": {
     "rate": 4.85,
     "rateLabel": "4.85%",
-    "ratePeriod": "raised 3 Nov",
-    "core": 3.6,
+    "ratePeriod": "raised 25bp, effective 4 Nov 2026",
+    "core": 3.7,
     "coreLabel": "Trimmed mean CPI",
-    "corePeriod": "Sep",
-    "head": 4.3,
-    "headPeriod": "Sep",
+    "corePeriod": "quarter to Sep 2026",
+    "head": 4.9,
+    "headPeriod": "Oct 2026",
     "target": 2.5,
     "targetLabel": "2 to 3%",
     "pmi": 48.5,
@@ -233,7 +278,16 @@
     "gdp": null,
     "unemp": 4.9,
     "unempPrev": 4.7,
-    "unempPeriod": "Oct"
+    "unempPeriod": "Oct",
+    "rateSrc": "official",
+    "rateChange": {
+     "date": "2026-11-04",
+     "from": 4.6,
+     "to": 4.85
+    },
+    "rateAsOf": "2026-11-19",
+    "coreSrc": "official",
+    "headSrc": "official"
    },
    "judge": {
     "dir": {
@@ -260,19 +314,28 @@
    "facts": {
     "rate": 2.75,
     "rateLabel": "2.75%",
-    "ratePeriod": "held 28 Oct",
+    "ratePeriod": "raised 25bp, effective 3 Sep 2026",
     "core": 3.7,
     "coreLabel": "CPI (no core series)",
-    "corePeriod": "Q3",
+    "corePeriod": "Sep 2026",
     "head": 3.7,
-    "headPeriod": "Q3",
+    "headPeriod": "Sep 2026",
     "target": 2,
     "targetLabel": "1 to 3%",
     "pmi": null,
     "gdp": null,
     "unemp": 5.7,
     "unempPrev": 5.6,
-    "unempPeriod": "Q3"
+    "unempPeriod": "Q3",
+    "rateSrc": "official",
+    "rateChange": {
+     "date": "2026-09-03",
+     "from": 2.5,
+     "to": 2.75
+    },
+    "rateAsOf": "2026-11-20",
+    "headSrc": "official",
+    "coreSrc": "official"
    },
    "judge": {
     "dir": {
@@ -304,20 +367,29 @@
    "next": "SNB decision 10 Dec",
    "facts": {
     "rate": 0,
-    "rateLabel": "0%",
-    "ratePeriod": "held 24 Sep",
+    "rateLabel": "0.00%",
+    "ratePeriod": "cut 25bp, effective 20 Jun 2025",
     "core": 0.5,
     "coreLabel": "Core CPI",
-    "corePeriod": "Oct",
+    "corePeriod": "Oct 2026",
     "head": 1.5,
-    "headPeriod": "Oct",
+    "headPeriod": "Oct 2026",
     "target": 1,
     "targetLabel": "0 to 2%",
     "pmi": 56.7,
     "pmiLabel": "Manufacturing PMI",
     "pmiPeriod": "Oct",
     "gdp": null,
-    "unemp": null
+    "unemp": null,
+    "rateSrc": "official",
+    "rateChange": {
+     "date": "2025-06-20",
+     "from": 0.25,
+     "to": 0
+    },
+    "rateAsOf": "2026-11-24",
+    "headSrc": "official",
+    "coreSrc": "official"
    },
    "judge": {
     "dir": {
@@ -350,19 +422,28 @@
    "facts": {
     "rate": 2,
     "rateLabel": "2.00%",
-    "ratePeriod": "raised 4 Nov",
+    "ratePeriod": "raised 25bp, effective 11 Nov 2026",
     "core": 1.1,
     "coreLabel": "CPIF",
-    "corePeriod": "Oct",
+    "corePeriod": "Oct 2026",
     "head": 0.9,
-    "headPeriod": "Oct",
+    "headPeriod": "Oct 2026",
     "target": 2,
     "targetLabel": "2%",
     "pmi": null,
     "gdp": null,
     "unemp": 8.1,
     "unempPrev": null,
-    "unempPeriod": "Sep, unadjusted"
+    "unempPeriod": "Sep, unadjusted",
+    "rateSrc": "official",
+    "rateChange": {
+     "date": "2026-11-11",
+     "from": 1.75,
+     "to": 2
+    },
+    "rateAsOf": "2026-11-24",
+    "headSrc": "official",
+    "coreSrc": "official"
    },
    "judge": {
     "dir": {
@@ -400,19 +481,28 @@
    "facts": {
     "rate": 4.5,
     "rateLabel": "4.50%",
-    "ratePeriod": "held 5 Nov",
+    "ratePeriod": "raised 25bp, effective 25 Sep 2026",
     "core": 2.7,
     "coreLabel": "CPI-ATE (core)",
-    "corePeriod": "Oct",
+    "corePeriod": "Oct 2026",
     "head": 3.6,
-    "headPeriod": "Oct",
+    "headPeriod": "Oct 2026",
     "target": 2,
     "targetLabel": "2%",
     "pmi": null,
     "gdp": null,
     "unemp": 5,
     "unempPrev": 4.6,
-    "unempPeriod": "Sep (survey)"
+    "unempPeriod": "Sep (survey)",
+    "rateSrc": "official",
+    "rateChange": {
+     "date": "2026-09-25",
+     "from": 4.25,
+     "to": 4.5
+    },
+    "rateAsOf": "2026-11-19",
+    "headSrc": "official",
+    "coreSrc": "official"
    },
    "judge": {
     "dir": {

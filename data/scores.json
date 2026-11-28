@@ -1,35 +1,43 @@
 {
- "updated": "2026-11-28T05:44:18.926Z",
+ "updated": "2026-11-28T06:03:05.053Z",
  "date": "2026-11-28",
  "status": {
+  "sources": {
+   "BIS policy rates (all 10)": "ok",
+   "BIS headline inflation (all 10)": "ok",
+   "US core CPI and jobs (FRED)": "ok",
+   "Eurozone core HICP (Eurostat)": "ok",
+   "UK core CPI (ONS)": "ok",
+   "Canada CPI-trim and CPI-median (Bank of Canada)": "ok",
+   "Australia trimmed mean (RBA)": "ok",
+   "Swiss core CPI (SNB)": "ok",
+   "Sweden CPIF (Statistics Sweden)": "ok",
+   "Norway CPI-ATE (Statistics Norway)": "ok"
+  },
   "fred": "ok",
-  "ecb": "ok",
-  "boc": "ok",
   "fx": "ok",
   "feeds": {
    "ok": [
-    "BoC",
+    "Fed speeches",
     "Fed",
-    "BoE",
-    "ECB",
-    "BoJ",
+    "BoC speeches",
+    "BoC",
+    "BoE speeches",
     "RBA",
-    "Riksbank",
-    "investingLive",
+    "BoE",
+    "BoJ",
     "RBNZ",
-    "BBC Business",
-    "CNBC Economy",
-    "CNBC Markets",
-    "SNB",
-    "Action Forex"
+    "Norges Bank",
+    "ECB",
+    "investingLive",
+    "Action Forex",
+    "Riksbank",
+    "SNB"
    ],
-   "failed": [
-    "FXStreet (HTTP 403)",
-    "Norges Bank (HTTP 404)"
-   ],
-   "items": 113
+   "failed": [],
+   "items": 79
   },
-  "indexPrices": "error: HTTP 404",
+  "statements": "no new central bank decisions in the last 3 days",
   "ai": "ok: 0 of 15 assets judged"
  },
  "factors": [
@@ -150,8 +158,27 @@
   "USD": {
    "name": "US dollar",
    "cb": "Federal Reserve",
+   "cbShort": "Fed",
    "country": "United States",
    "next": "Fed decision 9 Dec",
+   "facts": {
+    "rate": 3.875,
+    "rateLabel": "3.75 to 4.00%",
+    "ratePeriod": "raised 25bp, effective 17 Sep 2026",
+    "rateChange": {
+     "date": "2026-09-17",
+     "from": 3.625,
+     "to": 3.875
+    },
+    "head": 3.7,
+    "headPeriod": "Sep 2026",
+    "core": 2.6,
+    "coreLabel": "Core CPI",
+    "corePeriod": "Sep",
+    "target": 2,
+    "targetLabel": "2%",
+    "real": 1.3
+   },
    "score": 59,
    "bias": 2,
    "factors": [
@@ -169,7 +196,7 @@
     {
      "k": "infl",
      "score": 1,
-     "reason": "Core CPI 2.6% (Sep) against a 2% target; headline 3.7% (Sep).",
+     "reason": "Core CPI 2.6% (Sep) against a 2% target; headline 3.7% (Sep 2026).",
      "by": "formula"
     },
     {
@@ -199,7 +226,7 @@
     [
      "Policy rate",
      "3.75 to 4.00%",
-     "as of 2026-11-27"
+     "raised 25bp, effective 17 Sep 2026"
     ],
     [
      "Core CPI",
@@ -209,7 +236,7 @@
     [
      "Headline CPI",
      "3.7%",
-     "Sep"
+     "Sep 2026"
     ],
     [
      "Composite PMI",
@@ -232,15 +259,34 @@
   "EUR": {
    "name": "Euro",
    "cb": "European Central Bank",
+   "cbShort": "ECB",
    "country": "Eurozone",
    "next": "ECB decision 17 Dec",
+   "facts": {
+    "rate": 2.5,
+    "rateLabel": "2.50%",
+    "ratePeriod": "raised 25bp, effective 16 Sep 2026",
+    "rateChange": {
+     "date": "2026-09-16",
+     "from": 2.25,
+     "to": 2.5
+    },
+    "head": 4,
+    "headPeriod": "Oct 2026",
+    "core": 2.6,
+    "coreLabel": "Core HICP",
+    "corePeriod": "Oct 2026",
+    "target": 2,
+    "targetLabel": "2%",
+    "real": -0.1
+   },
    "score": 9,
    "bias": 0,
    "factors": [
     {
      "k": "real",
      "score": 0,
-     "reason": "Policy rate 2.50% against Core HICP of 2.5% (Oct flash): a real rate of about 0%.",
+     "reason": "Policy rate 2.50% against Core HICP of 2.6% (Oct 2026): a real rate of about -0.1%.",
      "by": "formula"
     },
     {
@@ -251,7 +297,7 @@
     {
      "k": "infl",
      "score": 1,
-     "reason": "Core HICP 2.5% (Oct flash) against a 2% target; headline 1.9% (Dec 2025).",
+     "reason": "Core HICP 2.6% (Oct 2026) against a 2% target; headline 4% (Oct 2026).",
      "by": "formula"
     },
     {
@@ -281,17 +327,17 @@
     [
      "Policy rate",
      "2.50%",
-     "deposit rate, 2026-11-28"
+     "raised 25bp, effective 16 Sep 2026"
     ],
     [
      "Core HICP",
-     "2.5%",
-     "Oct flash"
+     "2.6%",
+     "Oct 2026"
     ],
     [
      "Headline CPI",
-     "1.9%",
-     "Dec 2025"
+     "4%",
+     "Oct 2026"
     ],
     [
      "Composite PMI",
@@ -317,15 +363,34 @@
   "GBP": {
    "name": "British pound",
    "cb": "Bank of England",
+   "cbShort": "BoE",
    "country": "United Kingdom",
    "next": "BoE decision 17 Dec",
+   "facts": {
+    "rate": 4,
+    "rateLabel": "4.00%",
+    "ratePeriod": "raised 25bp, effective 5 Nov 2026",
+    "rateChange": {
+     "date": "2026-11-05",
+     "from": 3.75,
+     "to": 4
+    },
+    "head": 3.6,
+    "headPeriod": "Oct 2026",
+    "core": 2.8,
+    "coreLabel": "Core CPI",
+    "corePeriod": "Oct 2026",
+    "target": 2,
+    "targetLabel": "2%",
+    "real": 1.2
+   },
    "score": 37,
    "bias": 1,
    "factors": [
     {
      "k": "real",
      "score": 2,
-     "reason": "Policy rate 4.00% against Core CPI of 2.8% (Oct): a real rate of about +1.2%.",
+     "reason": "Policy rate 4.00% against Core CPI of 2.8% (Oct 2026): a real rate of about +1.2%.",
      "by": "formula"
     },
     {
@@ -336,7 +401,7 @@
     {
      "k": "infl",
      "score": 1,
-     "reason": "Core CPI 2.8% (Oct) against a 2% target; headline 3.6% (Oct).",
+     "reason": "Core CPI 2.8% (Oct 2026) against a 2% target; headline 3.6% (Oct 2026).",
      "by": "formula"
     },
     {
@@ -366,17 +431,17 @@
     [
      "Policy rate",
      "4.00%",
-     "raised 5 Nov"
+     "raised 25bp, effective 5 Nov 2026"
     ],
     [
      "Core CPI",
      "2.8%",
-     "Oct"
+     "Oct 2026"
     ],
     [
      "Headline CPI",
      "3.6%",
-     "Oct"
+     "Oct 2026"
     ],
     [
      "Composite PMI",
@@ -397,8 +462,27 @@
   "JPY": {
    "name": "Japanese yen",
    "cb": "Bank of Japan",
+   "cbShort": "BoJ",
    "country": "Japan",
    "next": "BoJ decision 18 Dec",
+   "facts": {
+    "rate": 1.25,
+    "rateLabel": "1.25%",
+    "ratePeriod": "raised 25bp, effective 24 Sep 2026",
+    "rateChange": {
+     "date": "2026-09-24",
+     "from": 1,
+     "to": 1.25
+    },
+    "head": 2.1,
+    "headPeriod": "Sep 2026",
+    "core": 2.1,
+    "coreLabel": "Core CPI (ex fresh food)",
+    "corePeriod": "Sep",
+    "target": 2,
+    "targetLabel": "2%",
+    "real": -0.8
+   },
    "score": -4,
    "bias": 0,
    "factors": [
@@ -446,12 +530,17 @@
     [
      "Policy rate",
      "1.25%",
-     "held 30 Oct"
+     "raised 25bp, effective 24 Sep 2026"
     ],
     [
      "Core CPI (ex fresh food)",
      "2.1%",
      "Sep"
+    ],
+    [
+     "Headline CPI",
+     "2.1%",
+     "Sep 2026"
     ],
     [
      "Composite PMI",
@@ -477,15 +566,34 @@
   "CAD": {
    "name": "Canadian dollar",
    "cb": "Bank of Canada",
+   "cbShort": "BoC",
    "country": "Canada",
    "next": "BoC decision 9 Dec",
+   "facts": {
+    "rate": 2.5,
+    "rateLabel": "2.50%",
+    "ratePeriod": "raised 25bp, effective 29 Oct 2026",
+    "rateChange": {
+     "date": "2026-10-29",
+     "from": 2.25,
+     "to": 2.5
+    },
+    "head": 3.1,
+    "headPeriod": "Oct 2026",
+    "core": 1.9,
+    "coreLabel": "CPI-trim and CPI-median, average",
+    "corePeriod": "Oct 2026",
+    "target": 2,
+    "targetLabel": "2%",
+    "real": 0.6
+   },
    "score": 2,
    "bias": 0,
    "factors": [
     {
      "k": "real",
      "score": 1,
-     "reason": "Policy rate 2.50% against CPI excluding energy of 2% (Oct): a real rate of about +0.5%.",
+     "reason": "Policy rate 2.50% against CPI-trim and CPI-median, average of 1.9% (Oct 2026): a real rate of about +0.6%.",
      "by": "formula"
     },
     {
@@ -496,7 +604,7 @@
     {
      "k": "infl",
      "score": 0,
-     "reason": "CPI excluding energy 2% (Oct) against a 2% target; headline 3.1% (Oct).",
+     "reason": "CPI-trim and CPI-median, average 1.9% (Oct 2026) against a 2% target; headline 3.1% (Oct 2026).",
      "by": "formula"
     },
     {
@@ -526,17 +634,17 @@
     [
      "Policy rate",
      "2.50%",
-     "as of 2026-11-26"
+     "raised 25bp, effective 29 Oct 2026"
     ],
     [
-     "CPI excluding energy",
-     "2%",
-     "Oct"
+     "CPI-trim and CPI-median, average",
+     "1.9%",
+     "Oct 2026"
     ],
     [
      "Headline CPI",
      "3.1%",
-     "Oct"
+     "Oct 2026"
     ],
     [
      "Composite PMI",
@@ -557,15 +665,34 @@
   "AUD": {
    "name": "Australian dollar",
    "cb": "Reserve Bank of Australia",
+   "cbShort": "RBA",
    "country": "Australia",
    "next": "RBA decision 8 Dec",
+   "facts": {
+    "rate": 4.85,
+    "rateLabel": "4.85%",
+    "ratePeriod": "raised 25bp, effective 4 Nov 2026",
+    "rateChange": {
+     "date": "2026-11-04",
+     "from": 4.6,
+     "to": 4.85
+    },
+    "head": 4.9,
+    "headPeriod": "Oct 2026",
+    "core": 3.7,
+    "coreLabel": "Trimmed mean CPI",
+    "corePeriod": "quarter to Sep 2026",
+    "target": 2.5,
+    "targetLabel": "2 to 3%",
+    "real": 1.1
+   },
    "score": -9,
    "bias": 0,
    "factors": [
     {
      "k": "real",
      "score": 2,
-     "reason": "Policy rate 4.85% against Trimmed mean CPI of 3.6% (Sep): a real rate of about +1.3%.",
+     "reason": "Policy rate 4.85% against Trimmed mean CPI of 3.7% (quarter to Sep 2026): a real rate of about +1.2%.",
      "by": "formula"
     },
     {
@@ -576,7 +703,7 @@
     {
      "k": "infl",
      "score": 2,
-     "reason": "Trimmed mean CPI 3.6% (Sep) against a 2 to 3% target; headline 4.3% (Sep).",
+     "reason": "Trimmed mean CPI 3.7% (quarter to Sep 2026) against a 2 to 3% target; headline 4.9% (Oct 2026).",
      "by": "formula"
     },
     {
@@ -606,17 +733,17 @@
     [
      "Policy rate",
      "4.85%",
-     "raised 3 Nov"
+     "raised 25bp, effective 4 Nov 2026"
     ],
     [
      "Trimmed mean CPI",
-     "3.6%",
-     "Sep"
+     "3.7%",
+     "quarter to Sep 2026"
     ],
     [
      "Headline CPI",
-     "4.3%",
-     "Sep"
+     "4.9%",
+     "Oct 2026"
     ],
     [
      "Composite PMI",
@@ -637,15 +764,34 @@
   "NZD": {
    "name": "New Zealand dollar",
    "cb": "Reserve Bank of New Zealand",
+   "cbShort": "RBNZ",
    "country": "New Zealand",
    "next": "RBNZ decision 9 Dec",
+   "facts": {
+    "rate": 2.75,
+    "rateLabel": "2.75%",
+    "ratePeriod": "raised 25bp, effective 3 Sep 2026",
+    "rateChange": {
+     "date": "2026-09-03",
+     "from": 2.5,
+     "to": 2.75
+    },
+    "head": 3.7,
+    "headPeriod": "Sep 2026",
+    "core": 3.7,
+    "coreLabel": "CPI (no core series)",
+    "corePeriod": "Sep 2026",
+    "target": 2,
+    "targetLabel": "1 to 3%",
+    "real": -1
+   },
    "score": -30,
    "bias": -1,
    "factors": [
     {
      "k": "real",
      "score": -2,
-     "reason": "Policy rate 2.75% against CPI (no core series) of 3.7% (Q3): a real rate of about -0.9%.",
+     "reason": "Policy rate 2.75% against CPI (no core series) of 3.7% (Sep 2026): a real rate of about -0.9%.",
      "by": "formula"
     },
     {
@@ -656,7 +802,7 @@
     {
      "k": "infl",
      "score": 2,
-     "reason": "CPI (no core series) 3.7% (Q3) against a 1 to 3% target.",
+     "reason": "CPI (no core series) 3.7% (Sep 2026) against a 1 to 3% target.",
      "by": "formula"
     },
     {
@@ -686,17 +832,17 @@
     [
      "Policy rate",
      "2.75%",
-     "held 28 Oct"
+     "raised 25bp, effective 3 Sep 2026"
     ],
     [
      "CPI (no core series)",
      "3.7%",
-     "Q3"
+     "Sep 2026"
     ],
     [
      "Headline CPI",
      "3.7%",
-     "Q3"
+     "Sep 2026"
     ],
     [
      "Unemployment",
@@ -712,15 +858,34 @@
   "CHF": {
    "name": "Swiss franc",
    "cb": "Swiss National Bank",
+   "cbShort": "SNB",
    "country": "Switzerland",
    "next": "SNB decision 10 Dec",
+   "facts": {
+    "rate": 0,
+    "rateLabel": "0.00%",
+    "ratePeriod": "cut 25bp, effective 20 Jun 2025",
+    "rateChange": {
+     "date": "2025-06-20",
+     "from": 0.25,
+     "to": 0
+    },
+    "head": 1.5,
+    "headPeriod": "Oct 2026",
+    "core": 0.5,
+    "coreLabel": "Core CPI",
+    "corePeriod": "Oct 2026",
+    "target": 1,
+    "targetLabel": "0 to 2%",
+    "real": -0.5
+   },
    "score": 4,
    "bias": 0,
    "factors": [
     {
      "k": "real",
      "score": -1,
-     "reason": "Policy rate 0% against Core CPI of 0.5% (Oct): a real rate of about -0.5%.",
+     "reason": "Policy rate 0.00% against Core CPI of 0.5% (Oct 2026): a real rate of about -0.5%.",
      "by": "formula"
     },
     {
@@ -731,7 +896,7 @@
     {
      "k": "infl",
      "score": -1,
-     "reason": "Core CPI 0.5% (Oct) against a 0 to 2% target; headline 1.5% (Oct).",
+     "reason": "Core CPI 0.5% (Oct 2026) against a 0 to 2% target; headline 1.5% (Oct 2026).",
      "by": "formula"
     },
     {
@@ -760,18 +925,18 @@
    "keyData": [
     [
      "Policy rate",
-     "0%",
-     "held 24 Sep"
+     "0.00%",
+     "cut 25bp, effective 20 Jun 2025"
     ],
     [
      "Core CPI",
      "0.5%",
-     "Oct"
+     "Oct 2026"
     ],
     [
      "Headline CPI",
      "1.5%",
-     "Oct"
+     "Oct 2026"
     ],
     [
      "Manufacturing PMI",
@@ -787,15 +952,34 @@
   "SEK": {
    "name": "Swedish krona",
    "cb": "Riksbank",
+   "cbShort": "Riksbank",
    "country": "Sweden",
    "next": "Riksbank decision 16 Dec",
+   "facts": {
+    "rate": 2,
+    "rateLabel": "2.00%",
+    "ratePeriod": "raised 25bp, effective 11 Nov 2026",
+    "rateChange": {
+     "date": "2026-11-11",
+     "from": 1.75,
+     "to": 2
+    },
+    "head": 0.9,
+    "headPeriod": "Oct 2026",
+    "core": 1.1,
+    "coreLabel": "CPIF",
+    "corePeriod": "Oct 2026",
+    "target": 2,
+    "targetLabel": "2%",
+    "real": 0.9
+   },
    "score": 7,
    "bias": 0,
    "factors": [
     {
      "k": "real",
      "score": 1,
-     "reason": "Policy rate 2.00% against CPIF of 1.1% (Oct): a real rate of about +0.9%.",
+     "reason": "Policy rate 2.00% against CPIF of 1.1% (Oct 2026): a real rate of about +0.9%.",
      "by": "formula"
     },
     {
@@ -806,7 +990,7 @@
     {
      "k": "infl",
      "score": -1,
-     "reason": "CPIF 1.1% (Oct) against a 2% target; headline 0.9% (Oct).",
+     "reason": "CPIF 1.1% (Oct 2026) against a 2% target; headline 0.9% (Oct 2026).",
      "by": "formula"
     },
     {
@@ -836,17 +1020,17 @@
     [
      "Policy rate",
      "2.00%",
-     "raised 4 Nov"
+     "raised 25bp, effective 11 Nov 2026"
     ],
     [
      "CPIF",
      "1.1%",
-     "Oct"
+     "Oct 2026"
     ],
     [
      "Headline CPI",
      "0.9%",
-     "Oct"
+     "Oct 2026"
     ],
     [
      "Unemployment",
@@ -862,15 +1046,34 @@
   "NOK": {
    "name": "Norwegian krone",
    "cb": "Norges Bank",
+   "cbShort": "Norges Bank",
    "country": "Norway",
    "next": "Norges Bank decision 17 Dec",
+   "facts": {
+    "rate": 4.5,
+    "rateLabel": "4.50%",
+    "ratePeriod": "raised 25bp, effective 25 Sep 2026",
+    "rateChange": {
+     "date": "2026-09-25",
+     "from": 4.25,
+     "to": 4.5
+    },
+    "head": 3.6,
+    "headPeriod": "Oct 2026",
+    "core": 2.7,
+    "coreLabel": "CPI-ATE (core)",
+    "corePeriod": "Oct 2026",
+    "target": 2,
+    "targetLabel": "2%",
+    "real": 1.8
+   },
    "score": 11,
    "bias": 0,
    "factors": [
     {
      "k": "real",
      "score": 2,
-     "reason": "Policy rate 4.50% against CPI-ATE (core) of 2.7% (Oct): a real rate of about +1.8%.",
+     "reason": "Policy rate 4.50% against CPI-ATE (core) of 2.7% (Oct 2026): a real rate of about +1.8%.",
      "by": "formula"
     },
     {
@@ -881,7 +1084,7 @@
     {
      "k": "infl",
      "score": 1,
-     "reason": "CPI-ATE (core) 2.7% (Oct) against a 2% target; headline 3.6% (Oct).",
+     "reason": "CPI-ATE (core) 2.7% (Oct 2026) against a 2% target; headline 3.6% (Oct 2026).",
      "by": "formula"
     },
     {
@@ -911,17 +1114,17 @@
     [
      "Policy rate",
      "4.50%",
-     "held 5 Nov"
+     "raised 25bp, effective 25 Sep 2026"
     ],
     [
      "CPI-ATE (core)",
      "2.7%",
-     "Oct"
+     "Oct 2026"
     ],
     [
      "Headline CPI",
      "3.6%",
-     "Oct"
+     "Oct 2026"
     ],
     [
      "Unemployment",
@@ -1419,7 +1622,7 @@
     {
      "k": "infl",
      "score": -1,
-     "reason": "Inflation pressure is read the other way round for stocks. Core CPI 2.6% (Sep) against a 2% target; headline 3.7% (Sep).",
+     "reason": "Inflation pressure is read the other way round for stocks. Core CPI 2.6% (Sep) against a 2% target; headline 3.7% (Sep 2026).",
      "by": "formula"
     },
     {
@@ -1478,7 +1681,7 @@
     {
      "k": "infl",
      "score": -1,
-     "reason": "Inflation pressure is read the other way round for stocks. Core CPI 2.6% (Sep) against a 2% target; headline 3.7% (Sep).",
+     "reason": "Inflation pressure is read the other way round for stocks. Core CPI 2.6% (Sep) against a 2% target; headline 3.7% (Sep 2026).",
      "by": "formula"
     },
     {
@@ -1537,7 +1740,7 @@
     {
      "k": "infl",
      "score": -1,
-     "reason": "Inflation pressure is read the other way round for stocks. Core CPI 2.6% (Sep) against a 2% target; headline 3.7% (Sep).",
+     "reason": "Inflation pressure is read the other way round for stocks. Core CPI 2.6% (Sep) against a 2% target; headline 3.7% (Sep 2026).",
      "by": "formula"
     },
     {
@@ -1596,7 +1799,7 @@
     {
      "k": "infl",
      "score": -1,
-     "reason": "Inflation pressure is read the other way round for stocks. Core HICP 2.5% (Oct flash) against a 2% target; headline 1.9% (Dec 2025).",
+     "reason": "Inflation pressure is read the other way round for stocks. Core HICP 2.6% (Oct 2026) against a 2% target; headline 4% (Oct 2026).",
      "by": "formula"
     },
     {
@@ -1860,8 +2063,105 @@
    "https://www.norges-bank.no/en/topics/monetary-policy/Monetary-policy-meetings/2026/november-2026/"
   ]
  ],
- "changesToday": [],
+ "changesToday": [
+  {
+   "date": "2026-11-28",
+   "asset": "USD",
+   "what": "rate",
+   "from": 3.88,
+   "to": 3.875,
+   "why": "New figure: raised 25bp, effective 17 Sep 2026"
+  },
+  {
+   "date": "2026-11-28",
+   "asset": "EUR",
+   "what": "head",
+   "from": 1.9,
+   "to": 4,
+   "why": "New figure: Oct 2026"
+  },
+  {
+   "date": "2026-11-28",
+   "asset": "EUR",
+   "what": "core",
+   "from": 2.5,
+   "to": 2.6,
+   "why": "New figure: Oct 2026"
+  },
+  {
+   "date": "2026-11-28",
+   "asset": "CAD",
+   "what": "core",
+   "from": 2,
+   "to": 1.9,
+   "why": "New figure: Oct 2026"
+  },
+  {
+   "date": "2026-11-28",
+   "asset": "AUD",
+   "what": "core",
+   "from": 3.6,
+   "to": 3.7,
+   "why": "New figure: quarter to Sep 2026"
+  },
+  {
+   "date": "2026-11-28",
+   "asset": "AUD",
+   "what": "head",
+   "from": 4.3,
+   "to": 4.9,
+   "why": "New figure: Oct 2026"
+  }
+ ],
  "recentChanges": [
+  {
+   "date": "2026-11-28",
+   "asset": "USD",
+   "what": "rate",
+   "from": 3.88,
+   "to": 3.875,
+   "why": "New figure: raised 25bp, effective 17 Sep 2026"
+  },
+  {
+   "date": "2026-11-28",
+   "asset": "EUR",
+   "what": "head",
+   "from": 1.9,
+   "to": 4,
+   "why": "New figure: Oct 2026"
+  },
+  {
+   "date": "2026-11-28",
+   "asset": "EUR",
+   "what": "core",
+   "from": 2.5,
+   "to": 2.6,
+   "why": "New figure: Oct 2026"
+  },
+  {
+   "date": "2026-11-28",
+   "asset": "CAD",
+   "what": "core",
+   "from": 2,
+   "to": 1.9,
+   "why": "New figure: Oct 2026"
+  },
+  {
+   "date": "2026-11-28",
+   "asset": "AUD",
+   "what": "core",
+   "from": 3.6,
+   "to": 3.7,
+   "why": "New figure: quarter to Sep 2026"
+  },
+  {
+   "date": "2026-11-28",
+   "asset": "AUD",
+   "what": "head",
+   "from": 4.3,
+   "to": 4.9,
+   "why": "New figure: Oct 2026"
+  },
   {
    "date": "2026-11-28",
    "asset": "USD",

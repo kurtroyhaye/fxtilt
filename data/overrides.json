@@ -1,0 +1,5 @@
+{
+ "_help": "Put your own scores here to replace the AI or the formula. Example: \"USD\": {\"dir\": {\"score\": 2, \"reason\": \"Fed signalled a December hike.\"}}. Factors for currencies: real, dir, infl, grow, jobs, risk, surp. Factors for indices: rates, grow, infl, earn, risk, fx, surp. Scores run from -2 to 2. Delete a line to hand the score back.",
+ "currencies": {},
+ "indices": {}
+}

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FX Tilt fundamentals</title>
+<meta name="description" content="Free daily forex and index fundamentals: a bias for 10 currencies, a call for 45 pairs, and NQ, ES, Russell 2000, GER40 and Japan 225.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a free fundamentals desk for traders, dense and plain
+   IDEA a precision instrument: one long strength scale with a pointer per currency
+   PICTURE the strength scale, -100 to +100, all ten currencies placed on it
+   COLOUR aluminium ground, black ink, blue for bullish, orange-red for bearish
+   TYPE Geist 600 for figures and titles, Geist 400 for text
+   LAYOUT title over full-width scale, chips and indices below; other views as tabs */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f7f7f8,#1c1e21);--ink:light-dark(#101112,#ececee);--mute:light-dark(#555a61,#9ba1a9);--line:light-dark(#c7cad0,#2e3136);--bull:light-dark(#1d4ed8,#7b9dff);--bear:light-dark(#d8410f,#ff8157);--acc:#ff4f00;--zone:light-dark(#dcdee2,#24272b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-block:12px}
+.brand{font-weight:700;font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;text-decoration:none}
+.brand svg{width:26px;height:26px}
+.asof{color:var(--mute);font-size:14px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px;color:var(--mute)}
+nav a.on{color:var(--ink);background:var(--panel);box-shadow:inset 0 -2px 0 var(--acc)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{padding-block:clamp(20px,3vw,40px) 48px}
+section[data-v]{display:none}
+section[data-v].on{display:block}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance;font-weight:600}
+h2{font-size:22px;letter-spacing:-.01em;margin:0 0 12px;font-weight:600}
+.lede{color:var(--mute);max-width:70ch;margin:0 0 18px;font-size:17px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.fig{position:relative;min-height:280px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;font-family:Geist,system-ui,sans-serif}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:44px;text-decoration:none;display:block}
+.chip:hover{border-color:var(--ink)}
+.chip b{font-size:20px;font-weight:600}
+.chip .sc{float:right;font-weight:600;font-variant-numeric:tabular-nums}
+.chip small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.bias{font-weight:600;white-space:nowrap}
+.b2,.b1{color:var(--bull)}
+.b-1,.b-2{color:var(--bear)}
+.b0{color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:22px}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:5.8em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.rows li:first-child{border-top:0}
+.why{color:var(--mute);font-size:14px}
+.pill{font-weight:600;font-size:14px;white-space:nowrap;padding:3px 9px;border-radius:99px;border:1px solid currentColor}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+input[type=search]{font:16px Geist,system-ui,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);width:min(260px,100%)}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+button{font:inherit;color:inherit}
+.seg button,.btn{min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--panel);border-radius:8px;cursor:pointer;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pair{font-weight:600;white-space:nowrap}
+.div,.meter{position:relative;height:10px;background:var(--zone);border-radius:5px;min-width:90px}
+.div i,.meter i{position:absolute;top:0;height:10px;border-radius:5px}
+.div::after,.meter::after{content:"";position:absolute;left:50%;top:-3px;width:1px;height:16px;background:var(--mute)}
+.star{min-width:44px;min-height:44px;border:0;background:none;cursor:pointer;font-size:20px;color:var(--mute)}
+.star[aria-pressed=true]{color:var(--acc)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px}
+.tabs a{flex:none;min-height:44px;display:flex;align-items:center;padding:8px 14px;border:1px solid var(--line);background:var(--panel);border-radius:8px;font-weight:600;text-decoration:none}
+.tabs a.on{border-color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc)}
+.ch{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;margin-bottom:12px}
+.big{font-size:clamp(40px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.frow{display:grid;grid-template-columns:11em 3em minmax(80px,1fr) minmax(0,2.2fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.frow .nm{font-weight:600}
+.frow .nm small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.frow output{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.reason{color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:99px;background:var(--zone);color:var(--ink);margin-left:4px}
+.ev{font-size:13px;color:var(--mute);margin-top:4px}
+.cal{list-style:none;margin:0;padding:0}
+.cal li{display:grid;grid-template-columns:6.5em 4em minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.cal li:first-child{border-top:0}
+.cal .d{font-size:22px;font-weight:600;line-height:1.1;white-space:nowrap}
+.cal .d small{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.cal .c{font-weight:700}
+.idx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.brief{max-width:900px}
+.brief p{max-width:70ch}
+.brief h3{font-size:18px;margin:22px 0 6px}
+.brief .rows li{grid-template-columns:7.5em minmax(0,1fr)}
+.note{font-size:14px;color:var(--mute);margin-top:18px;max-width:80ch}
+.err{border-color:var(--bear)}
+@media(max-width:1000px){.chips,.idx{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.frow{grid-template-columns:10em 3em minmax(0,1fr)}.frow .reason{grid-column:1/-1}}
+@media(max-width:600px){.chips,.idx{grid-template-columns:repeat(2,minmax(0,1fr))}nav{margin-left:0;width:100%}.fig{min-height:310px}.cal li{grid-template-columns:5.5em minmax(0,1fr)}.cal .c,.cal .t{grid-column:2}table{font-size:13px}th,td{padding:6px 4px}.why-col{display:none}.frow{grid-template-columns:minmax(0,1fr) 3em}.frow .meter{grid-column:1/-1}.rows li{grid-template-columns:5.5em minmax(0,1fr)}.rows li .pill{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="#overview"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="11" width="24" height="4" rx="2" fill="currentColor" opacity=".25"/><path d="M13 4l5 7H8z" fill="#ff4f00"/><circle cx="13" cy="13" r="3" fill="currentColor"/></svg>FX Tilt</a>
+  <span class="asof" id="asof">Loading...</span>
+  <nav id="nav"><a href="#overview">Overview</a><a href="#pairs">Pairs</a><a href="#ccy-usd" data-k="ccy">Currencies</a><a href="#indices" data-k="idx">Indices</a><a href="#calendar">Calendar</a><a href="#briefing">Briefing</a><a href="#method">Method</a></nav>
+</div></header>
+<main class="wrap" id="main">
+
+<section data-v="overview">
+  <h1 id="ovTitle">FX Tilt</h1>
+  <p class="lede" id="ovLede"></p>
+  <div class="panel"><div class="fig" id="scale" role="img" aria-label="Currency strength scale from bearish to bullish"></div></div>
+  <div class="chips" id="chips"></div>
+  <h2 style="margin-top:24px">Indices</h2>
+  <div class="idx" id="idxChips"></div>
+  <div class="two">
+    <div class="panel"><h2>Strongest pair calls</h2><ul class="rows" id="topPairs"></ul><p class="note"><a href="#pairs">See all 45 pairs</a></p></div>
+    <div class="panel"><h2>Your alerts</h2><div id="alerts"></div></div>
+  </div>
+</section>
+
+<section data-v="pairs">
+  <h1>A call for every pair</h1>
+  <p class="lede">Each call is the base currency's score minus the quote currency's. Star a pair to follow it; when its call turns you get an alert on the Overview.</p>
+  <div class="ctrl">
+    <input type="search" id="q" placeholder="Search, e.g. JPY" aria-label="Search pairs">
+    <div class="seg" id="pf"><button data-f="all" aria-pressed="true">All 45</button><button data-f="watch" aria-pressed="false">Watchlist</button><button data-f="strong" aria-pressed="false">Strong calls</button></div>
+  </div>
+  <div class="panel scroll"><table><thead><tr><th>Pair</th><th>Call</th><th class="num">Gap</th><th style="min-width:110px">Bearish to bullish</th><th class="num why-col">Rate</th><th class="why-col">Main driver</th><th>Watch</th></tr></thead><tbody id="pairBody"></tbody></table></div>
+  <p class="note" id="pxNote"></p>
+</section>
+
+<section data-v="ccy"><div class="tabs" id="ctabs"></div><div id="cview"></div></section>
+<section data-v="idx"><div class="tabs" id="itabs"></div><div id="iview"></div></section>
+
+<section data-v="calendar">
+  <h1>What can turn the calls next</h1>
+  <p class="lede">Central bank decisions and the big releases ahead. Times are local to the issuer unless shown in ET.</p>
+  <div class="panel"><ul class="cal" id="cal"></ul></div>
+</section>
+
+<section data-v="briefing"><div class="panel brief" id="brief"></div></section>
+
+<section data-v="method">
+  <h1>How the scores work</h1>
+  <p class="lede">Each currency and index gets a score from -2 to +2 on seven factors. Weighted together they give a score from -100 to +100, which sets the bias. A pair's call is the gap between its two currencies. The site updates itself once a day.</p>
+  <div class="two" style="margin-top:0">
+    <div class="panel scroll"><h2>Currency factors</h2><table><thead><tr><th>Factor</th><th>What it reads</th><th>Scored by</th><th class="num">Weight</th></tr></thead><tbody id="mf"></tbody></table>
+    <h2 style="margin-top:20px">Index factors</h2><table><thead><tr><th>Factor</th><th>What it reads</th><th>Scored by</th></tr></thead><tbody id="mi"></tbody></table></div>
+    <div class="panel"><h2>Thresholds</h2><table><thead><tr><th>Bias</th><th class="num">Score</th><th class="num">Pair gap</th></tr></thead><tbody>
+      <tr><td class="bias b2">Strong bullish</td><td class="num">45 or more</td><td class="num">40 or more</td></tr>
+      <tr><td class="bias b1">Bullish</td><td class="num">15 to 44</td><td class="num">15 to 39</td></tr>
+      <tr><td class="bias b0">Neutral</td><td class="num">-14 to 14</td><td class="num">-14 to 14</td></tr>
+      <tr><td class="bias b-1">Bearish</td><td class="num">-44 to -15</td><td class="num">-39 to -15</td></tr>
+      <tr><td class="bias b-2">Strong bearish</td><td class="num">-45 or less</td><td class="num">-40 or less</td></tr></tbody></table>
+      <h2 style="margin-top:20px">How the AI is kept honest</h2>
+      <p class="reason">The AI only sees real headlines from central bank and market news feeds. A score can only change if the AI names a headline that really appeared, and it can move at most one point a day, or two on a central bank meeting day. A new figure is only accepted if the exact number appears in a real headline. Every change is logged in the Briefing. Scores tagged "set by you" come from the site owner's override file and always win.</p></div>
+  </div>
+  <div class="panel" style="margin-top:16px"><h2>Today's data run</h2><div id="runStatus" class="reason"></div>
+  <h2 style="margin-top:20px">Seed sources, checked 27 Nov 2026</h2><ul id="srcs"></ul>
+  <p class="note">FX Tilt is free educational information, not financial advice. Scores are a structured opinion on fundamentals and leave out price action, positioning and your own risk. Index scores describe the cash index behind each futures contract.</p></div>
+</section>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('fxtilt-'+k));localStorage.setItem('fxtilt-'+k,JSON.stringify(v))}catch(e){return null}};
+const sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
+const col=l=>l>0?'var(--bull)':l<0?'var(--bear)':'var(--mute)';
+const fmtD=(iso,o)=>new Date(iso+'T12:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',...o});
+let D=null,L={},watch=store('watch')||['EUR/USD','USD/JPY','AUD/NZD'],pf='all';
+const tagBy=by=>by==='AI'?'<span class="tag">AI</span>':by==='you'?'<span class="tag">set by you</span>':'';
+
+function drawScale(){
+  const s=$('scale');if(!D||!s.clientWidth)return;const Wd=s.clientWidth,H=s.clientHeight,nar=Wd<520,m=nar?18:34,y0=nar?H/2-8:H/2-14;
+  const x=v=>m+(v+100)/200*(Wd-2*m);
+  const zones=[[-100,-45,'var(--bear)',.28],[-45,-15,'var(--bear)',.12],[-15,15,'var(--mute)',.1],[15,45,'var(--bull)',.12],[45,100,'var(--bull)',.28]];
+  let h=zones.map(z=>`<rect x="${x(z[0])}" y="${y0-9}" width="${x(z[1])-x(z[0])}" height="18" fill="${z[2]}" opacity="${z[3]}"/>`).join('');
+  h+=[-100,-50,0,50,100].map(v=>`<line x1="${x(v)}" x2="${x(v)}" y1="${y0-14}" y2="${y0+14}" stroke="var(--mute)"/>`).join('');
+  h+=`<text x="${x(-100)}" y="${H-10}" font-size="14" fill="var(--bear)" font-weight="600">Bearish</text><text x="${x(0)}" y="${H-10}" font-size="14" fill="var(--mute)" text-anchor="middle">Neutral</text><text x="${x(100)}" y="${H-10}" font-size="14" fill="var(--bull)" font-weight="600" text-anchor="end">Bullish</text>`;
+  const items=D.order.map(c=>({c,v:D.currencies[c].score,l:D.currencies[c].bias})).sort((a,b)=>a.v-b.v);
+  const gap=nar?38:66,lanes=nar?[y0-36,y0+44,y0-62,y0+70,y0-88,y0+96,y0-114,y0+122]:[y0-44,y0+52,y0-80,y0+88,y0-112,y0+120],last=lanes.map(()=>-1e9);
+  items.forEach(it=>{const px=x(it.v);let k=lanes.findIndex((_,i)=>px-last[i]>=gap);if(k<0)k=last.indexOf(Math.min(...last));last[k]=px;const ly=lanes[k],up=ly<y0,tx=Math.max(22,Math.min(Wd-22,px));
+    h+=`<a href="#ccy-${it.c.toLowerCase()}"><line x1="${px}" x2="${tx}" y1="${y0+(up?-9:9)}" y2="${ly+(up?6:-18)}" stroke="${col(it.l)}" stroke-width="1.5"/><circle cx="${px}" cy="${y0}" r="7" fill="${col(it.l)}" stroke="var(--panel)" stroke-width="2"/><text x="${tx}" y="${ly}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${esc(it.c)}${nar?'':` <tspan fill="${col(it.l)}" font-weight="600">${sg(it.v)}</tspan>`}</text></a>`});
+  s.innerHTML=`<svg viewBox="0 0 ${Wd} ${H}">${h}</svg>`;
+}
+const ro=new ResizeObserver(()=>drawScale());ro.observe($('scale'));
+
+function overview(){
+  const C=D.currencies,ranked=D.order.map(c=>({c,...C[c]})).sort((a,b)=>b.score-a.score),top=ranked[0],bot=ranked[ranked.length-1];
+  const lead=(a,dir)=>{let best=null,bv=0;a.factors.forEach((f,i)=>{const v=f.score*D.factors[i].w*dir;if(v>bv){bv=v;best=f}});return best};
+  $('ovTitle').textContent=`The ${top.name.replace(/^(Euro)$/,'euro')} leads, the ${bot.name.replace(/^(Euro)$/,'euro')} lags`;
+  const tl=lead(top,1),bl=lead(bot,-1);
+  $('ovLede').textContent=`${top.c||ranked[0].c} scores ${sg(top.score)}, ${L[top.bias].toLowerCase()}${tl?': '+tl.reason.replace(/\.$/,''):''}. ${bot.c} scores ${sg(bot.score)}, ${L[bot.bias].toLowerCase()}${bl?': '+bl.reason.replace(/\.$/,''):''}.`;
+  $('chips').innerHTML=D.order.map(c=>{const a=C[c];return `<a class="chip" href="#ccy-${c.toLowerCase()}"><b>${esc(c)}</b><span class="sc b${a.bias}">${sg(a.score)}</span><small class="bias b${a.bias}">${L[a.bias]}</small><small>${esc(a.next)}</small></a>`}).join('');
+  $('idxChips').innerHTML=Object.entries(D.indices).map(([k,a])=>`<a class="chip" href="#idx-${k.toLowerCase()}"><b>${esc(k)}</b><span class="sc b${a.bias}">${sg(a.score)}</span><small class="bias b${a.bias}">${L[a.bias]}</small><small>${esc(a.name)}</small></a>`).join('');
+  const ps=[...D.pairs].sort((a,b)=>Math.abs(b.g)-Math.abs(a.g)).slice(0,6);
+  $('topPairs').innerHTML=ps.map(p=>`<li><span class="pair">${esc(p.p)}</span><span class="why">${esc(p.drv)}. Gap ${sg(p.g)}.</span><span class="pill b${p.l}">${L[p.l]}</span></li>`).join('');
+  drawScale();alerts();
+}
+function alerts(){
+  const now={};D.pairs.forEach(p=>now[p.p]=p.l);
+  const seen=store('seen'),turned=[];
+  if(seen)watch.forEach(p=>{if(seen[p]!==undefined&&seen[p]!==now[p])turned.push(`<li><span class="pair">${esc(p)}</span><span class="why">Was ${L[seen[p]].toLowerCase()}</span><span class="pill b${now[p]}">${L[now[p]]}</span></li>`)});
+  $('alerts').innerHTML=(turned.length?`<ul class="rows">${turned.join('')}</ul><button class="btn" id="ack">Mark as seen</button>`:'<p class="reason">No call on your watchlist has turned since your last visit.</p>')+
+  (watch.length?`<h2 style="margin-top:16px;font-size:18px">Following</h2><ul class="rows">${watch.filter(p=>now[p]!==undefined).map(p=>{const pp=D.pairs.find(x=>x.p===p);return `<li><span class="pair">${esc(p)}</span><span class="why">${esc(pp.drv)}. Gap ${sg(pp.g)}.</span><span class="pill b${pp.l}">${L[pp.l]}</span></li>`}).join('')}</ul>`:'<p class="reason">Star pairs on the <a href="#pairs">Pairs</a> tab to follow them.</p>');
+  const a=$('ack');if(a)a.onclick=()=>{store('seen',now);alerts()};
+  if(!seen)store('seen',now);
+}
+function pairTable(){
+  const q=$('q').value.trim().toUpperCase();let ps=D.pairs;
+  if(q)ps=ps.filter(p=>p.p.includes(q));if(pf==='watch')ps=ps.filter(p=>watch.includes(p.p));if(pf==='strong')ps=ps.filter(p=>Math.abs(p.l)===2);
+  ps=[...ps].sort((a,b)=>b.g-a.g);
+  $('pairBody').innerHTML=ps.length?ps.map(p=>{const w=Math.min(50,Math.abs(p.g)/2),on=watch.includes(p.p);return `<tr><td class="pair">${esc(p.p)}</td><td><span class="bias b${p.l}">${L[p.l]}</span></td><td class="num">${sg(p.g)}</td><td><div class="div"><i style="${p.g>=0?'left:50%':'right:50%'};width:${w}%;background:${col(p.l)}"></i></div></td><td class="num why-col">${p.price!=null?esc(p.price):'–'}</td><td class="why-col reason">${esc(p.drv)}${p.note?'. '+esc(p.note):''}</td><td><button class="star" data-p="${esc(p.p)}" aria-pressed="${on}" aria-label="Follow ${esc(p.p)}">${on?'★':'☆'}</button></td></tr>`}).join(''):`<tr><td colspan="7" class="reason">No pairs match.${pf==='watch'?' Star a pair to add it to your watchlist.':''}</td></tr>`;
+  document.querySelectorAll('.star').forEach(b=>b.onclick=()=>{const p=b.dataset.p;watch=watch.includes(p)?watch.filter(x=>x!==p):[...watch,p];store('watch',watch);pairTable()});
+  $('pxNote').textContent=D.status?.fx==='ok'?'Rates are the latest ECB reference rates, for context only.':'Rates are not available on this update.';
+}
+$('q').addEventListener('input',pairTable);
+document.querySelectorAll('#pf button').forEach(b=>b.onclick=()=>{pf=b.dataset.f;document.querySelectorAll('#pf button').forEach(x=>x.setAttribute('aria-pressed',x===b));pairTable()});
+
+function factorRows(a,defs,w){
+  return a.factors.map((f,i)=>{const wd=Math.abs(f.score)*25;const ev=(f.evidence||[]).map(e=>e.l?`<a href="${esc(e.l)}" target="_blank" rel="noopener">${esc(e.t)}</a>`:esc(e.t)).join('; ');
+    return `<div class="frow"><div class="nm">${esc(defs[i].n)}${tagBy(f.by)}<small>weight ${w?w[defs[i].k]:defs[i].w}</small></div><output>${sg(f.score)}</output><div class="meter"><i style="${f.score>=0?'left:50%':'right:50%'};width:${wd}%;background:${col(f.score)}"></i></div><div class="reason">${esc(f.reason)}${f.asOf?` <span class="ev">(${fmtD(f.asOf,{day:'numeric',month:'short'})})</span>`:''}${ev?`<div class="ev">Based on: ${ev}</div>`:''}</div></div>`}).join('');
+}
+function ccyView(c){
+  $('ctabs').innerHTML=D.order.map(x=>`<a href="#ccy-${x.toLowerCase()}" class="${x===c?'on':''}">${esc(x)}</a>`).join('');
+  const a=D.currencies[c];
+  const ps=D.pairs.filter(p=>p.b===c||p.q===c).map(p=>({o:p.b===c?p.q:p.b,g:p.b===c?p.g:-p.g})).sort((x,y)=>y.g-x.g);
+  $('cview').innerHTML=`<div class="ch"><h1 style="margin:0">${esc(a.name)}</h1><span class="reason">${esc(a.cb)}. ${esc(a.next)}.</span></div>
+  <div class="two" style="margin-top:0"><div class="panel"><div class="ch"><span class="big b${a.bias}">${sg(a.score)}</span><span class="bias b${a.bias}" style="font-size:22px">${L[a.bias]}</span></div>${factorRows(a,D.factors)}</div>
+  <div><div class="panel"><h2>Key data</h2><table>${a.keyData.map(r=>`<tr><td>${esc(r[0])}</td><td class="num"><b>${esc(r[1])}</b></td><td class="reason">${esc(r[2]||'')}</td></tr>`).join('')}</table></div>
+  <div class="panel" style="margin-top:16px"><h2>${esc(c)} against the others</h2><ul class="rows">${ps.map(p=>{const l=p.g>=40?2:p.g>=15?1:p.g>-15?0:p.g>-40?-1:-2;return `<li><span class="pair">${esc(c)}/${esc(p.o)}</span><span class="why">gap ${sg(p.g)}</span><span class="pill b${l}">${L[l]}</span></li>`}).join('')}</ul><p class="note">Shown with ${esc(c)} first, so bullish means ${esc(c)} stronger.</p></div></div></div>`;
+}
+function idxView(k){
+  const keys=Object.keys(D.indices);if(!D.indices[k])k=keys[0];
+  $('itabs').innerHTML=keys.map(x=>`<a href="#idx-${x.toLowerCase()}" class="${x===k?'on':''}">${esc(x)}</a>`).join('');
+  const a=D.indices[k],h=D.currencies[a.home];
+  $('iview').innerHTML=`<div class="ch"><h1 style="margin:0">${esc(a.name)}</h1><span class="reason">${esc(a.contract)}. Home economy: ${esc(h.country)}${a.price?`. Last close ${esc(a.price.v.toLocaleString('en-GB'))} (${esc(a.price.date)})`:''}.</span></div>
+  <div class="two" style="margin-top:0"><div class="panel"><div class="ch"><span class="big b${a.bias}">${sg(a.score)}</span><span class="bias b${a.bias}" style="font-size:22px">${L[a.bias]}</span></div>${factorRows(a,D.indexFactors,a.weights)}</div>
+  <div class="panel"><h2>All five indices</h2><ul class="rows">${keys.map(x=>{const i=D.indices[x];return `<li><span class="pair"><a href="#idx-${x.toLowerCase()}">${esc(x)}</a></span><span class="why">${esc(i.name)}, score ${sg(i.score)}</span><span class="pill b${i.bias}">${L[i.bias]}</span></li>`}).join('')}</ul>
+  <p class="note">Stocks read rates the other way round from currencies: a central bank leaning to hike helps its currency but weighs on its stock market. The Russell 2000 is weighted most to rates and growth; the Japan 225 is weighted most to the yen.</p></div></div>`;
+}
+function calendar(){
+  $('cal').innerHTML=D.calendar.length?D.calendar.map(e=>`<li><div class="d">${fmtD(e[0],{day:'numeric',month:'short'})}<small>${fmtD(e[0],{weekday:'long'})}</small></div><div class="c">${esc(e[1])}</div><div class="t"><b>${esc(e[2])}</b><div class="reason">${esc(e[3])}</div></div></li>`).join(''):'<li class="reason">No events loaded.</li>';
+}
+function briefing(){
+  const C=D.currencies,ranked=D.order.map(c=>({c,...C[c]})).sort((a,b)=>b.score-a.score),ps=[...D.pairs].sort((a,b)=>Math.abs(b.g)-Math.abs(a.g)),soon=D.calendar.filter(e=>(new Date(e[0])-new Date(D.date))/864e5<=14);
+  const ch=D.changesToday||[],rc=(D.recentChanges||[]).filter(x=>!ch.includes(x)).slice(0,12);
+  const chRow=x=>`<li><span class="pair">${esc(x.asset)}</span><span>${esc(x.what)}: ${esc(x.from??'new')} to <b>${esc(x.to)}</b><span class="why">. ${esc(x.why)}</span></span></li>`;
+  const ix=Object.entries(D.indices).sort((a,b)=>b[1].score-a[1].score);
+  $('brief').innerHTML=`<h1>Daily brief</h1><p class="reason">${fmtD(D.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p>
+  <h3>The board</h3><p>Strongest to weakest: ${ranked.map(r=>`${esc(r.c)} ${sg(r.score)}`).join(', ')}.</p>
+  <h3>Indices</h3><p>${ix.map(([k,a])=>`${esc(k)} ${sg(a.score)} (${L[a.bias].toLowerCase()})`).join(', ')}.</p>
+  <h3>Strongest calls</h3><p>${ps.slice(0,4).map(p=>`${esc(p.p)} is ${L[p.l].toLowerCase()} (gap ${sg(p.g)}): ${esc(p.drv)}.`).join(' ')}</p>
+  <h3>What changed today</h3>${ch.length?`<ul class="rows">${ch.map(chRow).join('')}</ul>`:'<p class="reason">No scores, biases or calls changed on today’s run.</p>'}
+  ${rc.length?`<h3>Earlier changes</h3><ul class="rows">${rc.map(x=>chRow({...x,asset:x.asset+' '+fmtD(x.date,{day:'numeric',month:'short'})})).join('')}</ul>`:''}
+  <h3>The next two weeks</h3>${soon.length?`<ul class="rows">${soon.map(e=>`<li><span class="pair">${fmtD(e[0],{weekday:'short',day:'numeric',month:'short'})}</span><span><b>${esc(e[1])}</b> ${esc(e[2])}<span class="why">${e[3]?'. '+esc(e[3]):''}</span></span></li>`).join('')}</ul>`:'<p class="reason">No major events in the next two weeks.</p>'}
+  <p class="note">Free educational information, not financial advice.</p>`;
+}
+function method(){
+  $('mf').innerHTML=D.factors.map(f=>`<tr><td><b>${esc(f.n)}</b></td><td class="reason">${esc(f.d)}</td><td>${f.how==='AI'?'AI':'Formula'}</td><td class="num">${f.w}</td></tr>`).join('');
+  $('mi').innerHTML=D.indexFactors.map(f=>`<tr><td><b>${esc(f.n)}</b></td><td class="reason">${esc(f.d)}</td><td>${f.how==='AI'?'AI':'Formula'}</td></tr>`).join('');
+  const s=D.status||{},fd=s.feeds;
+  $('runStatus').innerHTML=`<p>Last run ${esc(new Date(D.updated).toUTCString())}.</p><ul>${[['AI judgement',s.ai],['US data (FRED)',s.fred],['ECB data',s.ecb],['Bank of Canada data',s.boc],['FX rates',s.fx],['Index prices',s.indexPrices],['News feeds',fd?`${fd.ok.length} working, ${fd.items} recent headlines${fd.failed.length?'. Not reachable: '+fd.failed.join(', '):''}`:null],['Mode',s.mode]].filter(r=>r[1]).map(r=>`<li>${esc(r[0])}: ${esc(r[1])}</li>`).join('')}</ul>`;
+  $('srcs').innerHTML=D.sources.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('');
+}
+function route(){
+  if(!D)return;let h=(location.hash||'#overview').slice(1),v=h,c=null;
+  if(h.startsWith('ccy-')){c=h.slice(4).toUpperCase();if(!D.currencies[c])c='USD';v='ccy'}
+  if(h==='indices'||h.startsWith('idx-')){c=h.startsWith('idx-')?h.slice(4).toUpperCase():null;v='idx'}
+  if(!document.querySelector(`section[data-v="${v}"]`))v='overview';
+  document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',(a.dataset.k||a.getAttribute('href').slice(1))===v));
+  ({overview,pairs:pairTable,calendar,briefing,method})[v]?.();if(v==='ccy')ccyView(c);if(v==='idx')idxView(c);
+  window.scrollTo(0,0);
+}
+fetch('data/scores.json?t='+Date.now()).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+  D=d;L=d.labels;$('asof').textContent=`Updated ${fmtD(d.date,{day:'numeric',month:'short',year:'numeric'})}.`;
+  window.addEventListener('hashchange',route);route();
+}).catch(e=>{$('main').innerHTML=`<div class="panel err"><h1>Scores could not load</h1><p class="reason">The file data/scores.json did not load (${esc(e.message)}). If you opened this page straight from your computer, open it through GitHub Pages instead.</p></div>`});
+}
+</script>
+</body>
+</html>

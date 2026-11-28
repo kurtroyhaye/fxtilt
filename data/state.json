@@ -1,0 +1,568 @@
+{
+ "currencies": {
+  "USD": {
+   "name": "US dollar",
+   "cb": "Federal Reserve",
+   "cbShort": "Fed",
+   "country": "United States",
+   "next": "Fed decision 9 Dec",
+   "facts": {
+    "rate": 3.88,
+    "rateLabel": "3.75 to 4.00%",
+    "ratePeriod": "as of 2026-11-27",
+    "core": 2.6,
+    "coreLabel": "Core CPI",
+    "corePeriod": "Sep",
+    "head": 3.7,
+    "headPeriod": "Sep",
+    "target": 2,
+    "targetLabel": "2%",
+    "pmi": 55.9,
+    "pmiLabel": "Composite PMI",
+    "pmiPeriod": "Oct",
+    "gdp": 3.4,
+    "gdpLabel": "+3.4% annualised",
+    "gdpPeriod": "Q3",
+    "unemp": 4.1,
+    "unempPrev": 4.1,
+    "unempPeriod": "Oct 2026"
+   },
+   "judge": {
+    "dir": {
+     "score": 1,
+     "reason": "Hiked in September; the October hold had two votes for another hike. Next decision 9 Dec."
+    },
+    "risk": {
+     "score": 1,
+     "reason": "An energy exporter and a haven, so it holds up best in the Middle East energy shock."
+    },
+    "surp": {
+     "score": 1,
+     "reason": "Jobs (+165k), Q3 GDP and October CPI all beat forecasts; the October PMI was revised lower."
+    }
+   },
+   "fallback": {}
+  },
+  "EUR": {
+   "name": "Euro",
+   "cb": "European Central Bank",
+   "cbShort": "ECB",
+   "country": "Eurozone",
+   "next": "ECB decision 17 Dec",
+   "facts": {
+    "rate": 2.5,
+    "rateLabel": "2.50%",
+    "ratePeriod": "deposit rate, 2026-11-28",
+    "core": 2.5,
+    "coreLabel": "Core HICP",
+    "corePeriod": "Oct flash",
+    "head": 1.9,
+    "headPeriod": "Dec 2025",
+    "target": 2,
+    "targetLabel": "2%",
+    "pmi": 51.7,
+    "pmiLabel": "Composite PMI",
+    "pmiPeriod": "Oct",
+    "gdp": 0.4,
+    "gdpLabel": "+0.4% q/q",
+    "gdpPeriod": "Q3",
+    "unemp": 6.5,
+    "unempPrev": 6.5,
+    "unempPeriod": "Sep"
+   },
+   "judge": {
+    "dir": {
+     "score": 1,
+     "reason": "Hiked in June and September; markets price a likely hike in December. Next decision 17 Dec."
+    },
+    "risk": {
+     "score": -1,
+     "reason": "A large energy importer, and Lagarde leaves early on 7 Feb 2027."
+    },
+    "surp": {
+     "score": 0,
+     "reason": "Q3 GDP beat forecasts, but the October PMIs missed."
+    }
+   },
+   "fallback": {}
+  },
+  "GBP": {
+   "name": "British pound",
+   "cb": "Bank of England",
+   "cbShort": "BoE",
+   "country": "United Kingdom",
+   "next": "BoE decision 17 Dec",
+   "facts": {
+    "rate": 4,
+    "rateLabel": "4.00%",
+    "ratePeriod": "raised 5 Nov",
+    "core": 2.8,
+    "coreLabel": "Core CPI",
+    "corePeriod": "Oct",
+    "head": 3.6,
+    "headPeriod": "Oct",
+    "target": 2,
+    "targetLabel": "2%",
+    "pmi": 52.9,
+    "pmiLabel": "Composite PMI",
+    "pmiPeriod": "Oct",
+    "gdp": null,
+    "unemp": 4.6,
+    "unempPrev": 4.7,
+    "unempPeriod": "Jul to Sep"
+   },
+   "judge": {
+    "dir": {
+     "score": 1,
+     "reason": "Raised to 4.00% on 5 Nov by 8 to 1, with the one dissent wanting 50bp. Next decision 17 Dec."
+    },
+    "risk": {
+     "score": -1,
+     "reason": "An energy importer; record diesel prices are feeding inflation."
+    },
+    "surp": {
+     "score": 0,
+     "reason": "CPI came in a touch under forecast (3.6% vs 3.7%); the jobless rate fell unexpectedly."
+    }
+   },
+   "fallback": {}
+  },
+  "JPY": {
+   "name": "Japanese yen",
+   "cb": "Bank of Japan",
+   "cbShort": "BoJ",
+   "country": "Japan",
+   "next": "BoJ decision 18 Dec",
+   "facts": {
+    "rate": 1.25,
+    "rateLabel": "1.25%",
+    "ratePeriod": "held 30 Oct",
+    "core": 2.1,
+    "coreLabel": "Core CPI (ex fresh food)",
+    "corePeriod": "Sep",
+    "head": null,
+    "target": 2,
+    "targetLabel": "2%",
+    "pmi": 52.1,
+    "pmiLabel": "Composite PMI",
+    "pmiPeriod": "Oct",
+    "gdp": -0.1,
+    "gdpLabel": "-0.1% annualised",
+    "gdpPeriod": "Q3",
+    "unemp": 2.4,
+    "unempPrev": 2.5,
+    "unempPeriod": "Sep"
+   },
+   "judge": {
+    "dir": {
+     "score": 1,
+     "reason": "Hiked in September; one member voted to hike again in October, so December is live."
+    },
+    "risk": {
+     "score": -1,
+     "reason": "An energy importer, with USD/JPY near 157 keeping intervention talk alive."
+    },
+    "surp": {
+     "score": -1,
+     "reason": "Q3 GDP and Tokyo CPI both came in under forecast."
+    }
+   },
+   "fallback": {}
+  },
+  "CAD": {
+   "name": "Canadian dollar",
+   "cb": "Bank of Canada",
+   "cbShort": "BoC",
+   "country": "Canada",
+   "next": "BoC decision 9 Dec",
+   "facts": {
+    "rate": 2.5,
+    "rateLabel": "2.50%",
+    "ratePeriod": "as of 2026-11-26",
+    "core": 2,
+    "coreLabel": "CPI excluding energy",
+    "corePeriod": "Oct",
+    "head": 3.1,
+    "headPeriod": "Oct",
+    "target": 2,
+    "targetLabel": "2%",
+    "pmi": 48.1,
+    "pmiLabel": "Composite PMI",
+    "pmiPeriod": "Oct",
+    "gdp": null,
+    "unemp": 6.7,
+    "unempPrev": 6.5,
+    "unempPeriod": "Oct"
+   },
+   "judge": {
+    "dir": {
+     "score": 1,
+     "reason": "First hike in three years on 28 Oct, with the door left open. CIBC expects a pause on 9 Dec and a hike in January."
+    },
+    "risk": {
+     "score": 1,
+     "reason": "An oil exporter, so higher energy prices help its trade balance."
+    },
+    "surp": {
+     "score": -1,
+     "reason": "Jobs (-4.7k vs +13.6k expected) and CPI (3.1% vs 3.2%) both missed."
+    }
+   },
+   "fallback": {}
+  },
+  "AUD": {
+   "name": "Australian dollar",
+   "cb": "Reserve Bank of Australia",
+   "cbShort": "RBA",
+   "country": "Australia",
+   "next": "RBA decision 8 Dec",
+   "facts": {
+    "rate": 4.85,
+    "rateLabel": "4.85%",
+    "ratePeriod": "raised 3 Nov",
+    "core": 3.6,
+    "coreLabel": "Trimmed mean CPI",
+    "corePeriod": "Sep",
+    "head": 4.3,
+    "headPeriod": "Sep",
+    "target": 2.5,
+    "targetLabel": "2 to 3%",
+    "pmi": 48.5,
+    "pmiLabel": "Composite PMI",
+    "pmiPeriod": "Oct",
+    "gdp": null,
+    "unemp": 4.9,
+    "unempPrev": 4.7,
+    "unempPeriod": "Oct"
+   },
+   "judge": {
+    "dir": {
+     "score": -1,
+     "reason": "Fifth hike of 2026 on 3 Nov, but three of nine members dissented and the warning of more hikes was dropped."
+    },
+    "risk": {
+     "score": 0,
+     "reason": "A commodity exporter, but it trades with global risk mood."
+    },
+    "surp": {
+     "score": -1,
+     "reason": "The jobless rate came in at 4.9%, well above the 4.7% forecast."
+    }
+   },
+   "fallback": {}
+  },
+  "NZD": {
+   "name": "New Zealand dollar",
+   "cb": "Reserve Bank of New Zealand",
+   "cbShort": "RBNZ",
+   "country": "New Zealand",
+   "next": "RBNZ decision 9 Dec",
+   "facts": {
+    "rate": 2.75,
+    "rateLabel": "2.75%",
+    "ratePeriod": "held 28 Oct",
+    "core": 3.7,
+    "coreLabel": "CPI (no core series)",
+    "corePeriod": "Q3",
+    "head": 3.7,
+    "headPeriod": "Q3",
+    "target": 2,
+    "targetLabel": "1 to 3%",
+    "pmi": null,
+    "gdp": null,
+    "unemp": 5.7,
+    "unempPrev": 5.6,
+    "unempPeriod": "Q3"
+   },
+   "judge": {
+    "dir": {
+     "score": 0,
+     "reason": "A surprise 4 to 3 hold on 28 Oct. The bank says more tightening is likely, but weak jobs cloud a December move."
+    },
+    "risk": {
+     "score": -1,
+     "reason": "A high-beta currency, with an election campaign under way."
+    },
+    "surp": {
+     "score": -1,
+     "reason": "Jobs (unemployment 5.7% vs 5.5% expected) and CPI (3.7% vs 3.8%) both undershot."
+    }
+   },
+   "fallback": {
+    "grow": {
+     "score": -1,
+     "reason": "The RBNZ calls domestic demand subdued, and employment fell 0.1% in Q3.",
+     "by": "formula"
+    }
+   }
+  },
+  "CHF": {
+   "name": "Swiss franc",
+   "cb": "Swiss National Bank",
+   "cbShort": "SNB",
+   "country": "Switzerland",
+   "next": "SNB decision 10 Dec",
+   "facts": {
+    "rate": 0,
+    "rateLabel": "0%",
+    "ratePeriod": "held 24 Sep",
+    "core": 0.5,
+    "coreLabel": "Core CPI",
+    "corePeriod": "Oct",
+    "head": 1.5,
+    "headPeriod": "Oct",
+    "target": 1,
+    "targetLabel": "0 to 2%",
+    "pmi": 56.7,
+    "pmiLabel": "Manufacturing PMI",
+    "pmiPeriod": "Oct",
+    "gdp": null,
+    "unemp": null
+   },
+   "judge": {
+    "dir": {
+     "score": -1,
+     "reason": "On hold at 0%, the lowest among the majors; most analysts see no hike before 2028."
+    },
+    "risk": {
+     "score": 1,
+     "reason": "A safe haven in a tense world, with the SNB ready to act in FX markets."
+    },
+    "surp": {
+     "score": 1,
+     "reason": "October CPI (1.5% vs 1.3%) and the PMI both beat forecasts."
+    }
+   },
+   "fallback": {
+    "jobs": {
+     "score": 0,
+     "reason": "No new signal from the labour market.",
+     "by": "formula"
+    }
+   }
+  },
+  "SEK": {
+   "name": "Swedish krona",
+   "cb": "Riksbank",
+   "cbShort": "Riksbank",
+   "country": "Sweden",
+   "next": "Riksbank decision 16 Dec",
+   "facts": {
+    "rate": 2,
+    "rateLabel": "2.00%",
+    "ratePeriod": "raised 4 Nov",
+    "core": 1.1,
+    "coreLabel": "CPIF",
+    "corePeriod": "Oct",
+    "head": 0.9,
+    "headPeriod": "Oct",
+    "target": 2,
+    "targetLabel": "2%",
+    "pmi": null,
+    "gdp": null,
+    "unemp": 8.1,
+    "unempPrev": null,
+    "unempPeriod": "Sep, unadjusted"
+   },
+   "judge": {
+    "dir": {
+     "score": 1,
+     "reason": "Raised to 2.00% on 4 Nov and says more hikes are likely in the coming year. Next decision 16 Dec."
+    },
+    "risk": {
+     "score": -1,
+     "reason": "A small, trade-driven currency that tends to weaken when markets get nervous."
+    },
+    "surp": {
+     "score": -1,
+     "reason": "October CPI came in under forecast (0.9% vs 1.2%)."
+    }
+   },
+   "fallback": {
+    "grow": {
+     "score": 1,
+     "reason": "The Riksbank says the economy is improving and nearing normal conditions.",
+     "by": "formula"
+    },
+    "jobs": {
+     "score": 0,
+     "reason": "Unemployment 8.1% (Sep, unadjusted): high, but below a year ago.",
+     "by": "formula"
+    }
+   }
+  },
+  "NOK": {
+   "name": "Norwegian krone",
+   "cb": "Norges Bank",
+   "cbShort": "Norges Bank",
+   "country": "Norway",
+   "next": "Norges Bank decision 17 Dec",
+   "facts": {
+    "rate": 4.5,
+    "rateLabel": "4.50%",
+    "ratePeriod": "held 5 Nov",
+    "core": 2.7,
+    "coreLabel": "CPI-ATE (core)",
+    "corePeriod": "Oct",
+    "head": 3.6,
+    "headPeriod": "Oct",
+    "target": 2,
+    "targetLabel": "2%",
+    "pmi": null,
+    "gdp": null,
+    "unemp": 5,
+    "unempPrev": 4.6,
+    "unempPeriod": "Sep (survey)"
+   },
+   "judge": {
+    "dir": {
+     "score": 0,
+     "reason": "Held at 4.50% on 5 Nov after a September hike, and says rates stay elevated for a time. Next decision 17 Dec."
+    },
+    "risk": {
+     "score": 1,
+     "reason": "An oil exporter, so high energy prices support it."
+    },
+    "surp": {
+     "score": -1,
+     "reason": "October CPI (3.6% vs 3.7%) and core inflation both came in below forecast."
+    }
+   },
+   "fallback": {
+    "grow": {
+     "score": 0,
+     "reason": "No fresh growth signal loaded yet.",
+     "by": "formula"
+    }
+   }
+  }
+ },
+ "indices": {
+  "NQ": {
+   "name": "Nasdaq 100",
+   "contract": "NQ futures",
+   "home": "USD",
+   "stooq": "^ndx",
+   "w": {
+    "rates": 1.5,
+    "grow": 1,
+    "infl": 0.75,
+    "earn": 1.5,
+    "risk": 1,
+    "fx": 0.5,
+    "surp": 0.75
+   },
+   "judge": {
+    "earn": {
+     "score": 1,
+     "reason": "AI-driven business investment helped lift US GDP 3.4% in Q3, though big tech spending plans have also set off sharp sell-offs."
+    },
+    "risk": {
+     "score": 0,
+     "reason": "Midterms are over; the Middle East energy shock stays in the background."
+    }
+   }
+  },
+  "ES": {
+   "name": "S&P 500",
+   "contract": "ES futures",
+   "home": "USD",
+   "stooq": "^spx",
+   "w": {
+    "rates": 1.25,
+    "grow": 1,
+    "infl": 0.75,
+    "earn": 1.25,
+    "risk": 1,
+    "fx": 0.5,
+    "surp": 0.75
+   },
+   "judge": {
+    "earn": {
+     "score": 1,
+     "reason": "Consumer spending and AI investment carried strong Q3 growth."
+    },
+    "risk": {
+     "score": 0,
+     "reason": "Midterms are over; the Middle East energy shock stays in the background."
+    }
+   }
+  },
+  "RTY": {
+   "name": "Russell 2000",
+   "contract": "RTY futures",
+   "home": "USD",
+   "stooq": "^rut",
+   "w": {
+    "rates": 1.5,
+    "grow": 1.5,
+    "infl": 0.75,
+    "earn": 0.75,
+    "risk": 1,
+    "fx": 0.25,
+    "surp": 0.75
+   },
+   "judge": {
+    "earn": {
+     "score": 0,
+     "reason": "Smaller firms gain from strong home demand but are the most exposed to higher borrowing costs."
+    },
+    "risk": {
+     "score": 0,
+     "reason": "Mostly domestic businesses, so less exposed to world events than the big indices."
+    }
+   }
+  },
+  "GER40": {
+   "name": "Germany 40 (DAX)",
+   "contract": "GER40 / FDAX",
+   "home": "EUR",
+   "stooq": "^dax",
+   "w": {
+    "rates": 1,
+    "grow": 1,
+    "infl": 0.75,
+    "earn": 1,
+    "risk": 1.25,
+    "fx": 0.75,
+    "surp": 0.75
+   },
+   "judge": {
+    "earn": {
+     "score": 0,
+     "reason": "Eurozone growth is modest (+0.4% in Q3) and the October PMIs slowed."
+    },
+    "risk": {
+     "score": -1,
+     "reason": "Europe imports most of its energy, so the Middle East shock squeezes company margins."
+    }
+   }
+  },
+  "JP225": {
+   "name": "Japan 225 (Nikkei)",
+   "contract": "NKD / JP225",
+   "home": "JPY",
+   "stooq": "^nkx",
+   "w": {
+    "rates": 1,
+    "grow": 1,
+    "infl": 0.5,
+    "earn": 1,
+    "risk": 1,
+    "fx": 1.5,
+    "surp": 0.75
+   },
+   "judge": {
+    "earn": {
+     "score": 0,
+     "reason": "Business investment rose 1.6% in Q3, but consumer spending fell."
+    },
+    "risk": {
+     "score": -1,
+     "reason": "Japan imports its energy, and yen intervention risk near 157 per dollar can jolt exporters."
+    }
+   }
+  }
+ },
+ "started": "2026-11-28"
+}

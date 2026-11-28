@@ -1,8 +1,36 @@
 {
- "updated": "2026-11-28T04:40:53.459Z",
+ "updated": "2026-11-28T05:19:51.255Z",
  "date": "2026-11-28",
  "status": {
-  "mode": "offline test: no network calls"
+  "fred": "ok",
+  "ecb": "ok",
+  "boc": "ok",
+  "fx": "ok",
+  "feeds": {
+   "ok": [
+    "BoC",
+    "Fed",
+    "BoE",
+    "RBA",
+    "ECB",
+    "BoJ",
+    "RBNZ",
+    "investingLive",
+    "Riksbank",
+    "CNBC Economy",
+    "CNBC Markets",
+    "BBC Business",
+    "Action Forex",
+    "SNB"
+   ],
+   "failed": [
+    "FXStreet (HTTP 403)",
+    "Norges Bank (HTTP 404)"
+   ],
+   "items": 113
+  },
+  "indexPrices": "error: HTTP 404",
+  "ai": "ok: 0 of 15 assets judged"
  },
  "factors": [
   {
@@ -124,7 +152,7 @@
    "cb": "Federal Reserve",
    "country": "United States",
    "next": "Fed decision 9 Dec",
-   "score": 65,
+   "score": 59,
    "bias": 2,
    "factors": [
     {
@@ -152,8 +180,8 @@
     },
     {
      "k": "jobs",
-     "score": 1,
-     "reason": "Unemployment 4.1% (Oct), down from 4.2%.",
+     "score": 0,
+     "reason": "Unemployment 4.1% (Oct 2026), unchanged at 4.1%.",
      "by": "formula"
     },
     {
@@ -171,7 +199,7 @@
     [
      "Policy rate",
      "3.75 to 4.00%",
-     "held 28 Oct"
+     "as of 2026-11-27"
     ],
     [
      "Core CPI",
@@ -196,7 +224,7 @@
     [
      "Unemployment",
      "4.1%",
-     "Oct"
+     "Oct 2026"
     ]
    ],
    "price": null
@@ -223,7 +251,7 @@
     {
      "k": "infl",
      "score": 1,
-     "reason": "Core HICP 2.5% (Oct flash) against a 2% target; headline 4% (Oct flash).",
+     "reason": "Core HICP 2.5% (Oct flash) against a 2% target; headline 1.9% (Dec 2025).",
      "by": "formula"
     },
     {
@@ -253,7 +281,7 @@
     [
      "Policy rate",
      "2.50%",
-     "deposit rate, held 29 Oct"
+     "deposit rate, 2026-11-28"
     ],
     [
      "Core HICP",
@@ -262,8 +290,8 @@
     ],
     [
      "Headline CPI",
-     "4%",
-     "Oct flash"
+     "1.9%",
+     "Dec 2025"
     ],
     [
      "Composite PMI",
@@ -281,7 +309,10 @@
      "Sep"
     ]
    ],
-   "price": null
+   "price": {
+    "perUSD": 0.91266,
+    "date": "2026-11-27"
+   }
   },
   "GBP": {
    "name": "British pound",
@@ -358,7 +389,10 @@
      "Jul to Sep"
     ]
    ],
-   "price": null
+   "price": {
+    "perUSD": 0.76211,
+    "date": "2026-11-27"
+   }
   },
   "JPY": {
    "name": "Japanese yen",
@@ -435,7 +469,10 @@
      "Sep"
     ]
    ],
-   "price": null
+   "price": {
+    "perUSD": 159.54,
+    "date": "2026-11-27"
+   }
   },
   "CAD": {
    "name": "Canadian dollar",
@@ -489,7 +526,7 @@
     [
      "Policy rate",
      "2.50%",
-     "raised 28 Oct"
+     "as of 2026-11-26"
     ],
     [
      "CPI excluding energy",
@@ -512,7 +549,10 @@
      "Oct"
     ]
    ],
-   "price": null
+   "price": {
+    "perUSD": 1.4245,
+    "date": "2026-11-27"
+   }
   },
   "AUD": {
    "name": "Australian dollar",
@@ -589,7 +629,10 @@
      "Oct"
     ]
    ],
-   "price": null
+   "price": {
+    "perUSD": 1.4996,
+    "date": "2026-11-27"
+   }
   },
   "NZD": {
    "name": "New Zealand dollar",
@@ -661,7 +704,10 @@
      "Q3"
     ]
    ],
-   "price": null
+   "price": {
+    "perUSD": 1.8244,
+    "date": "2026-11-27"
+   }
   },
   "CHF": {
    "name": "Swiss franc",
@@ -733,7 +779,10 @@
      "Oct"
     ]
    ],
-   "price": null
+   "price": {
+    "perUSD": 0.83572,
+    "date": "2026-11-27"
+   }
   },
   "SEK": {
    "name": "Swedish krona",
@@ -805,7 +854,10 @@
      "Sep, unadjusted"
     ]
    ],
-   "price": null
+   "price": {
+    "perUSD": 10.2291,
+    "date": "2026-11-27"
+   }
   },
   "NOK": {
    "name": "Norwegian krone",
@@ -877,7 +929,10 @@
      "Sep (survey)"
     ]
    ],
-   "price": null
+   "price": {
+    "perUSD": 9.7518,
+    "date": "2026-11-27"
+   }
   }
  },
  "pairs": [
@@ -889,7 +944,7 @@
    "l": -1,
    "drv": "GBP ahead on real rate",
    "note": "",
-   "price": null
+   "price": 0.835043
   },
   {
    "p": "EUR/AUD",
@@ -899,7 +954,7 @@
    "l": 1,
    "drv": "EUR ahead on policy direction",
    "note": "",
-   "price": null
+   "price": 1.64311
   },
   {
    "p": "EUR/NZD",
@@ -909,17 +964,17 @@
    "l": 1,
    "drv": "EUR ahead on real rate",
    "note": "",
-   "price": null
+   "price": 1.99899
   },
   {
    "p": "EUR/USD",
    "b": "EUR",
    "q": "USD",
-   "g": -56,
+   "g": -50,
    "l": -2,
    "drv": "USD ahead on real rate",
    "note": "The ECB leadership change in February adds event risk.",
-   "price": null
+   "price": 1.0957
   },
   {
    "p": "EUR/CAD",
@@ -929,7 +984,7 @@
    "l": 0,
    "drv": "CAD ahead on risk and geopolitics",
    "note": "",
-   "price": null
+   "price": 1.56082
   },
   {
    "p": "EUR/CHF",
@@ -939,7 +994,7 @@
    "l": 0,
    "drv": "EUR ahead on policy direction",
    "note": "",
-   "price": null
+   "price": 0.915697
   },
   {
    "p": "EUR/NOK",
@@ -949,7 +1004,7 @@
    "l": 0,
    "drv": "NOK ahead on real rate",
    "note": "",
-   "price": null
+   "price": 10.685
   },
   {
    "p": "EUR/SEK",
@@ -959,7 +1014,7 @@
    "l": 0,
    "drv": "EUR ahead on inflation pressure",
    "note": "",
-   "price": null
+   "price": 11.208
   },
   {
    "p": "EUR/JPY",
@@ -969,7 +1024,7 @@
    "l": 0,
    "drv": "EUR ahead on real rate",
    "note": "",
-   "price": null
+   "price": 174.808
   },
   {
    "p": "GBP/AUD",
@@ -979,7 +1034,7 @@
    "l": 2,
    "drv": "GBP ahead on policy direction",
    "note": "",
-   "price": null
+   "price": 1.96769
   },
   {
    "p": "GBP/NZD",
@@ -989,17 +1044,17 @@
    "l": 2,
    "drv": "GBP ahead on real rate",
    "note": "",
-   "price": null
+   "price": 2.39388
   },
   {
    "p": "GBP/USD",
    "b": "GBP",
    "q": "USD",
-   "g": -28,
+   "g": -22,
    "l": -1,
    "drv": "USD ahead on risk and geopolitics",
    "note": "",
-   "price": null
+   "price": 1.31215
   },
   {
    "p": "GBP/CAD",
@@ -1009,7 +1064,7 @@
    "l": 1,
    "drv": "GBP ahead on jobs",
    "note": "",
-   "price": null
+   "price": 1.86915
   },
   {
    "p": "GBP/CHF",
@@ -1019,7 +1074,7 @@
    "l": 1,
    "drv": "GBP ahead on real rate",
    "note": "",
-   "price": null
+   "price": 1.09659
   },
   {
    "p": "GBP/NOK",
@@ -1029,7 +1084,7 @@
    "l": 1,
    "drv": "GBP ahead on jobs",
    "note": "",
-   "price": null
+   "price": 12.7958
   },
   {
    "p": "GBP/SEK",
@@ -1039,7 +1094,7 @@
    "l": 1,
    "drv": "GBP ahead on inflation pressure",
    "note": "",
-   "price": null
+   "price": 13.4221
   },
   {
    "p": "GBP/JPY",
@@ -1049,7 +1104,7 @@
    "l": 2,
    "drv": "GBP ahead on real rate",
    "note": "",
-   "price": null
+   "price": 209.34
   },
   {
    "p": "AUD/NZD",
@@ -1059,17 +1114,17 @@
    "l": 1,
    "drv": "AUD ahead on real rate",
    "note": "Both banks decide on 8 and 9 Dec.",
-   "price": null
+   "price": 1.21659
   },
   {
    "p": "AUD/USD",
    "b": "AUD",
    "q": "USD",
-   "g": -74,
+   "g": -68,
    "l": -2,
    "drv": "USD ahead on policy direction",
    "note": "",
-   "price": null
+   "price": 0.666844
   },
   {
    "p": "AUD/CAD",
@@ -1079,7 +1134,7 @@
    "l": 0,
    "drv": "CAD ahead on policy direction",
    "note": "",
-   "price": null
+   "price": 0.94992
   },
   {
    "p": "AUD/CHF",
@@ -1089,7 +1144,7 @@
    "l": 0,
    "drv": "AUD ahead on real rate",
    "note": "",
-   "price": null
+   "price": 0.557295
   },
   {
    "p": "AUD/NOK",
@@ -1099,7 +1154,7 @@
    "l": -1,
    "drv": "NOK ahead on policy direction",
    "note": "",
-   "price": null
+   "price": 6.50293
   },
   {
    "p": "AUD/SEK",
@@ -1109,7 +1164,7 @@
    "l": -1,
    "drv": "SEK ahead on policy direction",
    "note": "",
-   "price": null
+   "price": 6.82122
   },
   {
    "p": "AUD/JPY",
@@ -1119,17 +1174,17 @@
    "l": 0,
    "drv": "AUD ahead on real rate",
    "note": "",
-   "price": null
+   "price": 106.388
   },
   {
    "p": "NZD/USD",
    "b": "NZD",
    "q": "USD",
-   "g": -95,
+   "g": -89,
    "l": -2,
    "drv": "USD ahead on real rate",
    "note": "New Zealand election campaign under way.",
-   "price": null
+   "price": 0.548125
   },
   {
    "p": "NZD/CAD",
@@ -1139,7 +1194,7 @@
    "l": -1,
    "drv": "CAD ahead on real rate",
    "note": "",
-   "price": null
+   "price": 0.780805
   },
   {
    "p": "NZD/CHF",
@@ -1149,7 +1204,7 @@
    "l": -1,
    "drv": "CHF ahead on growth",
    "note": "",
-   "price": null
+   "price": 0.458079
   },
   {
    "p": "NZD/NOK",
@@ -1159,7 +1214,7 @@
    "l": -2,
    "drv": "NOK ahead on real rate",
    "note": "",
-   "price": null
+   "price": 5.34521
   },
   {
    "p": "NZD/SEK",
@@ -1169,7 +1224,7 @@
    "l": -1,
    "drv": "SEK ahead on real rate",
    "note": "",
-   "price": null
+   "price": 5.60683
   },
   {
    "p": "NZD/JPY",
@@ -1179,57 +1234,57 @@
    "l": -1,
    "drv": "JPY ahead on policy direction",
    "note": "",
-   "price": null
+   "price": 87.4479
   },
   {
    "p": "USD/CAD",
    "b": "USD",
    "q": "CAD",
-   "g": 63,
+   "g": 57,
    "l": 2,
    "drv": "USD ahead on growth",
    "note": "",
-   "price": null
+   "price": 1.4245
   },
   {
    "p": "USD/CHF",
    "b": "USD",
    "q": "CHF",
-   "g": 61,
+   "g": 55,
    "l": 2,
    "drv": "USD ahead on real rate",
    "note": "",
-   "price": null
+   "price": 0.83572
   },
   {
    "p": "USD/NOK",
    "b": "USD",
    "q": "NOK",
-   "g": 54,
+   "g": 48,
    "l": 2,
-   "drv": "USD ahead on jobs",
+   "drv": "USD ahead on growth",
    "note": "",
-   "price": null
+   "price": 9.7518
   },
   {
    "p": "USD/SEK",
    "b": "USD",
    "q": "SEK",
-   "g": 58,
+   "g": 52,
    "l": 2,
    "drv": "USD ahead on risk and geopolitics",
    "note": "",
-   "price": null
+   "price": 10.2291
   },
   {
    "p": "USD/JPY",
    "b": "USD",
    "q": "JPY",
-   "g": 69,
+   "g": 63,
    "l": 2,
    "drv": "USD ahead on real rate",
    "note": "Near 157: Japan has stepped in to buy yen near these levels before.",
-   "price": null
+   "price": 159.54
   },
   {
    "p": "CAD/CHF",
@@ -1239,7 +1294,7 @@
    "l": 0,
    "drv": "CAD ahead on policy direction",
    "note": "",
-   "price": null
+   "price": 0.586676
   },
   {
    "p": "CAD/NOK",
@@ -1249,7 +1304,7 @@
    "l": 0,
    "drv": "CAD ahead on policy direction",
    "note": "",
-   "price": null
+   "price": 6.84577
   },
   {
    "p": "CAD/SEK",
@@ -1259,7 +1314,7 @@
    "l": 0,
    "drv": "SEK ahead on growth",
    "note": "",
-   "price": null
+   "price": 7.18084
   },
   {
    "p": "CAD/JPY",
@@ -1269,7 +1324,7 @@
    "l": 0,
    "drv": "JPY ahead on jobs",
    "note": "",
-   "price": null
+   "price": 111.997
   },
   {
    "p": "CHF/NOK",
@@ -1279,7 +1334,7 @@
    "l": 0,
    "drv": "NOK ahead on real rate",
    "note": "",
-   "price": null
+   "price": 11.6687
   },
   {
    "p": "CHF/SEK",
@@ -1289,7 +1344,7 @@
    "l": 0,
    "drv": "SEK ahead on policy direction",
    "note": "",
-   "price": null
+   "price": 12.2399
   },
   {
    "p": "CHF/JPY",
@@ -1299,7 +1354,7 @@
    "l": 0,
    "drv": "JPY ahead on policy direction",
    "note": "",
-   "price": null
+   "price": 190.901
   },
   {
    "p": "NOK/SEK",
@@ -1309,7 +1364,7 @@
    "l": 0,
    "drv": "NOK ahead on risk and geopolitics",
    "note": "",
-   "price": null
+   "price": 1.04894
   },
   {
    "p": "NOK/JPY",
@@ -1319,7 +1374,7 @@
    "l": 1,
    "drv": "NOK ahead on real rate",
    "note": "",
-   "price": null
+   "price": 16.3601
   },
   {
    "p": "SEK/JPY",
@@ -1329,7 +1384,7 @@
    "l": 0,
    "drv": "SEK ahead on real rate",
    "note": "",
-   "price": null
+   "price": 15.5967
   }
  ],
  "indices": {
@@ -1380,7 +1435,7 @@
     {
      "k": "fx",
      "score": -1,
-     "reason": "USD scores +65. A strong currency squeezes exporters’ overseas earnings.",
+     "reason": "USD scores +59. A strong currency squeezes exporters’ overseas earnings.",
      "by": "formula"
     },
     {
@@ -1439,7 +1494,7 @@
     {
      "k": "fx",
      "score": -1,
-     "reason": "USD scores +65. A strong currency squeezes exporters’ overseas earnings.",
+     "reason": "USD scores +59. A strong currency squeezes exporters’ overseas earnings.",
      "by": "formula"
     },
     {
@@ -1498,7 +1553,7 @@
     {
      "k": "fx",
      "score": -1,
-     "reason": "USD scores +65. A strong currency squeezes exporters’ overseas earnings.",
+     "reason": "USD scores +59. A strong currency squeezes exporters’ overseas earnings.",
      "by": "formula"
     },
     {
@@ -1541,7 +1596,7 @@
     {
      "k": "infl",
      "score": -1,
-     "reason": "Inflation pressure is read the other way round for stocks. Core HICP 2.5% (Oct flash) against a 2% target; headline 4% (Oct flash).",
+     "reason": "Inflation pressure is read the other way round for stocks. Core HICP 2.5% (Oct flash) against a 2% target; headline 1.9% (Dec 2025).",
      "by": "formula"
     },
     {
@@ -1805,6 +1860,88 @@
    "https://www.norges-bank.no/en/topics/monetary-policy/Monetary-policy-meetings/2026/november-2026/"
   ]
  ],
- "changesToday": [],
- "recentChanges": []
+ "changesToday": [
+  {
+   "date": "2026-11-28",
+   "asset": "USD",
+   "what": "rate",
+   "from": 3.875,
+   "to": 3.88,
+   "why": "New figure: as of 2026-11-27"
+  },
+  {
+   "date": "2026-11-28",
+   "asset": "USD",
+   "what": "unemp",
+   "from": 4.1,
+   "to": 4.1,
+   "why": "New figure: Oct 2026"
+  },
+  {
+   "date": "2026-11-28",
+   "asset": "EUR",
+   "what": "rate",
+   "from": 2.5,
+   "to": 2.5,
+   "why": "New figure: deposit rate, 2026-11-28"
+  },
+  {
+   "date": "2026-11-28",
+   "asset": "EUR",
+   "what": "head",
+   "from": 4,
+   "to": 1.9,
+   "why": "New figure: Dec 2025"
+  },
+  {
+   "date": "2026-11-28",
+   "asset": "CAD",
+   "what": "rate",
+   "from": 2.5,
+   "to": 2.5,
+   "why": "New figure: as of 2026-11-26"
+  }
+ ],
+ "recentChanges": [
+  {
+   "date": "2026-11-28",
+   "asset": "USD",
+   "what": "rate",
+   "from": 3.875,
+   "to": 3.88,
+   "why": "New figure: as of 2026-11-27"
+  },
+  {
+   "date": "2026-11-28",
+   "asset": "USD",
+   "what": "unemp",
+   "from": 4.1,
+   "to": 4.1,
+   "why": "New figure: Oct 2026"
+  },
+  {
+   "date": "2026-11-28",
+   "asset": "EUR",
+   "what": "rate",
+   "from": 2.5,
+   "to": 2.5,
+   "why": "New figure: deposit rate, 2026-11-28"
+  },
+  {
+   "date": "2026-11-28",
+   "asset": "EUR",
+   "what": "head",
+   "from": 4,
+   "to": 1.9,
+   "why": "New figure: Dec 2025"
+  },
+  {
+   "date": "2026-11-28",
+   "asset": "CAD",
+   "what": "rate",
+   "from": 2.5,
+   "to": 2.5,
+   "why": "New figure: as of 2026-11-26"
+  }
+ ]
 }

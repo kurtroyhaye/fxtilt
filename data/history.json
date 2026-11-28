@@ -1,1 +1,42 @@
-[]
+[
+ {
+  "date": "2026-11-28",
+  "asset": "USD",
+  "what": "rate",
+  "from": 3.875,
+  "to": 3.88,
+  "why": "New figure: as of 2026-11-27"
+ },
+ {
+  "date": "2026-11-28",
+  "asset": "USD",
+  "what": "unemp",
+  "from": 4.1,
+  "to": 4.1,
+  "why": "New figure: Oct 2026"
+ },
+ {
+  "date": "2026-11-28",
+  "asset": "EUR",
+  "what": "rate",
+  "from": 2.5,
+  "to": 2.5,
+  "why": "New figure: deposit rate, 2026-11-28"
+ },
+ {
+  "date": "2026-11-28",
+  "asset": "EUR",
+  "what": "head",
+  "from": 4,
+  "to": 1.9,
+  "why": "New figure: Dec 2025"
+ },
+ {
+  "date": "2026-11-28",
+  "asset": "CAD",
+  "what": "rate",
+  "from": 2.5,
+  "to": 2.5,
+  "why": "New figure: as of 2026-11-26"
+ }
+]

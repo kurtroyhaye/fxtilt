@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T06:03:05.053Z",
+ "updated": "2026-11-28T14:17:35.805Z",
  "date": "2026-11-28",
  "status": {
   "sources": {
@@ -18,24 +18,25 @@
   "fx": "ok",
   "feeds": {
    "ok": [
-    "Fed speeches",
     "Fed",
-    "BoC speeches",
+    "Fed speeches",
     "BoC",
+    "BoE",
+    "BoC speeches",
     "BoE speeches",
     "RBA",
-    "BoE",
-    "BoJ",
+    "ECB",
     "RBNZ",
     "Norges Bank",
-    "ECB",
     "investingLive",
-    "Action Forex",
     "Riksbank",
+    "Action Forex",
     "SNB"
    ],
-   "failed": [],
-   "items": 79
+   "failed": [
+    "BoJ (empty)"
+   ],
+   "items": 68
   },
   "statements": "no new central bank decisions in the last 3 days",
   "ai": "ok: 0 of 15 assets judged"
@@ -2063,56 +2064,7 @@
    "https://www.norges-bank.no/en/topics/monetary-policy/Monetary-policy-meetings/2026/november-2026/"
   ]
  ],
- "changesToday": [
-  {
-   "date": "2026-11-28",
-   "asset": "USD",
-   "what": "rate",
-   "from": 3.88,
-   "to": 3.875,
-   "why": "New figure: raised 25bp, effective 17 Sep 2026"
-  },
-  {
-   "date": "2026-11-28",
-   "asset": "EUR",
-   "what": "head",
-   "from": 1.9,
-   "to": 4,
-   "why": "New figure: Oct 2026"
-  },
-  {
-   "date": "2026-11-28",
-   "asset": "EUR",
-   "what": "core",
-   "from": 2.5,
-   "to": 2.6,
-   "why": "New figure: Oct 2026"
-  },
-  {
-   "date": "2026-11-28",
-   "asset": "CAD",
-   "what": "core",
-   "from": 2,
-   "to": 1.9,
-   "why": "New figure: Oct 2026"
-  },
-  {
-   "date": "2026-11-28",
-   "asset": "AUD",
-   "what": "core",
-   "from": 3.6,
-   "to": 3.7,
-   "why": "New figure: quarter to Sep 2026"
-  },
-  {
-   "date": "2026-11-28",
-   "asset": "AUD",
-   "what": "head",
-   "from": 4.3,
-   "to": 4.9,
-   "why": "New figure: Oct 2026"
-  }
- ],
+ "changesToday": [],
  "recentChanges": [
   {
    "date": "2026-11-28",

@@ -780,112 +780,112 @@
    "net": -63245,
    "chg": -7879,
    "pct": 1,
-   "weeks": 156
+   "weeks": 155
   },
   "m:US30": {
    "date": "2026-11-17",
    "net": 4428,
    "chg": -3993,
    "pct": 47,
-   "weeks": 156
+   "weeks": 155
   },
   "m:BTCUSD": {
    "date": "2026-11-17",
    "net": 1528,
    "chg": -847,
    "pct": 78,
-   "weeks": 156
+   "weeks": 155
   },
   "m:NQ": {
    "date": "2026-11-17",
    "net": 4305,
    "chg": -24826,
    "pct": 19,
-   "weeks": 156
+   "weeks": 155
   },
   "c:AUD": {
    "date": "2026-11-17",
    "net": -182060,
    "chg": -30307,
    "pct": 0,
-   "weeks": 156
+   "weeks": 155
   },
   "m:RTY": {
    "date": "2026-11-17",
    "net": -15704,
    "chg": -9949,
-   "pct": 61,
-   "weeks": 156
+   "pct": 60,
+   "weeks": 155
   },
   "m:JP225": {
    "date": "2026-11-17",
    "net": 2632,
    "chg": 947,
    "pct": 22,
-   "weeks": 156
+   "weeks": 155
   },
   "c:USD": {
    "date": "2026-11-17",
    "net": 13345,
    "chg": -468,
    "pct": 77,
-   "weeks": 156
+   "weeks": 155
   },
   "c:EUR": {
    "date": "2026-11-17",
    "net": -142710,
    "chg": -6314,
    "pct": 1,
-   "weeks": 156
+   "weeks": 155
   },
   "c:GBP": {
    "date": "2026-11-17",
    "net": -32304,
    "chg": 10912,
    "pct": 34,
-   "weeks": 156
+   "weeks": 155
   },
   "c:JPY": {
    "date": "2026-11-17",
    "net": 116317,
    "chg": -6796,
    "pct": 87,
-   "weeks": 156
+   "weeks": 155
   },
   "c:CAD": {
    "date": "2026-11-17",
    "net": -45048,
    "chg": -12456,
    "pct": 78,
-   "weeks": 156
+   "weeks": 155
   },
   "c:CHF": {
    "date": "2026-11-17",
    "net": -8281,
    "chg": 872,
    "pct": 94,
-   "weeks": 156
+   "weeks": 155
   },
   "m:ES": {
    "date": "2026-11-17",
    "net": -93966,
    "chg": 44668,
-   "pct": 50,
-   "weeks": 156
+   "pct": 51,
+   "weeks": 155
   },
   "m:XAUUSD": {
    "date": "2026-11-17",
    "net": 166132,
    "chg": -23975,
-   "pct": 15,
-   "weeks": 156
+   "pct": 16,
+   "weeks": 155
   },
   "m:XAGUSD": {
    "date": "2026-11-17",
    "net": 18291,
    "chg": -1073,
    "pct": 3,
-   "weeks": 156
+   "weeks": 155
   }
  }
 }

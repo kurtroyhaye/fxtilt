@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-28T16:54:21.317Z",
- "date": "2026-11-28",
+ "updated": "2026-11-29T14:21:46.550Z",
+ "date": "2026-11-29",
  "status": {
   "sources": {
    "BIS policy rates (all 10)": "ok",
@@ -21,22 +21,22 @@
    "ok": [
     "Fed speeches",
     "Fed",
+    "BoC speeches",
     "BoC",
     "BoE",
-    "BoC speeches",
-    "BoE speeches",
-    "Norges Bank",
-    "Riksbank",
-    "investingLive",
     "RBA",
-    "BoJ",
-    "RBNZ",
     "ECB",
+    "BoJ",
+    "BoE speeches",
+    "investingLive",
+    "Riksbank",
+    "Norges Bank",
+    "RBNZ",
     "Action Forex",
     "SNB"
    ],
    "failed": [],
-   "items": 76
+   "items": 68
   },
   "statements": "no new central bank decisions in the last 3 days",
   "ai": "ok: 0 of 19 assets judged"
@@ -258,7 +258,7 @@
       "net": 13345,
       "chg": -468,
       "pct": 77,
-      "weeks": 156
+      "weeks": 155
      }
     }
    ],
@@ -378,7 +378,7 @@
       "net": -142710,
       "chg": -6314,
       "pct": 1,
-      "weeks": 156
+      "weeks": 155
      }
     }
    ],
@@ -501,7 +501,7 @@
       "net": -32304,
       "chg": 10912,
       "pct": 34,
-      "weeks": 156
+      "weeks": 155
      }
     }
    ],
@@ -619,7 +619,7 @@
       "net": 116317,
       "chg": -6796,
       "pct": 87,
-      "weeks": 156
+      "weeks": 155
      }
     }
    ],
@@ -742,7 +742,7 @@
       "net": -45048,
       "chg": -12456,
       "pct": 78,
-      "weeks": 156
+      "weeks": 155
      }
     }
    ],
@@ -860,7 +860,7 @@
       "net": -182060,
       "chg": -30307,
       "pct": 0,
-      "weeks": 156
+      "weeks": 155
      }
     }
    ],
@@ -978,7 +978,7 @@
       "net": -63245,
       "chg": -7879,
       "pct": 1,
-      "weeks": 156
+      "weeks": 155
      }
     }
    ],
@@ -1091,7 +1091,7 @@
       "net": -8281,
       "chg": 872,
       "pct": 94,
-      "weeks": 156
+      "weeks": 155
      }
     }
    ],
@@ -1898,7 +1898,7 @@
       "net": 4305,
       "chg": -24826,
       "pct": 19,
-      "weeks": 156
+      "weeks": 155
      }
     }
    ],
@@ -1907,7 +1907,7 @@
     "net": 4305,
     "chg": -24826,
     "pct": 19,
-    "weeks": 156
+    "weeks": 155
    }
   },
   "ES": {
@@ -2021,13 +2021,13 @@
      "score": 0,
      "by": "formula",
      "asOf": "2026-11-17",
-     "reason": "Large speculators are net short 93,966 contracts (17 Nov 2026, +44,668 on the week), more bullish than in 50% of weeks over the past 3 years. Not extreme, so it does not count either way.",
+     "reason": "Large speculators are net short 93,966 contracts (17 Nov 2026, +44,668 on the week), more bullish than in 51% of weeks over the past 3 years. Not extreme, so it does not count either way.",
      "cot": {
       "date": "2026-11-17",
       "net": -93966,
       "chg": 44668,
-      "pct": 50,
-      "weeks": 156
+      "pct": 51,
+      "weeks": 155
      }
     }
    ],
@@ -2035,8 +2035,8 @@
     "date": "2026-11-17",
     "net": -93966,
     "chg": 44668,
-    "pct": 50,
-    "weeks": 156
+    "pct": 51,
+    "weeks": 155
    }
   },
   "RTY": {
@@ -2150,13 +2150,13 @@
      "score": 0,
      "by": "formula",
      "asOf": "2026-11-17",
-     "reason": "Large speculators are net short 15,704 contracts (17 Nov 2026, −9,949 on the week), more bullish than in 61% of weeks over the past 3 years. Not extreme, so it does not count either way.",
+     "reason": "Large speculators are net short 15,704 contracts (17 Nov 2026, −9,949 on the week), more bullish than in 60% of weeks over the past 3 years. Not extreme, so it does not count either way.",
      "cot": {
       "date": "2026-11-17",
       "net": -15704,
       "chg": -9949,
-      "pct": 61,
-      "weeks": 156
+      "pct": 60,
+      "weeks": 155
      }
     }
    ],
@@ -2164,8 +2164,8 @@
     "date": "2026-11-17",
     "net": -15704,
     "chg": -9949,
-    "pct": 61,
-    "weeks": 156
+    "pct": 60,
+    "weeks": 155
    }
   },
   "US30": {
@@ -2285,7 +2285,7 @@
       "net": 4428,
       "chg": -3993,
       "pct": 47,
-      "weeks": 156
+      "weeks": 155
      }
     }
    ],
@@ -2294,7 +2294,7 @@
     "net": 4428,
     "chg": -3993,
     "pct": 47,
-    "weeks": 156
+    "weeks": 155
    }
   },
   "GER40": {
@@ -2529,7 +2529,7 @@
       "net": 2632,
       "chg": 947,
       "pct": 22,
-      "weeks": 156
+      "weeks": 155
      }
     }
    ],
@@ -2538,7 +2538,7 @@
     "net": 2632,
     "chg": 947,
     "pct": 22,
-    "weeks": 156
+    "weeks": 155
    }
   },
   "XAUUSD": {
@@ -2546,7 +2546,7 @@
    "contract": "XAUUSD / GC futures",
    "home": "USD",
    "kind": "metal",
-   "score": -21,
+   "score": -25,
    "bias": -1,
    "defs": [
     {
@@ -2636,16 +2636,16 @@
     },
     {
      "k": "cot",
-     "score": 1,
+     "score": 0,
      "by": "formula",
      "asOf": "2026-11-17",
-     "reason": "Large speculators are net long 166,132 contracts (17 Nov 2026, −23,975 on the week), more bearish than in 85% of weeks over the past 3 years. Stretched to the bearish side, which leaves room for a rebound.",
+     "reason": "Large speculators are net long 166,132 contracts (17 Nov 2026, −23,975 on the week), more bearish than in 84% of weeks over the past 3 years. Not extreme, so it does not count either way.",
      "cot": {
       "date": "2026-11-17",
       "net": 166132,
       "chg": -23975,
-      "pct": 15,
-      "weeks": 156
+      "pct": 16,
+      "weeks": 155
      }
     }
    ],
@@ -2653,8 +2653,8 @@
     "date": "2026-11-17",
     "net": 166132,
     "chg": -23975,
-    "pct": 15,
-    "weeks": 156
+    "pct": 16,
+    "weeks": 155
    }
   },
   "XAGUSD": {
@@ -2761,7 +2761,7 @@
       "net": 18291,
       "chg": -1073,
       "pct": 3,
-      "weeks": 156
+      "weeks": 155
      }
     }
    ],
@@ -2770,7 +2770,7 @@
     "net": 18291,
     "chg": -1073,
     "pct": 3,
-    "weeks": 156
+    "weeks": 155
    }
   },
   "BTCUSD": {
@@ -2877,7 +2877,7 @@
       "net": 1528,
       "chg": -847,
       "pct": 78,
-      "weeks": 156
+      "weeks": 155
      }
     }
    ],
@@ -2886,7 +2886,7 @@
     "net": 1528,
     "chg": -847,
     "pct": 78,
-    "weeks": 156
+    "weeks": 155
    }
   }
  },
@@ -3082,80 +3082,7 @@
    "https://www.kucoin.com/news/flash/bitcoin-etfs-face-26-billion-selloff-2026-net-flows-turn-negative"
   ]
  ],
- "changesToday": [
-  {
-   "date": "2026-11-28",
-   "asset": "EUR",
-   "what": "bias",
-   "from": "Neutral",
-   "to": "Bullish",
-   "why": "Score +9 to +16"
-  },
-  {
-   "date": "2026-11-28",
-   "asset": "EUR/USD",
-   "what": "call",
-   "from": "Strong bearish",
-   "to": "Bearish",
-   "why": "Gap -50 to -39"
-  },
-  {
-   "date": "2026-11-28",
-   "asset": "EUR/CHF",
-   "what": "call",
-   "from": "Neutral",
-   "to": "Bullish",
-   "why": "Gap +5 to +19"
-  },
-  {
-   "date": "2026-11-28",
-   "asset": "EUR/JPY",
-   "what": "call",
-   "from": "Neutral",
-   "to": "Bullish",
-   "why": "Gap +13 to +23"
-  },
-  {
-   "date": "2026-11-28",
-   "asset": "GBP/AUD",
-   "what": "call",
-   "from": "Strong bullish",
-   "to": "Bullish",
-   "why": "Gap +46 to +36"
-  },
-  {
-   "date": "2026-11-28",
-   "asset": "AUD/NOK",
-   "what": "call",
-   "from": "Bearish",
-   "to": "Neutral",
-   "why": "Gap -20 to -12"
-  },
-  {
-   "date": "2026-11-28",
-   "asset": "AUD/SEK",
-   "what": "call",
-   "from": "Bearish",
-   "to": "Neutral",
-   "why": "Gap -16 to -9"
-  },
-  {
-   "date": "2026-11-28",
-   "asset": "NZD/NOK",
-   "what": "call",
-   "from": "Strong bearish",
-   "to": "Bearish",
-   "why": "Gap -41 to -31"
-  },
-  {
-   "date": "2026-11-28",
-   "asset": "NZD/JPY",
-   "what": "call",
-   "from": "Bearish",
-   "to": "Neutral",
-   "why": "Gap -26 to -14"
-  }
- ],
+ "changesToday": [],
  "recentChanges": [
   {
    "date": "2026-11-28",

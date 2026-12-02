@@ -1,5 +1,29 @@
 [
  {
+  "date": "2026-12-01",
+  "asset": "EUR",
+  "what": "core",
+  "from": 2.6,
+  "to": 2.4,
+  "why": "New figure: Nov 2026"
+ },
+ {
+  "date": "2026-12-01",
+  "asset": "SEK/JPY",
+  "what": "call",
+  "from": "Neutral",
+  "to": "Bullish",
+  "why": "Gap +14 to +17"
+ },
+ {
+  "date": "2026-12-01",
+  "asset": "JP225",
+  "what": "bias",
+  "from": "Bearish",
+  "to": "Neutral",
+  "why": "Score -19 to -12"
+ },
+ {
   "date": "2026-11-28",
   "asset": "EUR",
   "what": "bias",

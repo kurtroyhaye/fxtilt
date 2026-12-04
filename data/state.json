@@ -32,7 +32,7 @@
      "from": 3.625,
      "to": 3.875
     },
-    "rateAsOf": "2026-11-24",
+    "rateAsOf": "2026-11-30",
     "headSrc": "official",
     "unempSrc": "official"
    },
@@ -84,7 +84,7 @@
      "from": 2.25,
      "to": 2.5
     },
-    "rateAsOf": "2026-11-24",
+    "rateAsOf": "2026-12-01",
     "headSrc": "official",
     "coreSrc": "official"
    },
@@ -134,7 +134,7 @@
      "from": 3.75,
      "to": 4
     },
-    "rateAsOf": "2026-11-23",
+    "rateAsOf": "2026-11-30",
     "headSrc": "official",
     "coreSrc": "official"
    },
@@ -185,7 +185,7 @@
      "from": 1,
      "to": 1.25
     },
-    "rateAsOf": "2026-11-24",
+    "rateAsOf": "2026-12-01",
     "headPeriod": "Sep 2026",
     "headSrc": "official"
    },
@@ -235,7 +235,7 @@
      "from": 2.25,
      "to": 2.5
     },
-    "rateAsOf": "2026-11-23",
+    "rateAsOf": "2026-11-30",
     "headSrc": "official",
     "coreSrc": "official"
    },
@@ -285,7 +285,7 @@
      "from": 4.6,
      "to": 4.85
     },
-    "rateAsOf": "2026-11-19",
+    "rateAsOf": "2026-11-26",
     "coreSrc": "official",
     "headSrc": "official"
    },
@@ -333,7 +333,7 @@
      "from": 2.5,
      "to": 2.75
     },
-    "rateAsOf": "2026-11-20",
+    "rateAsOf": "2026-11-27",
     "headSrc": "official",
     "coreSrc": "official"
    },
@@ -387,7 +387,7 @@
      "from": 0.25,
      "to": 0
     },
-    "rateAsOf": "2026-11-24",
+    "rateAsOf": "2026-12-01",
     "headSrc": "official",
     "coreSrc": "official"
    },
@@ -441,7 +441,7 @@
      "from": 1.75,
      "to": 2
     },
-    "rateAsOf": "2026-11-24",
+    "rateAsOf": "2026-12-01",
     "headSrc": "official",
     "coreSrc": "official"
    },
@@ -500,7 +500,7 @@
      "from": 4.25,
      "to": 4.5
     },
-    "rateAsOf": "2026-11-19",
+    "rateAsOf": "2026-11-30",
     "headSrc": "official",
     "coreSrc": "official"
    },

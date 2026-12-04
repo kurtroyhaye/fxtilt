@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T05:10:45.293Z",
- "date": "2026-12-03",
+ "updated": "2026-12-04T06:01:55.177Z",
+ "date": "2026-12-04",
  "status": {
   "sources": {
    "BIS policy rates (all 10)": "ok",
@@ -16,28 +16,28 @@
   },
   "fred": "ok",
   "cot": "ok: 16 markets, latest report for 2026-11-24",
-  "fx": "ok",
   "feeds": {
    "ok": [
     "Fed speeches",
     "Fed",
     "BoE",
-    "BoC",
     "BoC speeches",
+    "BoC",
     "BoE speeches",
     "RBA",
     "BoJ",
-    "Norges Bank",
+    "ECB",
     "investingLive",
     "RBNZ",
-    "ECB",
+    "Norges Bank",
     "Riksbank",
     "Action Forex",
     "SNB"
    ],
    "failed": [],
-   "items": 73
+   "items": 72
   },
+  "fx": "ok",
   "statements": "read in full: JPY (Average Contract Interest Rates on Loans and Discounts (Oct.)",
   "ai": "ok: 0 of 19 assets judged"
  },
@@ -420,8 +420,8 @@
     ]
    ],
    "price": {
-    "perUSD": 0.92115,
-    "date": "2026-12-02"
+    "perUSD": 0.92362,
+    "date": "2026-12-03"
    }
   },
   "GBP": {
@@ -538,8 +538,8 @@
     ]
    ],
    "price": {
-    "perUSD": 0.7681,
-    "date": "2026-12-02"
+    "perUSD": 0.7703,
+    "date": "2026-12-03"
    }
   },
   "JPY": {
@@ -661,8 +661,8 @@
     ]
    ],
    "price": {
-    "perUSD": 161.36,
-    "date": "2026-12-02"
+    "perUSD": 160.35,
+    "date": "2026-12-03"
    }
   },
   "CAD": {
@@ -779,8 +779,8 @@
     ]
    ],
    "price": {
-    "perUSD": 1.4257,
-    "date": "2026-12-02"
+    "perUSD": 1.426,
+    "date": "2026-12-03"
    }
   },
   "AUD": {
@@ -897,8 +897,8 @@
     ]
    ],
    "price": {
-    "perUSD": 1.5094,
-    "date": "2026-12-02"
+    "perUSD": 1.5113,
+    "date": "2026-12-03"
    }
   },
   "NZD": {
@@ -1010,8 +1010,8 @@
     ]
    ],
    "price": {
-    "perUSD": 1.8443,
-    "date": "2026-12-02"
+    "perUSD": 1.851,
+    "date": "2026-12-03"
    }
   },
   "CHF": {
@@ -1123,8 +1123,8 @@
     ]
    ],
    "price": {
-    "perUSD": 0.84958,
-    "date": "2026-12-02"
+    "perUSD": 0.84853,
+    "date": "2026-12-03"
    }
   },
   "SEK": {
@@ -1223,8 +1223,8 @@
     ]
    ],
    "price": {
-    "perUSD": 10.3427,
-    "date": "2026-12-02"
+    "perUSD": 10.3653,
+    "date": "2026-12-03"
    }
   },
   "NOK": {
@@ -1323,8 +1323,8 @@
     ]
    ],
    "price": {
-    "perUSD": 9.8416,
-    "date": "2026-12-02"
+    "perUSD": 9.8615,
+    "date": "2026-12-03"
    }
   }
  },
@@ -1337,7 +1337,7 @@
    "l": -1,
    "drv": "GBP ahead on real rate",
    "note": "",
-   "price": 0.833849
+   "price": 0.834001
   },
   {
    "p": "EUR/AUD",
@@ -1347,7 +1347,7 @@
    "l": 1,
    "drv": "EUR ahead on policy direction",
    "note": "",
-   "price": 1.6386
+   "price": 1.63628
   },
   {
    "p": "EUR/NZD",
@@ -1357,7 +1357,7 @@
    "l": 1,
    "drv": "EUR ahead on real rate",
    "note": "",
-   "price": 2.00217
+   "price": 2.00407
   },
   {
    "p": "EUR/USD",
@@ -1367,7 +1367,7 @@
    "l": -1,
    "drv": "USD ahead on real rate",
    "note": "The ECB leadership change in February adds event risk.",
-   "price": 1.0856
+   "price": 1.0827
   },
   {
    "p": "EUR/CAD",
@@ -1377,7 +1377,7 @@
    "l": 0,
    "drv": "CAD ahead on risk and geopolitics",
    "note": "",
-   "price": 1.54774
+   "price": 1.54392
   },
   {
    "p": "EUR/CHF",
@@ -1387,7 +1387,7 @@
    "l": 1,
    "drv": "EUR ahead on policy direction",
    "note": "",
-   "price": 0.922304
+   "price": 0.9187
   },
   {
    "p": "EUR/NOK",
@@ -1397,7 +1397,7 @@
    "l": 0,
    "drv": "NOK ahead on real rate",
    "note": "",
-   "price": 10.684
+   "price": 10.677
   },
   {
    "p": "EUR/SEK",
@@ -1407,7 +1407,7 @@
    "l": 0,
    "drv": "EUR ahead on inflation pressure",
    "note": "",
-   "price": 11.228
+   "price": 11.2225
   },
   {
    "p": "EUR/JPY",
@@ -1417,7 +1417,7 @@
    "l": 1,
    "drv": "EUR ahead on positioning (cot)",
    "note": "",
-   "price": 175.172
+   "price": 173.61
   },
   {
    "p": "GBP/AUD",
@@ -1427,7 +1427,7 @@
    "l": 1,
    "drv": "GBP ahead on policy direction",
    "note": "",
-   "price": 1.96511
+   "price": 1.96196
   },
   {
    "p": "GBP/NZD",
@@ -1437,7 +1437,7 @@
    "l": 2,
    "drv": "GBP ahead on real rate",
    "note": "",
-   "price": 2.40112
+   "price": 2.40296
   },
   {
    "p": "GBP/USD",
@@ -1447,7 +1447,7 @@
    "l": -1,
    "drv": "USD ahead on risk and geopolitics",
    "note": "",
-   "price": 1.30191
+   "price": 1.2982
   },
   {
    "p": "GBP/CAD",
@@ -1457,7 +1457,7 @@
    "l": 1,
    "drv": "GBP ahead on jobs",
    "note": "",
-   "price": 1.85614
+   "price": 1.85123
   },
   {
    "p": "GBP/CHF",
@@ -1467,7 +1467,7 @@
    "l": 1,
    "drv": "GBP ahead on real rate",
    "note": "",
-   "price": 1.10608
+   "price": 1.10156
   },
   {
    "p": "GBP/NOK",
@@ -1477,7 +1477,7 @@
    "l": 1,
    "drv": "GBP ahead on jobs",
    "note": "",
-   "price": 12.8129
+   "price": 12.8022
   },
   {
    "p": "GBP/SEK",
@@ -1487,7 +1487,7 @@
    "l": 1,
    "drv": "GBP ahead on inflation pressure",
    "note": "",
-   "price": 13.4653
+   "price": 13.4562
   },
   {
    "p": "GBP/JPY",
@@ -1497,7 +1497,7 @@
    "l": 2,
    "drv": "GBP ahead on real rate",
    "note": "",
-   "price": 210.077
+   "price": 208.166
   },
   {
    "p": "AUD/NZD",
@@ -1507,7 +1507,7 @@
    "l": 1,
    "drv": "AUD ahead on real rate",
    "note": "Both banks decide on 8 and 9 Dec.",
-   "price": 1.22188
+   "price": 1.22477
   },
   {
    "p": "AUD/USD",
@@ -1517,7 +1517,7 @@
    "l": -2,
    "drv": "USD ahead on policy direction",
    "note": "",
-   "price": 0.662515
+   "price": 0.661682
   },
   {
    "p": "AUD/CAD",
@@ -1527,7 +1527,7 @@
    "l": 0,
    "drv": "CAD ahead on policy direction",
    "note": "",
-   "price": 0.944548
+   "price": 0.943559
   },
   {
    "p": "AUD/CHF",
@@ -1537,7 +1537,7 @@
    "l": 0,
    "drv": "AUD ahead on real rate",
    "note": "",
-   "price": 0.562859
+   "price": 0.561457
   },
   {
    "p": "AUD/NOK",
@@ -1547,7 +1547,7 @@
    "l": 0,
    "drv": "NOK ahead on policy direction",
    "note": "",
-   "price": 6.52021
+   "price": 6.52518
   },
   {
    "p": "AUD/SEK",
@@ -1557,7 +1557,7 @@
    "l": 0,
    "drv": "SEK ahead on policy direction",
    "note": "",
-   "price": 6.85219
+   "price": 6.85853
   },
   {
    "p": "AUD/JPY",
@@ -1567,7 +1567,7 @@
    "l": 0,
    "drv": "AUD ahead on real rate",
    "note": "",
-   "price": 106.903
+   "price": 106.101
   },
   {
    "p": "NZD/USD",
@@ -1577,7 +1577,7 @@
    "l": -2,
    "drv": "USD ahead on real rate",
    "note": "New Zealand election campaign under way.",
-   "price": 0.542211
+   "price": 0.540249
   },
   {
    "p": "NZD/CAD",
@@ -1587,7 +1587,7 @@
    "l": -1,
    "drv": "CAD ahead on real rate",
    "note": "",
-   "price": 0.77303
+   "price": 0.770394
   },
   {
    "p": "NZD/CHF",
@@ -1597,7 +1597,7 @@
    "l": -1,
    "drv": "CHF ahead on growth",
    "note": "",
-   "price": 0.460652
+   "price": 0.458417
   },
   {
    "p": "NZD/NOK",
@@ -1607,7 +1607,7 @@
    "l": -1,
    "drv": "NOK ahead on real rate",
    "note": "",
-   "price": 5.33623
+   "price": 5.32766
   },
   {
    "p": "NZD/SEK",
@@ -1617,7 +1617,7 @@
    "l": -1,
    "drv": "SEK ahead on real rate",
    "note": "",
-   "price": 5.60793
+   "price": 5.59984
   },
   {
    "p": "NZD/JPY",
@@ -1627,7 +1627,7 @@
    "l": 0,
    "drv": "NZD ahead on positioning (cot)",
    "note": "",
-   "price": 87.4912
+   "price": 86.6288
   },
   {
    "p": "USD/CAD",
@@ -1637,7 +1637,7 @@
    "l": 2,
    "drv": "USD ahead on growth",
    "note": "",
-   "price": 1.4257
+   "price": 1.426
   },
   {
    "p": "USD/CHF",
@@ -1647,7 +1647,7 @@
    "l": 2,
    "drv": "USD ahead on real rate",
    "note": "",
-   "price": 0.84958
+   "price": 0.84853
   },
   {
    "p": "USD/NOK",
@@ -1657,7 +1657,7 @@
    "l": 2,
    "drv": "USD ahead on growth",
    "note": "",
-   "price": 9.8416
+   "price": 9.8615
   },
   {
    "p": "USD/SEK",
@@ -1667,7 +1667,7 @@
    "l": 2,
    "drv": "USD ahead on risk and geopolitics",
    "note": "",
-   "price": 10.3427
+   "price": 10.3653
   },
   {
    "p": "USD/JPY",
@@ -1677,7 +1677,7 @@
    "l": 2,
    "drv": "USD ahead on real rate",
    "note": "Near 157: Japan has stepped in to buy yen near these levels before.",
-   "price": 161.36
+   "price": 160.35
   },
   {
    "p": "CAD/CHF",
@@ -1687,7 +1687,7 @@
    "l": 0,
    "drv": "CAD ahead on policy direction",
    "note": "",
-   "price": 0.595904
+   "price": 0.595042
   },
   {
    "p": "CAD/NOK",
@@ -1697,7 +1697,7 @@
    "l": 0,
    "drv": "CAD ahead on policy direction",
    "note": "",
-   "price": 6.903
+   "price": 6.9155
   },
   {
    "p": "CAD/SEK",
@@ -1707,7 +1707,7 @@
    "l": 0,
    "drv": "SEK ahead on growth",
    "note": "",
-   "price": 7.25447
+   "price": 7.26879
   },
   {
    "p": "CAD/JPY",
@@ -1717,7 +1717,7 @@
    "l": 0,
    "drv": "JPY ahead on jobs",
    "note": "",
-   "price": 113.179
+   "price": 112.447
   },
   {
    "p": "CHF/NOK",
@@ -1727,7 +1727,7 @@
    "l": 0,
    "drv": "NOK ahead on real rate",
    "note": "",
-   "price": 11.5841
+   "price": 11.6219
   },
   {
    "p": "CHF/SEK",
@@ -1737,7 +1737,7 @@
    "l": 0,
    "drv": "SEK ahead on policy direction",
    "note": "",
-   "price": 12.1739
+   "price": 12.2156
   },
   {
    "p": "CHF/JPY",
@@ -1747,7 +1747,7 @@
    "l": 0,
    "drv": "JPY ahead on policy direction",
    "note": "",
-   "price": 189.929
+   "price": 188.974
   },
   {
    "p": "NOK/SEK",
@@ -1757,7 +1757,7 @@
    "l": 0,
    "drv": "NOK ahead on risk and geopolitics",
    "note": "",
-   "price": 1.05092
+   "price": 1.05109
   },
   {
    "p": "NOK/JPY",
@@ -1767,7 +1767,7 @@
    "l": 1,
    "drv": "NOK ahead on real rate",
    "note": "",
-   "price": 16.3957
+   "price": 16.2602
   },
   {
    "p": "SEK/JPY",
@@ -1777,7 +1777,7 @@
    "l": 1,
    "drv": "SEK ahead on real rate",
    "note": "",
-   "price": 15.6013
+   "price": 15.4699
   }
  ],
  "indices": {

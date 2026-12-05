@@ -1,5 +1,53 @@
 [
  {
+  "date": "2026-12-05",
+  "asset": "USD",
+  "what": "unemp",
+  "from": 4.1,
+  "to": 4,
+  "why": "New figure: Nov 2026"
+ },
+ {
+  "date": "2026-12-05",
+  "asset": "EUR/USD",
+  "what": "call",
+  "from": "Bearish",
+  "to": "Strong bearish",
+  "why": "Gap -39 to -44"
+ },
+ {
+  "date": "2026-12-05",
+  "asset": "GBP/JPY",
+  "what": "call",
+  "from": "Strong bullish",
+  "to": "Bullish",
+  "why": "Gap +44 to +37"
+ },
+ {
+  "date": "2026-12-05",
+  "asset": "NZD/JPY",
+  "what": "call",
+  "from": "Neutral",
+  "to": "Bearish",
+  "why": "Gap -11 to -18"
+ },
+ {
+  "date": "2026-12-05",
+  "asset": "NOK/JPY",
+  "what": "call",
+  "from": "Bullish",
+  "to": "Neutral",
+  "why": "Gap +20 to +13"
+ },
+ {
+  "date": "2026-12-05",
+  "asset": "SEK/JPY",
+  "what": "call",
+  "from": "Bullish",
+  "to": "Neutral",
+  "why": "Gap +17 to +10"
+ },
+ {
   "date": "2026-12-01",
   "asset": "EUR",
   "what": "core",

@@ -780,112 +780,112 @@
    "net": -58758,
    "chg": 4456,
    "pct": 4,
-   "weeks": 157
+   "weeks": 156
   },
   "m:US30": {
    "date": "2026-12-01",
    "net": 4097,
    "chg": -3459,
    "pct": 45,
-   "weeks": 157
+   "weeks": 156
   },
   "m:BTCUSD": {
    "date": "2026-12-01",
    "net": 2956,
    "chg": 437,
    "pct": 94,
-   "weeks": 157
+   "weeks": 156
   },
   "m:NQ": {
    "date": "2026-12-01",
    "net": 15761,
    "chg": 1332,
    "pct": 44,
-   "weeks": 157
+   "weeks": 156
   },
   "c:AUD": {
    "date": "2026-12-01",
    "net": -167381,
    "chg": 17447,
    "pct": 1,
-   "weeks": 157
+   "weeks": 156
   },
   "m:RTY": {
    "date": "2026-12-01",
    "net": -17681,
    "chg": -20726,
    "pct": 56,
-   "weeks": 157
+   "weeks": 156
   },
   "m:JP225": {
    "date": "2026-12-01",
    "net": 214,
    "chg": 119,
    "pct": 7,
-   "weeks": 157
+   "weeks": 156
   },
   "c:USD": {
    "date": "2026-12-01",
    "net": 12502,
    "chg": -649,
    "pct": 72,
-   "weeks": 157
+   "weeks": 156
   },
   "c:EUR": {
    "date": "2026-12-01",
    "net": -95094,
    "chg": 27810,
    "pct": 5,
-   "weeks": 157
+   "weeks": 156
   },
   "c:GBP": {
    "date": "2026-12-01",
    "net": -36015,
    "chg": 598,
-   "pct": 31,
-   "weeks": 157
+   "pct": 32,
+   "weeks": 156
   },
   "c:JPY": {
    "date": "2026-12-01",
    "net": 90615,
    "chg": -49103,
    "pct": 81,
-   "weeks": 157
+   "weeks": 156
   },
   "c:CAD": {
    "date": "2026-12-01",
    "net": -65095,
    "chg": -30124,
    "pct": 69,
-   "weeks": 157
+   "weeks": 156
   },
   "c:CHF": {
    "date": "2026-12-01",
    "net": -8252,
    "chg": -4217,
    "pct": 94,
-   "weeks": 157
+   "weeks": 156
   },
   "m:ES": {
    "date": "2026-12-01",
    "net": -41410,
    "chg": 10836,
    "pct": 74,
-   "weeks": 157
+   "weeks": 156
   },
   "m:XAUUSD": {
    "date": "2026-12-01",
    "net": 151238,
    "chg": -6111,
    "pct": 3,
-   "weeks": 157
+   "weeks": 156
   },
   "m:XAGUSD": {
    "date": "2026-12-01",
    "net": 14527,
    "chg": -1312,
    "pct": 1,
-   "weeks": 157
+   "weeks": 156
   }
  }
 }

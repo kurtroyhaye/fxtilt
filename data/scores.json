@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-05T14:27:37.364Z",
- "date": "2026-12-05",
+ "updated": "2026-12-06T14:29:33.284Z",
+ "date": "2026-12-06",
  "status": {
   "sources": {
    "BIS policy rates (all 10)": "ok",
@@ -21,22 +21,22 @@
    "ok": [
     "Fed",
     "Fed speeches",
-    "RBA",
-    "BoE",
-    "BoC",
     "BoC speeches",
+    "BoC",
+    "BoE",
+    "RBA",
     "BoE speeches",
     "ECB",
     "RBNZ",
     "investingLive",
-    "Riksbank",
-    "BoJ",
     "Norges Bank",
-    "Action Forex",
-    "SNB"
+    "BoJ",
+    "Riksbank",
+    "SNB",
+    "Action Forex"
    ],
    "failed": [],
-   "items": 69
+   "items": 62
   },
   "statements": "read in full: JPY ((Research Paper) Households' Inflation Expectations Formatio); CAD (Press Conference: Policy Rate Announcement — December 2026)",
   "ai": "ok: 0 of 19 assets judged"
@@ -258,7 +258,7 @@
       "net": 12502,
       "chg": -649,
       "pct": 72,
-      "weeks": 157
+      "weeks": 156
      }
     }
    ],
@@ -378,7 +378,7 @@
       "net": -95094,
       "chg": 27810,
       "pct": 5,
-      "weeks": 157
+      "weeks": 156
      }
     }
    ],
@@ -495,13 +495,13 @@
      "score": 0,
      "by": "formula",
      "asOf": "2026-12-01",
-     "reason": "Large speculators are net short 36,015 contracts (1 Dec 2026, +598 on the week), more bearish than in 69% of weeks over the past 3 years. Not extreme, so it does not count either way.",
+     "reason": "Large speculators are net short 36,015 contracts (1 Dec 2026, +598 on the week), more bearish than in 68% of weeks over the past 3 years. Not extreme, so it does not count either way.",
      "cot": {
       "date": "2026-12-01",
       "net": -36015,
       "chg": 598,
-      "pct": 31,
-      "weeks": 157
+      "pct": 32,
+      "weeks": 156
      }
     }
    ],
@@ -534,7 +534,7 @@
     [
      "Speculators (COT)",
      "net short 36,015",
-     "31th percentile, 1 Dec 2026"
+     "32th percentile, 1 Dec 2026"
     ]
    ],
    "price": {
@@ -619,7 +619,7 @@
       "net": 90615,
       "chg": -49103,
       "pct": 81,
-      "weeks": 157
+      "weeks": 156
      }
     }
    ],
@@ -742,7 +742,7 @@
       "net": -65095,
       "chg": -30124,
       "pct": 69,
-      "weeks": 157
+      "weeks": 156
      }
     }
    ],
@@ -860,7 +860,7 @@
       "net": -167381,
       "chg": 17447,
       "pct": 1,
-      "weeks": 157
+      "weeks": 156
      }
     }
    ],
@@ -978,7 +978,7 @@
       "net": -58758,
       "chg": 4456,
       "pct": 4,
-      "weeks": 157
+      "weeks": 156
      }
     }
    ],
@@ -1091,7 +1091,7 @@
       "net": -8252,
       "chg": -4217,
       "pct": 94,
-      "weeks": 157
+      "weeks": 156
      }
     }
    ],
@@ -1898,7 +1898,7 @@
       "net": 15761,
       "chg": 1332,
       "pct": 44,
-      "weeks": 157
+      "weeks": 156
      }
     }
    ],
@@ -1907,7 +1907,7 @@
     "net": 15761,
     "chg": 1332,
     "pct": 44,
-    "weeks": 157
+    "weeks": 156
    }
   },
   "ES": {
@@ -2027,7 +2027,7 @@
       "net": -41410,
       "chg": 10836,
       "pct": 74,
-      "weeks": 157
+      "weeks": 156
      }
     }
    ],
@@ -2036,7 +2036,7 @@
     "net": -41410,
     "chg": 10836,
     "pct": 74,
-    "weeks": 157
+    "weeks": 156
    }
   },
   "RTY": {
@@ -2156,7 +2156,7 @@
       "net": -17681,
       "chg": -20726,
       "pct": 56,
-      "weeks": 157
+      "weeks": 156
      }
     }
    ],
@@ -2165,7 +2165,7 @@
     "net": -17681,
     "chg": -20726,
     "pct": 56,
-    "weeks": 157
+    "weeks": 156
    }
   },
   "US30": {
@@ -2285,7 +2285,7 @@
       "net": 4097,
       "chg": -3459,
       "pct": 45,
-      "weeks": 157
+      "weeks": 156
      }
     }
    ],
@@ -2294,7 +2294,7 @@
     "net": 4097,
     "chg": -3459,
     "pct": 45,
-    "weeks": 157
+    "weeks": 156
    }
   },
   "GER40": {
@@ -2529,7 +2529,7 @@
       "net": 214,
       "chg": 119,
       "pct": 7,
-      "weeks": 157
+      "weeks": 156
      }
     }
    ],
@@ -2538,7 +2538,7 @@
     "net": 214,
     "chg": 119,
     "pct": 7,
-    "weeks": 157
+    "weeks": 156
    }
   },
   "XAUUSD": {
@@ -2645,7 +2645,7 @@
       "net": 151238,
       "chg": -6111,
       "pct": 3,
-      "weeks": 157
+      "weeks": 156
      }
     }
    ],
@@ -2654,7 +2654,7 @@
     "net": 151238,
     "chg": -6111,
     "pct": 3,
-    "weeks": 157
+    "weeks": 156
    }
   },
   "XAGUSD": {
@@ -2761,7 +2761,7 @@
       "net": 14527,
       "chg": -1312,
       "pct": 1,
-      "weeks": 157
+      "weeks": 156
      }
     }
    ],
@@ -2770,7 +2770,7 @@
     "net": 14527,
     "chg": -1312,
     "pct": 1,
-    "weeks": 157
+    "weeks": 156
    }
   },
   "BTCUSD": {
@@ -2877,7 +2877,7 @@
       "net": 2956,
       "chg": 437,
       "pct": 94,
-      "weeks": 157
+      "weeks": 156
      }
     }
    ],
@@ -2886,7 +2886,7 @@
     "net": 2956,
     "chg": 437,
     "pct": 94,
-    "weeks": 157
+    "weeks": 156
    }
   }
  },
@@ -3082,56 +3082,7 @@
    "https://www.kucoin.com/news/flash/bitcoin-etfs-face-26-billion-selloff-2026-net-flows-turn-negative"
   ]
  ],
- "changesToday": [
-  {
-   "date": "2026-12-05",
-   "asset": "USD",
-   "what": "unemp",
-   "from": 4.1,
-   "to": 4,
-   "why": "New figure: Nov 2026"
-  },
-  {
-   "date": "2026-12-05",
-   "asset": "EUR/USD",
-   "what": "call",
-   "from": "Bearish",
-   "to": "Strong bearish",
-   "why": "Gap -39 to -44"
-  },
-  {
-   "date": "2026-12-05",
-   "asset": "GBP/JPY",
-   "what": "call",
-   "from": "Strong bullish",
-   "to": "Bullish",
-   "why": "Gap +44 to +37"
-  },
-  {
-   "date": "2026-12-05",
-   "asset": "NZD/JPY",
-   "what": "call",
-   "from": "Neutral",
-   "to": "Bearish",
-   "why": "Gap -11 to -18"
-  },
-  {
-   "date": "2026-12-05",
-   "asset": "NOK/JPY",
-   "what": "call",
-   "from": "Bullish",
-   "to": "Neutral",
-   "why": "Gap +20 to +13"
-  },
-  {
-   "date": "2026-12-05",
-   "asset": "SEK/JPY",
-   "what": "call",
-   "from": "Bullish",
-   "to": "Neutral",
-   "why": "Gap +17 to +10"
-  }
- ],
+ "changesToday": [],
  "recentChanges": [
   {
    "date": "2026-12-05",

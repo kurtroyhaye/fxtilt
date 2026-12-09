@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T17:40:42.342Z",
+ "updated": "2026-12-09T19:03:53.174Z",
  "date": "2026-12-09",
  "status": {
   "sources": {
@@ -21,24 +21,24 @@
    "ok": [
     "Fed",
     "Fed speeches",
-    "BoC speeches",
-    "BoE",
+    "BoC",
     "BoE speeches",
-    "ECB",
+    "BoE",
+    "BoC speeches",
     "BoJ",
     "RBA",
-    "BoC",
     "RBNZ",
-    "Norges Bank",
+    "ECB",
     "investingLive",
+    "Norges Bank",
     "Riksbank",
     "Action Forex",
     "SNB"
    ],
    "failed": [],
-   "items": 64
+   "items": 66
   },
-  "statements": "read in full: CAD (Press Conference: Policy Rate Announcement — December 2026)",
+  "statements": "read in full: USD (Federal Reserve issues FOMC statement); CAD (Press Conference: Policy Rate Announcement — December 2026)",
   "ai": "ok: 0 of 19 assets judged"
  },
  "factors": [

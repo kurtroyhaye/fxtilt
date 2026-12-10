@@ -2,8 +2,8 @@ name: Daily update
 
 on:
   schedule:
-    - cron: "23 5 * * *"   # every day at 05:23 UTC, before London opens
-  workflow_dispatch: {}     # lets you run it any time from the Actions tab
+    - cron: "27 5 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -16,16 +16,26 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+
+      - name: Check workflow trigger
+        run: |
+          echo "Trigger: ${{ github.event_name }}"
+          echo "Branch: ${{ github.ref }}"
+          echo "Run time: $(date -u)"
+
       - name: Update scores
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: node scripts/update.mjs
+
       - name: Save the new data
         run: |
           git config user.name "fxtilt-bot"

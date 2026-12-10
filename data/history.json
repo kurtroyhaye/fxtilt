@@ -1,5 +1,77 @@
 [
  {
+  "date": "2026-12-10",
+  "asset": "USD",
+  "what": "core",
+  "from": 2.6,
+  "to": 2.9,
+  "why": "New figure: Nov 2026"
+ },
+ {
+  "date": "2026-12-10",
+  "asset": "NOK",
+  "what": "core",
+  "from": 2.7,
+  "to": 3,
+  "why": "New figure: Nov 2026"
+ },
+ {
+  "date": "2026-12-10",
+  "asset": "NOK",
+  "what": "bias",
+  "from": "Neutral",
+  "to": "Bullish",
+  "why": "Score +10 to +16"
+ },
+ {
+  "date": "2026-12-10",
+  "asset": "EUR/USD",
+  "what": "call",
+  "from": "Strong bearish",
+  "to": "Bearish",
+  "why": "Gap -44 to -37"
+ },
+ {
+  "date": "2026-12-10",
+  "asset": "AUD/NOK",
+  "what": "call",
+  "from": "Neutral",
+  "to": "Bearish",
+  "why": "Gap -12 to -18"
+ },
+ {
+  "date": "2026-12-10",
+  "asset": "USD/NOK",
+  "what": "call",
+  "from": "Strong bullish",
+  "to": "Bullish",
+  "why": "Gap +50 to +37"
+ },
+ {
+  "date": "2026-12-10",
+  "asset": "CHF/NOK",
+  "what": "call",
+  "from": "Neutral",
+  "to": "Bearish",
+  "why": "Gap -13 to -19"
+ },
+ {
+  "date": "2026-12-10",
+  "asset": "NOK/JPY",
+  "what": "call",
+  "from": "Neutral",
+  "to": "Bullish",
+  "why": "Gap +13 to +19"
+ },
+ {
+  "date": "2026-12-10",
+  "asset": "XAUUSD",
+  "what": "bias",
+  "from": "Bearish",
+  "to": "Neutral",
+  "why": "Score -17 to -8"
+ },
+ {
   "date": "2026-12-05",
   "asset": "USD",
   "what": "unemp",

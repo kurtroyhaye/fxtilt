@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-09T19:03:53.174Z",
- "date": "2026-12-09",
+ "updated": "2026-12-10T19:49:19.822Z",
+ "date": "2026-12-10",
  "status": {
   "sources": {
    "BIS policy rates (all 10)": "ok",
@@ -22,23 +22,23 @@
     "Fed",
     "Fed speeches",
     "BoC",
-    "BoE speeches",
-    "BoE",
     "BoC speeches",
-    "BoJ",
+    "BoE",
     "RBA",
-    "RBNZ",
+    "BoJ",
+    "BoE speeches",
     "ECB",
     "investingLive",
+    "RBNZ",
     "Norges Bank",
     "Riksbank",
     "Action Forex",
     "SNB"
    ],
    "failed": [],
-   "items": 66
+   "items": 77
   },
-  "statements": "read in full: USD (Federal Reserve issues FOMC statement); CAD (Press Conference: Policy Rate Announcement — December 2026)",
+  "statements": "read in full: USD (Federal Reserve issues FOMC statement); CAD (Bank of Canada raises the policy rate by 25 basis points to ); CHF (2026-12-10 - Monetary policy assessment of 10 December 2026)",
   "ai": "ok: 0 of 19 assets judged"
  },
  "factors": [
@@ -198,20 +198,20 @@
     },
     "head": 3.7,
     "headPeriod": "Sep 2026",
-    "core": 2.6,
+    "core": 2.9,
     "coreLabel": "Core CPI",
-    "corePeriod": "Sep",
+    "corePeriod": "Nov 2026",
     "target": 2,
     "targetLabel": "2%",
-    "real": 1.3
+    "real": 1
    },
-   "score": 60,
+   "score": 53,
    "bias": 2,
    "factors": [
     {
      "k": "real",
-     "score": 2,
-     "reason": "Policy rate 3.75 to 4.00% against Core CPI of 2.6% (Sep): a real rate of about +1.3%.",
+     "score": 1,
+     "reason": "Policy rate 3.75 to 4.00% against Core CPI of 2.9% (Nov 2026): a real rate of about +1%.",
      "by": "formula"
     },
     {
@@ -222,7 +222,7 @@
     {
      "k": "infl",
      "score": 1,
-     "reason": "Core CPI 2.6% (Sep) against a 2% target; headline 3.7% (Sep 2026).",
+     "reason": "Core CPI 2.9% (Nov 2026) against a 2% target; headline 3.7% (Sep 2026).",
      "by": "formula"
     },
     {
@@ -270,8 +270,8 @@
     ],
     [
      "Core CPI",
-     "2.6%",
-     "Sep"
+     "2.9%",
+     "Nov 2026"
     ],
     [
      "Headline CPI",
@@ -420,8 +420,8 @@
     ]
    ],
    "price": {
-    "perUSD": 0.91912,
-    "date": "2026-12-09"
+    "perUSD": 0.92123,
+    "date": "2026-12-10"
    }
   },
   "GBP": {
@@ -538,8 +538,8 @@
     ]
    ],
    "price": {
-    "perUSD": 0.76645,
-    "date": "2026-12-09"
+    "perUSD": 0.76848,
+    "date": "2026-12-10"
    }
   },
   "JPY": {
@@ -661,8 +661,8 @@
     ]
    ],
    "price": {
-    "perUSD": 161.19,
-    "date": "2026-12-09"
+    "perUSD": 161.2,
+    "date": "2026-12-10"
    }
   },
   "CAD": {
@@ -779,8 +779,8 @@
     ]
    ],
    "price": {
-    "perUSD": 1.4238,
-    "date": "2026-12-09"
+    "perUSD": 1.4307,
+    "date": "2026-12-10"
    }
   },
   "AUD": {
@@ -897,8 +897,8 @@
     ]
    ],
    "price": {
-    "perUSD": 1.5172,
-    "date": "2026-12-09"
+    "perUSD": 1.5187,
+    "date": "2026-12-10"
    }
   },
   "NZD": {
@@ -1010,8 +1010,8 @@
     ]
    ],
    "price": {
-    "perUSD": 1.8416,
-    "date": "2026-12-09"
+    "perUSD": 1.8486,
+    "date": "2026-12-10"
    }
   },
   "CHF": {
@@ -1123,8 +1123,8 @@
     ]
    ],
    "price": {
-    "perUSD": 0.85506,
-    "date": "2026-12-09"
+    "perUSD": 0.85896,
+    "date": "2026-12-10"
    }
   },
   "SEK": {
@@ -1223,8 +1223,8 @@
     ]
    ],
    "price": {
-    "perUSD": 10.3336,
-    "date": "2026-12-09"
+    "perUSD": 10.3865,
+    "date": "2026-12-10"
    }
   },
   "NOK": {
@@ -1244,20 +1244,20 @@
     },
     "head": 3.6,
     "headPeriod": "Oct 2026",
-    "core": 2.7,
+    "core": 3,
     "coreLabel": "CPI-ATE (core)",
-    "corePeriod": "Oct 2026",
+    "corePeriod": "Nov 2026",
     "target": 2,
     "targetLabel": "2%",
-    "real": 1.8
+    "real": 1.5
    },
-   "score": 10,
-   "bias": 0,
+   "score": 16,
+   "bias": 1,
    "factors": [
     {
      "k": "real",
      "score": 2,
-     "reason": "Policy rate 4.50% against CPI-ATE (core) of 2.7% (Oct 2026): a real rate of about +1.8%.",
+     "reason": "Policy rate 4.50% against CPI-ATE (core) of 3% (Nov 2026): a real rate of about +1.5%.",
      "by": "formula"
     },
     {
@@ -1267,8 +1267,8 @@
     },
     {
      "k": "infl",
-     "score": 1,
-     "reason": "CPI-ATE (core) 2.7% (Oct 2026) against a 2% target; headline 3.6% (Oct 2026).",
+     "score": 2,
+     "reason": "CPI-ATE (core) 3% (Nov 2026) against a 2% target; headline 3.6% (Oct 2026).",
      "by": "formula"
     },
     {
@@ -1308,8 +1308,8 @@
     ],
     [
      "CPI-ATE (core)",
-     "2.7%",
-     "Oct 2026"
+     "3%",
+     "Nov 2026"
     ],
     [
      "Headline CPI",
@@ -1323,8 +1323,8 @@
     ]
    ],
    "price": {
-    "perUSD": 9.8373,
-    "date": "2026-12-09"
+    "perUSD": 9.8093,
+    "date": "2026-12-10"
    }
   }
  },
@@ -1337,7 +1337,7 @@
    "l": -1,
    "drv": "GBP ahead on real rate",
    "note": "",
-   "price": 0.833895
+   "price": 0.834189
   },
   {
    "p": "EUR/AUD",
@@ -1347,7 +1347,7 @@
    "l": 1,
    "drv": "EUR ahead on policy direction",
    "note": "",
-   "price": 1.65071
+   "price": 1.64856
   },
   {
    "p": "EUR/NZD",
@@ -1357,17 +1357,17 @@
    "l": 1,
    "drv": "EUR ahead on real rate",
    "note": "",
-   "price": 2.00366
+   "price": 2.00667
   },
   {
    "p": "EUR/USD",
    "b": "EUR",
    "q": "USD",
-   "g": -44,
-   "l": -2,
-   "drv": "USD ahead on real rate",
+   "g": -37,
+   "l": -1,
+   "drv": "USD ahead on growth",
    "note": "The ECB leadership change in February adds event risk.",
-   "price": 1.088
+   "price": 1.08551
   },
   {
    "p": "EUR/CAD",
@@ -1377,7 +1377,7 @@
    "l": 0,
    "drv": "CAD ahead on risk and geopolitics",
    "note": "",
-   "price": 1.54909
+   "price": 1.55303
   },
   {
    "p": "EUR/CHF",
@@ -1387,17 +1387,17 @@
    "l": 1,
    "drv": "EUR ahead on policy direction",
    "note": "",
-   "price": 0.930303
+   "price": 0.932406
   },
   {
    "p": "EUR/NOK",
    "b": "EUR",
    "q": "NOK",
-   "g": 6,
+   "g": 0,
    "l": 0,
    "drv": "NOK ahead on real rate",
    "note": "",
-   "price": 10.703
+   "price": 10.648
   },
   {
    "p": "EUR/SEK",
@@ -1407,7 +1407,7 @@
    "l": 0,
    "drv": "EUR ahead on inflation pressure",
    "note": "",
-   "price": 11.2429
+   "price": 11.2746
   },
   {
    "p": "EUR/JPY",
@@ -1417,7 +1417,7 @@
    "l": 1,
    "drv": "EUR ahead on real rate",
    "note": "",
-   "price": 175.374
+   "price": 174.983
   },
   {
    "p": "GBP/AUD",
@@ -1427,7 +1427,7 @@
    "l": 1,
    "drv": "GBP ahead on policy direction",
    "note": "",
-   "price": 1.97952
+   "price": 1.97624
   },
   {
    "p": "GBP/NZD",
@@ -1437,17 +1437,17 @@
    "l": 2,
    "drv": "GBP ahead on real rate",
    "note": "",
-   "price": 2.40277
+   "price": 2.40553
   },
   {
    "p": "GBP/USD",
    "b": "GBP",
    "q": "USD",
-   "g": -26,
+   "g": -19,
    "l": -1,
    "drv": "USD ahead on risk and geopolitics",
    "note": "",
-   "price": 1.30472
+   "price": 1.30127
   },
   {
    "p": "GBP/CAD",
@@ -1457,7 +1457,7 @@
    "l": 1,
    "drv": "GBP ahead on jobs",
    "note": "",
-   "price": 1.85766
+   "price": 1.86173
   },
   {
    "p": "GBP/CHF",
@@ -1467,17 +1467,17 @@
    "l": 1,
    "drv": "GBP ahead on real rate",
    "note": "",
-   "price": 1.11561
+   "price": 1.11774
   },
   {
    "p": "GBP/NOK",
    "b": "GBP",
    "q": "NOK",
-   "g": 24,
+   "g": 18,
    "l": 1,
    "drv": "GBP ahead on jobs",
    "note": "",
-   "price": 12.8349
+   "price": 12.7645
   },
   {
    "p": "GBP/SEK",
@@ -1487,7 +1487,7 @@
    "l": 1,
    "drv": "GBP ahead on inflation pressure",
    "note": "",
-   "price": 13.4824
+   "price": 13.5156
   },
   {
    "p": "GBP/JPY",
@@ -1497,7 +1497,7 @@
    "l": 1,
    "drv": "GBP ahead on real rate",
    "note": "",
-   "price": 210.307
+   "price": 209.765
   },
   {
    "p": "AUD/NZD",
@@ -1507,17 +1507,17 @@
    "l": 1,
    "drv": "AUD ahead on real rate",
    "note": "Both banks decide on 8 and 9 Dec.",
-   "price": 1.21381
+   "price": 1.21723
   },
   {
    "p": "AUD/USD",
    "b": "AUD",
    "q": "USD",
-   "g": -62,
+   "g": -55,
    "l": -2,
    "drv": "USD ahead on policy direction",
    "note": "",
-   "price": 0.659109
+   "price": 0.658458
   },
   {
    "p": "AUD/CAD",
@@ -1527,7 +1527,7 @@
    "l": 0,
    "drv": "CAD ahead on policy direction",
    "note": "",
-   "price": 0.938439
+   "price": 0.942056
   },
   {
    "p": "AUD/CHF",
@@ -1537,17 +1537,17 @@
    "l": 0,
    "drv": "AUD ahead on real rate",
    "note": "",
-   "price": 0.563578
+   "price": 0.565589
   },
   {
    "p": "AUD/NOK",
    "b": "AUD",
    "q": "NOK",
-   "g": -12,
-   "l": 0,
+   "g": -18,
+   "l": -1,
    "drv": "NOK ahead on policy direction",
    "note": "",
-   "price": 6.48385
+   "price": 6.45901
   },
   {
    "p": "AUD/SEK",
@@ -1557,7 +1557,7 @@
    "l": 0,
    "drv": "SEK ahead on policy direction",
    "note": "",
-   "price": 6.81097
+   "price": 6.83907
   },
   {
    "p": "AUD/JPY",
@@ -1567,17 +1567,17 @@
    "l": 0,
    "drv": "AUD ahead on real rate",
    "note": "",
-   "price": 106.242
+   "price": 106.143
   },
   {
    "p": "NZD/USD",
    "b": "NZD",
    "q": "USD",
-   "g": -81,
+   "g": -74,
    "l": -2,
    "drv": "USD ahead on real rate",
    "note": "New Zealand election campaign under way.",
-   "price": 0.543006
+   "price": 0.54095
   },
   {
    "p": "NZD/CAD",
@@ -1587,7 +1587,7 @@
    "l": -1,
    "drv": "CAD ahead on real rate",
    "note": "",
-   "price": 0.773132
+   "price": 0.773937
   },
   {
    "p": "NZD/CHF",
@@ -1597,17 +1597,17 @@
    "l": -1,
    "drv": "CHF ahead on growth",
    "note": "",
-   "price": 0.464303
+   "price": 0.464654
   },
   {
    "p": "NZD/NOK",
    "b": "NZD",
    "q": "NOK",
-   "g": -31,
+   "g": -37,
    "l": -1,
    "drv": "NOK ahead on real rate",
    "note": "",
-   "price": 5.34171
+   "price": 5.30634
   },
   {
    "p": "NZD/SEK",
@@ -1617,7 +1617,7 @@
    "l": -1,
    "drv": "SEK ahead on real rate",
    "note": "",
-   "price": 5.61121
+   "price": 5.61858
   },
   {
    "p": "NZD/JPY",
@@ -1627,57 +1627,57 @@
    "l": -1,
    "drv": "JPY ahead on policy direction",
    "note": "",
-   "price": 87.5272
+   "price": 87.2011
   },
   {
    "p": "USD/CAD",
    "b": "USD",
    "q": "CAD",
-   "g": 58,
+   "g": 51,
    "l": 2,
    "drv": "USD ahead on growth",
    "note": "",
-   "price": 1.4238
+   "price": 1.4307
   },
   {
    "p": "USD/CHF",
    "b": "USD",
    "q": "CHF",
-   "g": 63,
+   "g": 56,
    "l": 2,
-   "drv": "USD ahead on real rate",
+   "drv": "USD ahead on policy direction",
    "note": "",
-   "price": 0.85506
+   "price": 0.85896
   },
   {
    "p": "USD/NOK",
    "b": "USD",
    "q": "NOK",
-   "g": 50,
-   "l": 2,
+   "g": 37,
+   "l": 1,
    "drv": "USD ahead on jobs",
    "note": "",
-   "price": 9.8373
+   "price": 9.8093
   },
   {
    "p": "USD/SEK",
    "b": "USD",
    "q": "SEK",
-   "g": 53,
+   "g": 46,
    "l": 2,
    "drv": "USD ahead on risk and geopolitics",
    "note": "",
-   "price": 10.3336
+   "price": 10.3865
   },
   {
    "p": "USD/JPY",
    "b": "USD",
    "q": "JPY",
-   "g": 63,
+   "g": 56,
    "l": 2,
    "drv": "USD ahead on real rate",
    "note": "Near 157: Japan has stepped in to buy yen near these levels before.",
-   "price": 161.19
+   "price": 161.2
   },
   {
    "p": "CAD/CHF",
@@ -1687,17 +1687,17 @@
    "l": 0,
    "drv": "CAD ahead on policy direction",
    "note": "",
-   "price": 0.600548
+   "price": 0.600377
   },
   {
    "p": "CAD/NOK",
    "b": "CAD",
    "q": "NOK",
-   "g": -8,
+   "g": -14,
    "l": 0,
    "drv": "CAD ahead on policy direction",
    "note": "",
-   "price": 6.90919
+   "price": 6.85629
   },
   {
    "p": "CAD/SEK",
@@ -1707,7 +1707,7 @@
    "l": 0,
    "drv": "SEK ahead on growth",
    "note": "",
-   "price": 7.25776
+   "price": 7.25973
   },
   {
    "p": "CAD/JPY",
@@ -1717,17 +1717,17 @@
    "l": 0,
    "drv": "JPY ahead on jobs",
    "note": "",
-   "price": 113.211
+   "price": 112.672
   },
   {
    "p": "CHF/NOK",
    "b": "CHF",
    "q": "NOK",
-   "g": -13,
-   "l": 0,
+   "g": -19,
+   "l": -1,
    "drv": "NOK ahead on real rate",
    "note": "",
-   "price": 11.5048
+   "price": 11.42
   },
   {
    "p": "CHF/SEK",
@@ -1737,7 +1737,7 @@
    "l": 0,
    "drv": "SEK ahead on policy direction",
    "note": "",
-   "price": 12.0852
+   "price": 12.0919
   },
   {
    "p": "CHF/JPY",
@@ -1747,27 +1747,27 @@
    "l": 0,
    "drv": "JPY ahead on policy direction",
    "note": "",
-   "price": 188.513
+   "price": 187.669
   },
   {
    "p": "NOK/SEK",
    "b": "NOK",
    "q": "SEK",
-   "g": 3,
+   "g": 9,
    "l": 0,
-   "drv": "NOK ahead on risk and geopolitics",
+   "drv": "NOK ahead on inflation pressure",
    "note": "",
-   "price": 1.05045
+   "price": 1.05884
   },
   {
    "p": "NOK/JPY",
    "b": "NOK",
    "q": "JPY",
-   "g": 13,
-   "l": 0,
+   "g": 19,
+   "l": 1,
    "drv": "NOK ahead on real rate",
    "note": "",
-   "price": 16.3856
+   "price": 16.4334
   },
   {
    "p": "SEK/JPY",
@@ -1777,7 +1777,7 @@
    "l": 0,
    "drv": "SEK ahead on real rate",
    "note": "",
-   "price": 15.5986
+   "price": 15.5201
   }
  ],
  "indices": {
@@ -1862,7 +1862,7 @@
     {
      "k": "infl",
      "score": -1,
-     "reason": "Inflation pressure is read the other way round for stocks. Core CPI 2.6% (Sep) against a 2% target; headline 3.7% (Sep 2026).",
+     "reason": "Inflation pressure is read the other way round for stocks. Core CPI 2.9% (Nov 2026) against a 2% target; headline 3.7% (Sep 2026).",
      "by": "formula"
     },
     {
@@ -1878,7 +1878,7 @@
     {
      "k": "fx",
      "score": -1,
-     "reason": "USD scores +60. A strong currency squeezes exporters’ overseas earnings.",
+     "reason": "USD scores +53. A strong currency squeezes exporters’ overseas earnings.",
      "by": "formula"
     },
     {
@@ -1991,7 +1991,7 @@
     {
      "k": "infl",
      "score": -1,
-     "reason": "Inflation pressure is read the other way round for stocks. Core CPI 2.6% (Sep) against a 2% target; headline 3.7% (Sep 2026).",
+     "reason": "Inflation pressure is read the other way round for stocks. Core CPI 2.9% (Nov 2026) against a 2% target; headline 3.7% (Sep 2026).",
      "by": "formula"
     },
     {
@@ -2007,7 +2007,7 @@
     {
      "k": "fx",
      "score": -1,
-     "reason": "USD scores +60. A strong currency squeezes exporters’ overseas earnings.",
+     "reason": "USD scores +53. A strong currency squeezes exporters’ overseas earnings.",
      "by": "formula"
     },
     {
@@ -2120,7 +2120,7 @@
     {
      "k": "infl",
      "score": -1,
-     "reason": "Inflation pressure is read the other way round for stocks. Core CPI 2.6% (Sep) against a 2% target; headline 3.7% (Sep 2026).",
+     "reason": "Inflation pressure is read the other way round for stocks. Core CPI 2.9% (Nov 2026) against a 2% target; headline 3.7% (Sep 2026).",
      "by": "formula"
     },
     {
@@ -2136,7 +2136,7 @@
     {
      "k": "fx",
      "score": -1,
-     "reason": "USD scores +60. A strong currency squeezes exporters’ overseas earnings.",
+     "reason": "USD scores +53. A strong currency squeezes exporters’ overseas earnings.",
      "by": "formula"
     },
     {
@@ -2249,7 +2249,7 @@
     {
      "k": "infl",
      "score": -1,
-     "reason": "Inflation pressure is read the other way round for stocks. Core CPI 2.6% (Sep) against a 2% target; headline 3.7% (Sep 2026).",
+     "reason": "Inflation pressure is read the other way round for stocks. Core CPI 2.9% (Nov 2026) against a 2% target; headline 3.7% (Sep 2026).",
      "by": "formula"
     },
     {
@@ -2265,7 +2265,7 @@
     {
      "k": "fx",
      "score": -1,
-     "reason": "USD scores +60. A strong currency squeezes exporters’ overseas earnings.",
+     "reason": "USD scores +53. A strong currency squeezes exporters’ overseas earnings.",
      "by": "formula"
     },
     {
@@ -2546,8 +2546,8 @@
    "contract": "XAUUSD / GC futures",
    "home": "USD",
    "kind": "metal",
-   "score": -17,
-   "bias": -1,
+   "score": -8,
+   "bias": 0,
    "defs": [
     {
      "k": "rates",
@@ -2608,20 +2608,20 @@
     },
     {
      "k": "real",
-     "score": -2,
-     "reason": "The US real rate scores +2, read the other way round: it pays no interest, so high real rates are a headwind. Policy rate 3.75 to 4.00% against Core CPI of 2.6% (Sep): a real rate of about +1.3%.",
+     "score": -1,
+     "reason": "The US real rate scores +1, read the other way round: it pays no interest, so high real rates are a headwind. Policy rate 3.75 to 4.00% against Core CPI of 2.9% (Nov 2026): a real rate of about +1%.",
      "by": "formula"
     },
     {
      "k": "usd",
      "score": -1,
-     "reason": "USD scores +60 (strong bullish). A strong dollar makes it dearer for buyers using other currencies.",
+     "reason": "USD scores +53 (strong bullish). A strong dollar makes it dearer for buyers using other currencies.",
      "by": "formula"
     },
     {
      "k": "hedge",
      "score": 1,
-     "reason": "Inflation pressure adds demand for a store of value. Core CPI 2.6% (Sep) against a 2% target; headline 3.7% (Sep 2026).",
+     "reason": "Inflation pressure adds demand for a store of value. Core CPI 2.9% (Nov 2026) against a 2% target; headline 3.7% (Sep 2026).",
      "by": "formula"
     },
     {
@@ -2662,7 +2662,7 @@
    "contract": "XAGUSD / SI futures",
    "home": "USD",
    "kind": "metal",
-   "score": -31,
+   "score": -23,
    "bias": -1,
    "defs": [
     {
@@ -2724,20 +2724,20 @@
     },
     {
      "k": "real",
-     "score": -2,
-     "reason": "The US real rate scores +2, read the other way round: it pays no interest, so high real rates are a headwind. Policy rate 3.75 to 4.00% against Core CPI of 2.6% (Sep): a real rate of about +1.3%.",
+     "score": -1,
+     "reason": "The US real rate scores +1, read the other way round: it pays no interest, so high real rates are a headwind. Policy rate 3.75 to 4.00% against Core CPI of 2.9% (Nov 2026): a real rate of about +1%.",
      "by": "formula"
     },
     {
      "k": "usd",
      "score": -1,
-     "reason": "USD scores +60 (strong bullish). A strong dollar makes it dearer for buyers using other currencies.",
+     "reason": "USD scores +53 (strong bullish). A strong dollar makes it dearer for buyers using other currencies.",
      "by": "formula"
     },
     {
      "k": "hedge",
      "score": 1,
-     "reason": "Inflation pressure adds demand for a store of value. Core CPI 2.6% (Sep) against a 2% target; headline 3.7% (Sep 2026).",
+     "reason": "Inflation pressure adds demand for a store of value. Core CPI 2.9% (Nov 2026) against a 2% target; headline 3.7% (Sep 2026).",
      "by": "formula"
     },
     {
@@ -2778,7 +2778,7 @@
    "contract": "BTCUSD / CME BTC futures",
    "home": "USD",
    "kind": "crypto",
-   "score": -56,
+   "score": -50,
    "bias": -2,
    "defs": [
     {
@@ -2840,20 +2840,20 @@
     },
     {
      "k": "real",
-     "score": -2,
-     "reason": "The US real rate scores +2, read the other way round: it pays no interest, so high real rates are a headwind. Policy rate 3.75 to 4.00% against Core CPI of 2.6% (Sep): a real rate of about +1.3%.",
+     "score": -1,
+     "reason": "The US real rate scores +1, read the other way round: it pays no interest, so high real rates are a headwind. Policy rate 3.75 to 4.00% against Core CPI of 2.9% (Nov 2026): a real rate of about +1%.",
      "by": "formula"
     },
     {
      "k": "usd",
      "score": -1,
-     "reason": "USD scores +60 (strong bullish). A strong dollar makes it dearer for buyers using other currencies.",
+     "reason": "USD scores +53 (strong bullish). A strong dollar makes it dearer for buyers using other currencies.",
      "by": "formula"
     },
     {
      "k": "hedge",
      "score": 1,
-     "reason": "Inflation pressure adds demand for a store of value. Core CPI 2.6% (Sep) against a 2% target; headline 3.7% (Sep 2026).",
+     "reason": "Inflation pressure adds demand for a store of value. Core CPI 2.9% (Nov 2026) against a 2% target; headline 3.7% (Sep 2026).",
      "by": "formula"
     },
     {
@@ -2891,24 +2891,6 @@
   }
  },
  "calendar": [
-  [
-   "2026-12-09",
-   "USD",
-   "Fed decision",
-   "14:00 ET."
-  ],
-  [
-   "2026-12-09",
-   "CAD",
-   "Bank of Canada decision",
-   "Made without November CPI."
-  ],
-  [
-   "2026-12-09",
-   "NZD",
-   "RBNZ decision and Monetary Policy Statement",
-   "14:00 Wellington."
-  ],
   [
    "2026-12-10",
    "CHF",
@@ -3064,8 +3046,153 @@
    "https://www.kucoin.com/news/flash/bitcoin-etfs-face-26-billion-selloff-2026-net-flows-turn-negative"
   ]
  ],
- "changesToday": [],
+ "changesToday": [
+  {
+   "date": "2026-12-10",
+   "asset": "USD",
+   "what": "core",
+   "from": 2.6,
+   "to": 2.9,
+   "why": "New figure: Nov 2026"
+  },
+  {
+   "date": "2026-12-10",
+   "asset": "NOK",
+   "what": "core",
+   "from": 2.7,
+   "to": 3,
+   "why": "New figure: Nov 2026"
+  },
+  {
+   "date": "2026-12-10",
+   "asset": "NOK",
+   "what": "bias",
+   "from": "Neutral",
+   "to": "Bullish",
+   "why": "Score +10 to +16"
+  },
+  {
+   "date": "2026-12-10",
+   "asset": "EUR/USD",
+   "what": "call",
+   "from": "Strong bearish",
+   "to": "Bearish",
+   "why": "Gap -44 to -37"
+  },
+  {
+   "date": "2026-12-10",
+   "asset": "AUD/NOK",
+   "what": "call",
+   "from": "Neutral",
+   "to": "Bearish",
+   "why": "Gap -12 to -18"
+  },
+  {
+   "date": "2026-12-10",
+   "asset": "USD/NOK",
+   "what": "call",
+   "from": "Strong bullish",
+   "to": "Bullish",
+   "why": "Gap +50 to +37"
+  },
+  {
+   "date": "2026-12-10",
+   "asset": "CHF/NOK",
+   "what": "call",
+   "from": "Neutral",
+   "to": "Bearish",
+   "why": "Gap -13 to -19"
+  },
+  {
+   "date": "2026-12-10",
+   "asset": "NOK/JPY",
+   "what": "call",
+   "from": "Neutral",
+   "to": "Bullish",
+   "why": "Gap +13 to +19"
+  },
+  {
+   "date": "2026-12-10",
+   "asset": "XAUUSD",
+   "what": "bias",
+   "from": "Bearish",
+   "to": "Neutral",
+   "why": "Score -17 to -8"
+  }
+ ],
  "recentChanges": [
+  {
+   "date": "2026-12-10",
+   "asset": "USD",
+   "what": "core",
+   "from": 2.6,
+   "to": 2.9,
+   "why": "New figure: Nov 2026"
+  },
+  {
+   "date": "2026-12-10",
+   "asset": "NOK",
+   "what": "core",
+   "from": 2.7,
+   "to": 3,
+   "why": "New figure: Nov 2026"
+  },
+  {
+   "date": "2026-12-10",
+   "asset": "NOK",
+   "what": "bias",
+   "from": "Neutral",
+   "to": "Bullish",
+   "why": "Score +10 to +16"
+  },
+  {
+   "date": "2026-12-10",
+   "asset": "EUR/USD",
+   "what": "call",
+   "from": "Strong bearish",
+   "to": "Bearish",
+   "why": "Gap -44 to -37"
+  },
+  {
+   "date": "2026-12-10",
+   "asset": "AUD/NOK",
+   "what": "call",
+   "from": "Neutral",
+   "to": "Bearish",
+   "why": "Gap -12 to -18"
+  },
+  {
+   "date": "2026-12-10",
+   "asset": "USD/NOK",
+   "what": "call",
+   "from": "Strong bullish",
+   "to": "Bullish",
+   "why": "Gap +50 to +37"
+  },
+  {
+   "date": "2026-12-10",
+   "asset": "CHF/NOK",
+   "what": "call",
+   "from": "Neutral",
+   "to": "Bearish",
+   "why": "Gap -13 to -19"
+  },
+  {
+   "date": "2026-12-10",
+   "asset": "NOK/JPY",
+   "what": "call",
+   "from": "Neutral",
+   "to": "Bullish",
+   "why": "Gap +13 to +19"
+  },
+  {
+   "date": "2026-12-10",
+   "asset": "XAUUSD",
+   "what": "bias",
+   "from": "Bearish",
+   "to": "Neutral",
+   "why": "Score -17 to -8"
+  },
   {
    "date": "2026-12-05",
    "asset": "USD",

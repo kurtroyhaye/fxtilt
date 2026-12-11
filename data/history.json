@@ -1,5 +1,53 @@
 [
  {
+  "date": "2026-12-11",
+  "asset": "SEK",
+  "what": "core",
+  "from": 1.1,
+  "to": 1.9,
+  "why": "New figure: Nov 2026"
+ },
+ {
+  "date": "2026-12-11",
+  "asset": "EUR/NZD",
+  "what": "call",
+  "from": "Bullish",
+  "to": "Strong bullish",
+  "why": "Gap +37 to +40"
+ },
+ {
+  "date": "2026-12-11",
+  "asset": "EUR/CHF",
+  "what": "call",
+  "from": "Bullish",
+  "to": "Neutral",
+  "why": "Gap +19 to +13"
+ },
+ {
+  "date": "2026-12-11",
+  "asset": "NZD/NOK",
+  "what": "call",
+  "from": "Bearish",
+  "to": "Strong bearish",
+  "why": "Gap -37 to -40"
+ },
+ {
+  "date": "2026-12-11",
+  "asset": "CHF/NOK",
+  "what": "call",
+  "from": "Bearish",
+  "to": "Neutral",
+  "why": "Gap -19 to -13"
+ },
+ {
+  "date": "2026-12-11",
+  "asset": "BTCUSD",
+  "what": "bias",
+  "from": "Strong bearish",
+  "to": "Bearish",
+  "why": "Score -50 to -42"
+ },
+ {
   "date": "2026-12-10",
   "asset": "USD",
   "what": "core",

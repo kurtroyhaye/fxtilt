@@ -1,5 +1,21 @@
 [
  {
+  "date": "2026-12-12",
+  "asset": "EUR/CHF",
+  "what": "call",
+  "from": "Neutral",
+  "to": "Bullish",
+  "why": "Gap +13 to +16"
+ },
+ {
+  "date": "2026-12-12",
+  "asset": "CHF/NOK",
+  "what": "call",
+  "from": "Neutral",
+  "to": "Bearish",
+  "why": "Gap -13 to -16"
+ },
+ {
   "date": "2026-12-11",
   "asset": "SEK",
   "what": "core",

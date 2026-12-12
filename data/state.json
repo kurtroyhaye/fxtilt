@@ -781,112 +781,112 @@
    "net": -52069,
    "chg": 6689,
    "pct": 13,
-   "weeks": 157
+   "weeks": 156
   },
   "m:US30": {
    "date": "2026-12-08",
    "net": 6063,
    "chg": 1966,
    "pct": 50,
-   "weeks": 157
+   "weeks": 156
   },
   "m:BTCUSD": {
    "date": "2026-12-08",
    "net": -226,
    "chg": -3182,
-   "pct": 49,
-   "weeks": 157
+   "pct": 48,
+   "weeks": 156
   },
   "m:NQ": {
    "date": "2026-12-08",
    "net": 27927,
    "chg": 12166,
-   "pct": 69,
-   "weeks": 157
+   "pct": 68,
+   "weeks": 156
   },
   "c:AUD": {
    "date": "2026-12-08",
    "net": -95822,
    "chg": 71559,
    "pct": 10,
-   "weeks": 157
+   "weeks": 156
   },
   "m:RTY": {
    "date": "2026-12-08",
    "net": -8171,
    "chg": 9510,
-   "pct": 71,
-   "weeks": 157
+   "pct": 70,
+   "weeks": 156
   },
   "m:JP225": {
    "date": "2026-12-08",
    "net": -627,
    "chg": -841,
-   "pct": 4,
-   "weeks": 157
+   "pct": 5,
+   "weeks": 156
   },
   "c:USD": {
    "date": "2026-12-08",
    "net": 11746,
    "chg": -756,
    "pct": 71,
-   "weeks": 157
+   "weeks": 156
   },
   "c:EUR": {
    "date": "2026-12-08",
    "net": -82516,
    "chg": 12578,
    "pct": 6,
-   "weeks": 157
+   "weeks": 156
   },
   "c:GBP": {
    "date": "2026-12-08",
    "net": -10735,
    "chg": 25280,
    "pct": 47,
-   "weeks": 157
+   "weeks": 156
   },
   "c:JPY": {
    "date": "2026-12-08",
    "net": 40557,
    "chg": -50058,
    "pct": 64,
-   "weeks": 157
+   "weeks": 156
   },
   "c:CAD": {
    "date": "2026-12-08",
    "net": -105031,
    "chg": -39936,
    "pct": 43,
-   "weeks": 157
+   "weeks": 156
   },
   "c:CHF": {
    "date": "2026-12-08",
    "net": -20487,
    "chg": -12235,
-   "pct": 84,
-   "weeks": 157
+   "pct": 85,
+   "weeks": 156
   },
   "m:ES": {
    "date": "2026-12-08",
    "net": -68495,
    "chg": -27085,
    "pct": 61,
-   "weeks": 157
+   "weeks": 156
   },
   "m:XAUUSD": {
    "date": "2026-12-08",
    "net": 160260,
    "chg": 9022,
    "pct": 10,
-   "weeks": 157
+   "weeks": 156
   },
   "m:XAGUSD": {
    "date": "2026-12-08",
    "net": 12627,
    "chg": -1900,
    "pct": 1,
-   "weeks": 157
+   "weeks": 156
   }
  }
 }

@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-12T20:56:27.134Z",
- "date": "2026-12-12",
+ "updated": "2026-12-13T20:11:15.857Z",
+ "date": "2026-12-13",
  "status": {
   "sources": {
    "BIS policy rates (all 10)": "ok",
@@ -9,7 +9,7 @@
    "Eurozone core HICP (Eurostat)": "ok",
    "UK core CPI (ONS)": "ok",
    "Canada CPI-trim and CPI-median (Bank of Canada)": "ok",
-   "Australia trimmed mean (RBA)": "error: HTTP 403",
+   "Australia trimmed mean (RBA)": "ok",
    "Swiss core CPI (SNB)": "ok",
    "Sweden CPIF (Statistics Sweden)": "ok",
    "Norway CPI-ATE (Statistics Norway)": "ok"
@@ -19,27 +19,26 @@
   "fx": "ok",
   "feeds": {
    "ok": [
-    "BoC",
     "Fed",
     "Fed speeches",
-    "BoC speeches",
     "BoE",
     "BoE speeches",
-    "BoJ",
-    "investingLive",
-    "Riksbank",
+    "BoC speeches",
+    "BoC",
+    "RBA",
     "ECB",
     "Norges Bank",
+    "investingLive",
+    "BoJ",
+    "Riksbank",
     "RBNZ",
     "Action Forex",
     "SNB"
    ],
-   "failed": [
-    "RBA (HTTP 403)"
-   ],
-   "items": 77
+   "failed": [],
+   "items": 73
   },
-  "statements": "read in full: CAD (Bank of Canada raises the policy rate by 25 basis points to ); CHF (2026-12-10 - Monetary policy assessment of 10 December 2026)",
+  "statements": "read in full: CAD (Bank of Canada raises the policy rate by 25 basis points to )",
   "ai": "ok: 0 of 19 assets judged"
  },
  "factors": [
@@ -3035,24 +3034,7 @@
    "https://www.kucoin.com/news/flash/bitcoin-etfs-face-26-billion-selloff-2026-net-flows-turn-negative"
   ]
  ],
- "changesToday": [
-  {
-   "date": "2026-12-12",
-   "asset": "EUR/CHF",
-   "what": "call",
-   "from": "Neutral",
-   "to": "Bullish",
-   "why": "Gap +13 to +16"
-  },
-  {
-   "date": "2026-12-12",
-   "asset": "CHF/NOK",
-   "what": "call",
-   "from": "Neutral",
-   "to": "Bearish",
-   "why": "Gap -13 to -16"
-  }
- ],
+ "changesToday": [],
  "recentChanges": [
   {
    "date": "2026-12-12",

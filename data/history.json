@@ -1,5 +1,45 @@
 [
  {
+  "date": "2026-12-14",
+  "asset": "USD",
+  "what": "rate",
+  "from": 3.875,
+  "to": 4.125,
+  "why": "New figure: raised 25bp, effective 10 Dec 2026"
+ },
+ {
+  "date": "2026-12-14",
+  "asset": "EUR/USD",
+  "what": "call",
+  "from": "Bearish",
+  "to": "Strong bearish",
+  "why": "Gap -37 to -44"
+ },
+ {
+  "date": "2026-12-14",
+  "asset": "USD/NOK",
+  "what": "call",
+  "from": "Bullish",
+  "to": "Strong bullish",
+  "why": "Gap +37 to +44"
+ },
+ {
+  "date": "2026-12-14",
+  "asset": "XAUUSD",
+  "what": "bias",
+  "from": "Neutral",
+  "to": "Bearish",
+  "why": "Score -8 to -17"
+ },
+ {
+  "date": "2026-12-14",
+  "asset": "BTCUSD",
+  "what": "bias",
+  "from": "Bearish",
+  "to": "Strong bearish",
+  "why": "Score -42 to -48"
+ },
+ {
   "date": "2026-12-12",
   "asset": "EUR/CHF",
   "what": "call",

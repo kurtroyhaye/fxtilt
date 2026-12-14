@@ -7,9 +7,9 @@
    "country": "United States",
    "next": "Fed decision 9 Dec",
    "facts": {
-    "rate": 3.875,
-    "rateLabel": "3.75 to 4.00%",
-    "ratePeriod": "raised 25bp, effective 17 Sep 2026",
+    "rate": 4.125,
+    "rateLabel": "4.00 to 4.25%",
+    "ratePeriod": "raised 25bp, effective 10 Dec 2026",
     "core": 2.9,
     "coreLabel": "Core CPI",
     "corePeriod": "Nov 2026",
@@ -28,11 +28,11 @@
     "unempPeriod": "Nov 2026",
     "rateSrc": "official",
     "rateChange": {
-     "date": "2026-09-17",
-     "from": 3.625,
-     "to": 3.875
+     "date": "2026-12-10",
+     "from": 3.875,
+     "to": 4.125
     },
-    "rateAsOf": "2026-12-08",
+    "rateAsOf": "2026-12-10",
     "headSrc": "official",
     "unempSrc": "official",
     "coreSrc": "official"
@@ -85,7 +85,7 @@
      "from": 2.25,
      "to": 2.5
     },
-    "rateAsOf": "2026-12-08",
+    "rateAsOf": "2026-12-10",
     "headSrc": "official",
     "coreSrc": "official"
    },
@@ -135,7 +135,7 @@
      "from": 3.75,
      "to": 4
     },
-    "rateAsOf": "2026-12-07",
+    "rateAsOf": "2026-12-09",
     "headSrc": "official",
     "coreSrc": "official"
    },
@@ -186,7 +186,7 @@
      "from": 1,
      "to": 1.25
     },
-    "rateAsOf": "2026-12-08",
+    "rateAsOf": "2026-12-10",
     "headPeriod": "Sep 2026",
     "headSrc": "official"
    },
@@ -236,7 +236,7 @@
      "from": 2.25,
      "to": 2.5
     },
-    "rateAsOf": "2026-12-07",
+    "rateAsOf": "2026-12-08",
     "headSrc": "official",
     "coreSrc": "official"
    },
@@ -388,7 +388,7 @@
      "from": 0.25,
      "to": 0
     },
-    "rateAsOf": "2026-12-08",
+    "rateAsOf": "2026-12-10",
     "headSrc": "official",
     "coreSrc": "official"
    },
@@ -442,7 +442,7 @@
      "from": 1.75,
      "to": 2
     },
-    "rateAsOf": "2026-12-08",
+    "rateAsOf": "2026-12-10",
     "headSrc": "official",
     "coreSrc": "official"
    },
@@ -501,7 +501,7 @@
      "from": 4.25,
      "to": 4.5
     },
-    "rateAsOf": "2026-12-07",
+    "rateAsOf": "2026-12-09",
     "headSrc": "official",
     "coreSrc": "official"
    },

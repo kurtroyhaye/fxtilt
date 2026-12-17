@@ -1,5 +1,93 @@
 [
  {
+  "date": "2026-12-17",
+  "asset": "CAD",
+  "what": "rate",
+  "from": 2.5,
+  "to": 2.75,
+  "why": "New figure: raised 25bp, effective 10 Dec 2026"
+ },
+ {
+  "date": "2026-12-17",
+  "asset": "NZD",
+  "what": "rate",
+  "from": 2.75,
+  "to": 3,
+  "why": "New figure: raised 25bp, effective 10 Dec 2026"
+ },
+ {
+  "date": "2026-12-17",
+  "asset": "EUR/NZD",
+  "what": "call",
+  "from": "Strong bullish",
+  "to": "Bullish",
+  "why": "Gap +40 to +37"
+ },
+ {
+  "date": "2026-12-17",
+  "asset": "EUR/USD",
+  "what": "call",
+  "from": "Strong bearish",
+  "to": "Bearish",
+  "why": "Gap -44 to -37"
+ },
+ {
+  "date": "2026-12-17",
+  "asset": "EUR/CHF",
+  "what": "call",
+  "from": "Bullish",
+  "to": "Neutral",
+  "why": "Gap +16 to +13"
+ },
+ {
+  "date": "2026-12-17",
+  "asset": "GBP/AUD",
+  "what": "call",
+  "from": "Bullish",
+  "to": "Strong bullish",
+  "why": "Gap +36 to +43"
+ },
+ {
+  "date": "2026-12-17",
+  "asset": "AUD/NZD",
+  "what": "call",
+  "from": "Bullish",
+  "to": "Neutral",
+  "why": "Gap +22 to +12"
+ },
+ {
+  "date": "2026-12-17",
+  "asset": "NZD/NOK",
+  "what": "call",
+  "from": "Strong bearish",
+  "to": "Bearish",
+  "why": "Gap -40 to -37"
+ },
+ {
+  "date": "2026-12-17",
+  "asset": "USD/NOK",
+  "what": "call",
+  "from": "Strong bullish",
+  "to": "Bullish",
+  "why": "Gap +44 to +37"
+ },
+ {
+  "date": "2026-12-17",
+  "asset": "CHF/NOK",
+  "what": "call",
+  "from": "Bearish",
+  "to": "Neutral",
+  "why": "Gap -16 to -13"
+ },
+ {
+  "date": "2026-12-17",
+  "asset": "JP225",
+  "what": "bias",
+  "from": "Neutral",
+  "to": "Bearish",
+  "why": "Score -12 to -19"
+ },
+ {
   "date": "2026-12-14",
   "asset": "USD",
   "what": "rate",

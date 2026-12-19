@@ -1,5 +1,21 @@
 [
  {
+  "date": "2026-12-19",
+  "asset": "GBP/AUD",
+  "what": "call",
+  "from": "Strong bullish",
+  "to": "Bullish",
+  "why": "Gap +43 to +39"
+ },
+ {
+  "date": "2026-12-19",
+  "asset": "AUD/NZD",
+  "what": "call",
+  "from": "Neutral",
+  "to": "Bullish",
+  "why": "Gap +12 to +16"
+ },
+ {
   "date": "2026-12-17",
   "asset": "CAD",
   "what": "rate",

@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-19T10:55:32.891Z",
- "date": "2026-12-19",
+ "updated": "2026-12-20T10:59:48.414Z",
+ "date": "2026-12-20",
  "status": {
   "sources": {
    "BIS policy rates (all 10)": "ok",
@@ -19,26 +19,26 @@
   "fx": "ok",
   "feeds": {
    "ok": [
+    "Fed",
+    "Fed speeches",
+    "BoE",
     "BoC",
     "BoC speeches",
-    "BoE speeches",
-    "BoE",
-    "Fed speeches",
-    "Fed",
-    "BoJ",
     "RBA",
+    "BoE speeches",
+    "BoJ",
     "RBNZ",
     "investingLive",
     "Norges Bank",
+    "Riksbank",
     "ECB",
     "Action Forex",
-    "Riksbank",
     "SNB"
    ],
    "failed": [],
-   "items": 79
+   "items": 75
   },
-  "statements": "read in full: USD (Bowman, Cross Currents in the U.S. Economy and Outlook for M); EUR (Christine Lagarde, Boris Vujčić: Monetary policy statement (); GBP (Monetary Policy Committee dates for 2028); CAD (Bank of Canada raises the policy rate by 25 basis points to ); NOK (Policy rate kept unchanged at 4.5%)",
+  "statements": "read in full: EUR (Christine Lagarde, Boris Vujčić: Monetary policy statement (); GBP (Monetary Policy Committee dates for 2028); CAD (Bank of Canada raises the policy rate by 25 basis points to )",
   "ai": "ok: 0 of 19 assets judged"
  },
  "factors": [
@@ -258,7 +258,7 @@
       "net": 17617,
       "chg": 115,
       "pct": 94,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -378,7 +378,7 @@
       "net": -80294,
       "chg": -4539,
       "pct": 6,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -501,7 +501,7 @@
       "net": -10105,
       "chg": 3275,
       "pct": 48,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -619,7 +619,7 @@
       "net": 4824,
       "chg": -9954,
       "pct": 51,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -742,7 +742,7 @@
       "net": -126089,
       "chg": -4041,
       "pct": 33,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -860,7 +860,7 @@
       "net": -88451,
       "chg": -9489,
       "pct": 12,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -978,7 +978,7 @@
       "net": -45911,
       "chg": 362,
       "pct": 25,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -1085,13 +1085,13 @@
      "score": 0,
      "by": "formula",
      "asOf": "2026-12-16",
-     "reason": "Large speculators are net short 20,840 contracts (16 Dec 2026, +2,868 on the week), more bullish than in 83% of weeks over the past 3 years. Not extreme, so it does not count either way.",
+     "reason": "Large speculators are net short 20,840 contracts (16 Dec 2026, +2,868 on the week), more bullish than in 84% of weeks over the past 3 years. Not extreme, so it does not count either way.",
      "cot": {
       "date": "2026-12-16",
       "net": -20840,
       "chg": 2868,
-      "pct": 83,
-      "weeks": 158
+      "pct": 84,
+      "weeks": 157
      }
     }
    ],
@@ -1119,7 +1119,7 @@
     [
      "Speculators (COT)",
      "net short 20,840",
-     "83th percentile, 16 Dec 2026"
+     "84th percentile, 16 Dec 2026"
     ]
    ],
    "price": {
@@ -1898,7 +1898,7 @@
       "net": 22343,
       "chg": 4912,
       "pct": 57,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -1907,7 +1907,7 @@
     "net": 22343,
     "chg": 4912,
     "pct": 57,
-    "weeks": 158
+    "weeks": 157
    }
   },
   "ES": {
@@ -2027,7 +2027,7 @@
       "net": -46234,
       "chg": -8649,
       "pct": 71,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -2036,7 +2036,7 @@
     "net": -46234,
     "chg": -8649,
     "pct": 71,
-    "weeks": 158
+    "weeks": 157
    }
   },
   "RTY": {
@@ -2156,7 +2156,7 @@
       "net": -17046,
       "chg": 8305,
       "pct": 57,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -2165,7 +2165,7 @@
     "net": -17046,
     "chg": 8305,
     "pct": 57,
-    "weeks": 158
+    "weeks": 157
    }
   },
   "US30": {
@@ -2285,7 +2285,7 @@
       "net": 2631,
       "chg": 478,
       "pct": 41,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -2294,7 +2294,7 @@
     "net": 2631,
     "chg": 478,
     "pct": 41,
-    "weeks": 158
+    "weeks": 157
    }
   },
   "GER40": {
@@ -2529,7 +2529,7 @@
       "net": 2603,
       "chg": -564,
       "pct": 22,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -2538,7 +2538,7 @@
     "net": 2603,
     "chg": -564,
     "pct": 22,
-    "weeks": 158
+    "weeks": 157
    }
   },
   "XAUUSD": {
@@ -2645,7 +2645,7 @@
       "net": 168557,
       "chg": 844,
       "pct": 19,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -2654,7 +2654,7 @@
     "net": 168557,
     "chg": 844,
     "pct": 19,
-    "weeks": 158
+    "weeks": 157
    }
   },
   "XAGUSD": {
@@ -2761,7 +2761,7 @@
       "net": 13527,
       "chg": -378,
       "pct": 1,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -2770,7 +2770,7 @@
     "net": 13527,
     "chg": -378,
     "pct": 1,
-    "weeks": 158
+    "weeks": 157
    }
   },
   "BTCUSD": {
@@ -2877,7 +2877,7 @@
       "net": -1075,
       "chg": -1311,
       "pct": 25,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -2886,7 +2886,7 @@
     "net": -1075,
     "chg": -1311,
     "pct": 25,
-    "weeks": 158
+    "weeks": 157
    }
   }
  },
@@ -2992,24 +2992,7 @@
    "https://www.kucoin.com/news/flash/bitcoin-etfs-face-26-billion-selloff-2026-net-flows-turn-negative"
   ]
  ],
- "changesToday": [
-  {
-   "date": "2026-12-19",
-   "asset": "GBP/AUD",
-   "what": "call",
-   "from": "Strong bullish",
-   "to": "Bullish",
-   "why": "Gap +43 to +39"
-  },
-  {
-   "date": "2026-12-19",
-   "asset": "AUD/NZD",
-   "what": "call",
-   "from": "Neutral",
-   "to": "Bullish",
-   "why": "Gap +12 to +16"
-  }
- ],
+ "changesToday": [],
  "recentChanges": [
   {
    "date": "2026-12-19",

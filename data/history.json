@@ -1,5 +1,13 @@
 [
  {
+  "date": "2026-12-21",
+  "asset": "CHF",
+  "what": "core",
+  "from": 0.5,
+  "to": 0.6,
+  "why": "New figure: Nov 2026"
+ },
+ {
   "date": "2026-12-19",
   "asset": "GBP/AUD",
   "what": "call",

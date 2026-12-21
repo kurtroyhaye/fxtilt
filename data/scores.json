@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-20T10:59:48.414Z",
- "date": "2026-12-20",
+ "updated": "2026-12-21T13:24:10.541Z",
+ "date": "2026-12-21",
  "status": {
   "sources": {
    "BIS policy rates (all 10)": "ok",
@@ -21,24 +21,24 @@
    "ok": [
     "Fed",
     "Fed speeches",
-    "BoE",
     "BoC",
     "BoC speeches",
+    "BoE",
     "RBA",
     "BoE speeches",
     "BoJ",
+    "ECB",
     "RBNZ",
+    "Riksbank",
     "investingLive",
     "Norges Bank",
-    "Riksbank",
-    "ECB",
     "Action Forex",
     "SNB"
    ],
    "failed": [],
-   "items": 75
+   "items": 71
   },
-  "statements": "read in full: EUR (Christine Lagarde, Boris Vujčić: Monetary policy statement (); GBP (Monetary Policy Committee dates for 2028); CAD (Bank of Canada raises the policy rate by 25 basis points to )",
+  "statements": "read in full: EUR (Philip R. Lane: The December 2026 monetary policy decision); CAD (Bank of Canada raises the policy rate by 25 basis points to )",
   "ai": "ok: 0 of 19 assets judged"
  },
  "factors": [
@@ -1031,12 +1031,12 @@
     },
     "head": 1.5,
     "headPeriod": "Oct 2026",
-    "core": 0.5,
+    "core": 0.6,
     "coreLabel": "Core CPI",
-    "corePeriod": "Oct 2026",
+    "corePeriod": "Nov 2026",
     "target": 1,
     "targetLabel": "0 to 2%",
-    "real": -0.5
+    "real": -0.6
    },
    "score": 3,
    "bias": 0,
@@ -1044,7 +1044,7 @@
     {
      "k": "real",
      "score": -1,
-     "reason": "Policy rate 0.00% against Core CPI of 0.5% (Oct 2026): a real rate of about -0.5%.",
+     "reason": "Policy rate 0.00% against Core CPI of 0.6% (Nov 2026): a real rate of about -0.6%.",
      "by": "formula"
     },
     {
@@ -1055,7 +1055,7 @@
     {
      "k": "infl",
      "score": -1,
-     "reason": "Core CPI 0.5% (Oct 2026) against a 0 to 2% target; headline 1.5% (Oct 2026).",
+     "reason": "Core CPI 0.6% (Nov 2026) against a 0 to 2% target; headline 1.5% (Oct 2026).",
      "by": "formula"
     },
     {
@@ -1103,8 +1103,8 @@
     ],
     [
      "Core CPI",
-     "0.5%",
-     "Oct 2026"
+     "0.6%",
+     "Nov 2026"
     ],
     [
      "Headline CPI",
@@ -2992,8 +2992,25 @@
    "https://www.kucoin.com/news/flash/bitcoin-etfs-face-26-billion-selloff-2026-net-flows-turn-negative"
   ]
  ],
- "changesToday": [],
+ "changesToday": [
+  {
+   "date": "2026-12-21",
+   "asset": "CHF",
+   "what": "core",
+   "from": 0.5,
+   "to": 0.6,
+   "why": "New figure: Nov 2026"
+  }
+ ],
  "recentChanges": [
+  {
+   "date": "2026-12-21",
+   "asset": "CHF",
+   "what": "core",
+   "from": 0.5,
+   "to": 0.6,
+   "why": "New figure: Nov 2026"
+  },
   {
    "date": "2026-12-19",
    "asset": "GBP/AUD",
@@ -3305,14 +3322,6 @@
    "from": "Neutral",
    "to": "Bearish",
    "why": "Gap -11 to -18"
-  },
-  {
-   "date": "2026-12-05",
-   "asset": "NOK/JPY",
-   "what": "call",
-   "from": "Bullish",
-   "to": "Neutral",
-   "why": "Gap +20 to +13"
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-23T12:33:44.906Z",
- "date": "2026-12-23",
+ "updated": "2026-12-24T12:42:34.990Z",
+ "date": "2026-12-24",
  "status": {
   "sources": {
    "BIS policy rates (all 10)": "error: HTTP 503",
@@ -15,30 +15,30 @@
    "Norway CPI-ATE (Statistics Norway)": "ok"
   },
   "fred": "ok",
-  "cot": "ok: 16 markets, latest report for 2026-12-16",
+  "cot": "ok: 16 markets, latest report for 2026-12-21",
   "fx": "ok",
   "feeds": {
    "ok": [
     "Fed speeches",
     "Fed",
-    "RBA",
-    "BoC speeches",
     "BoE",
-    "BoC",
     "BoE speeches",
-    "ECB",
-    "RBNZ",
+    "BoC",
+    "BoC speeches",
+    "Riksbank",
     "investingLive",
     "BoJ",
     "Norges Bank",
-    "Riksbank",
+    "ECB",
+    "RBNZ",
     "Action Forex",
+    "RBA",
     "SNB"
    ],
    "failed": [],
-   "items": 64
+   "items": 67
   },
-  "statements": "read in full: EUR (Philip R. Lane: The December 2026 monetary policy decision); CAD (Bank of Canada raises the policy rate by 25 basis points to )",
+  "statements": "read in full: CAD (Bank of Canada raises the policy rate by 25 basis points to )",
   "ai": "ok: 0 of 19 assets judged"
  },
  "factors": [
@@ -251,14 +251,14 @@
      "k": "cot",
      "score": -2,
      "by": "formula",
-     "asOf": "2026-12-16",
-     "reason": "Large speculators are net long 17,617 contracts (16 Dec 2026, +115 on the week), more bullish than in 94% of weeks over the past 3 years. Stretched to the bullish side, which leaves room for a pullback.",
+     "asOf": "2026-12-21",
+     "reason": "Large speculators are net long 18,371 contracts (21 Dec 2026, +754 on the week), more bullish than in 94% of weeks over the past 3 years. Stretched to the bullish side, which leaves room for a pullback.",
      "cot": {
-      "date": "2026-12-16",
-      "net": 17617,
-      "chg": 115,
+      "date": "2026-12-21",
+      "net": 18371,
+      "chg": 754,
       "pct": 94,
-      "weeks": 157
+      "weeks": 158
      }
     }
    ],
@@ -295,8 +295,8 @@
     ],
     [
      "Speculators (COT)",
-     "net long 17,617",
-     "94th percentile, 16 Dec 2026"
+     "net long 18,371",
+     "94th percentile, 21 Dec 2026"
     ]
    ],
    "price": null
@@ -371,14 +371,14 @@
      "k": "cot",
      "score": 2,
      "by": "formula",
-     "asOf": "2026-12-16",
-     "reason": "Large speculators are net short 80,294 contracts (16 Dec 2026, −4,539 on the week), more bearish than in 94% of weeks over the past 3 years. Stretched to the bearish side, which leaves room for a rebound.",
+     "asOf": "2026-12-21",
+     "reason": "Large speculators are net short 83,079 contracts (21 Dec 2026, −2,785 on the week), more bearish than in 94% of weeks over the past 3 years. Stretched to the bearish side, which leaves room for a rebound.",
      "cot": {
-      "date": "2026-12-16",
-      "net": -80294,
-      "chg": -4539,
+      "date": "2026-12-21",
+      "net": -83079,
+      "chg": -2785,
       "pct": 6,
-      "weeks": 157
+      "weeks": 158
      }
     }
    ],
@@ -415,13 +415,13 @@
     ],
     [
      "Speculators (COT)",
-     "net short 80,294",
-     "6th percentile, 16 Dec 2026"
+     "net short 83,079",
+     "6th percentile, 21 Dec 2026"
     ]
    ],
    "price": {
-    "perUSD": 0.93545,
-    "date": "2026-12-22"
+    "perUSD": 0.9365,
+    "date": "2026-12-23"
    }
   },
   "GBP": {
@@ -494,14 +494,14 @@
      "k": "cot",
      "score": 0,
      "by": "formula",
-     "asOf": "2026-12-16",
-     "reason": "Large speculators are net short 10,105 contracts (16 Dec 2026, +3,275 on the week), more bearish than in 52% of weeks over the past 3 years. Not extreme, so it does not count either way.",
+     "asOf": "2026-12-21",
+     "reason": "Large speculators are net short 20,938 contracts (21 Dec 2026, −10,833 on the week), more bearish than in 59% of weeks over the past 3 years. Not extreme, so it does not count either way.",
      "cot": {
-      "date": "2026-12-16",
-      "net": -10105,
-      "chg": 3275,
-      "pct": 48,
-      "weeks": 157
+      "date": "2026-12-21",
+      "net": -20938,
+      "chg": -10833,
+      "pct": 41,
+      "weeks": 158
      }
     }
    ],
@@ -533,13 +533,13 @@
     ],
     [
      "Speculators (COT)",
-     "net short 10,105",
-     "48th percentile, 16 Dec 2026"
+     "net short 20,938",
+     "41th percentile, 21 Dec 2026"
     ]
    ],
    "price": {
-    "perUSD": 0.78212,
-    "date": "2026-12-22"
+    "perUSD": 0.78357,
+    "date": "2026-12-23"
    }
   },
   "JPY": {
@@ -612,14 +612,14 @@
      "k": "cot",
      "score": 0,
      "by": "formula",
-     "asOf": "2026-12-16",
-     "reason": "Large speculators are net long 4,824 contracts (16 Dec 2026, −9,954 on the week), more bullish than in 51% of weeks over the past 3 years. Not extreme, so it does not count either way.",
+     "asOf": "2026-12-21",
+     "reason": "Large speculators are net long 17,512 contracts (21 Dec 2026, +12,688 on the week), more bullish than in 57% of weeks over the past 3 years. Not extreme, so it does not count either way.",
      "cot": {
-      "date": "2026-12-16",
-      "net": 4824,
-      "chg": -9954,
-      "pct": 51,
-      "weeks": 157
+      "date": "2026-12-21",
+      "net": 17512,
+      "chg": 12688,
+      "pct": 57,
+      "weeks": 158
      }
     }
    ],
@@ -656,13 +656,13 @@
     ],
     [
      "Speculators (COT)",
-     "net long 4,824",
-     "51th percentile, 16 Dec 2026"
+     "net long 17,512",
+     "57th percentile, 21 Dec 2026"
     ]
    ],
    "price": {
-    "perUSD": 161.68,
-    "date": "2026-12-22"
+    "perUSD": 161.76,
+    "date": "2026-12-23"
    }
   },
   "CAD": {
@@ -735,14 +735,14 @@
      "k": "cot",
      "score": 0,
      "by": "formula",
-     "asOf": "2026-12-16",
-     "reason": "Large speculators are net short 126,089 contracts (16 Dec 2026, −4,041 on the week), more bearish than in 67% of weeks over the past 3 years. Not extreme, so it does not count either way.",
+     "asOf": "2026-12-21",
+     "reason": "Large speculators are net short 138,684 contracts (21 Dec 2026, −12,595 on the week), more bearish than in 73% of weeks over the past 3 years. Not extreme, so it does not count either way.",
      "cot": {
-      "date": "2026-12-16",
-      "net": -126089,
-      "chg": -4041,
-      "pct": 33,
-      "weeks": 157
+      "date": "2026-12-21",
+      "net": -138684,
+      "chg": -12595,
+      "pct": 27,
+      "weeks": 158
      }
     }
    ],
@@ -774,13 +774,13 @@
     ],
     [
      "Speculators (COT)",
-     "net short 126,089",
-     "33th percentile, 16 Dec 2026"
+     "net short 138,684",
+     "27th percentile, 21 Dec 2026"
     ]
    ],
    "price": {
-    "perUSD": 1.4355,
-    "date": "2026-12-22"
+    "perUSD": 1.4381,
+    "date": "2026-12-23"
    }
   },
   "AUD": {
@@ -807,7 +807,7 @@
     "targetLabel": "2 to 3%",
     "real": 1.1
    },
-   "score": -5,
+   "score": -2,
    "bias": 0,
    "factors": [
     {
@@ -851,16 +851,16 @@
     },
     {
      "k": "cot",
-     "score": 1,
+     "score": 2,
      "by": "formula",
-     "asOf": "2026-12-16",
-     "reason": "Large speculators are net short 88,451 contracts (16 Dec 2026, −9,489 on the week), more bearish than in 88% of weeks over the past 3 years. Stretched to the bearish side, which leaves room for a rebound.",
+     "asOf": "2026-12-21",
+     "reason": "Large speculators are net short 99,527 contracts (21 Dec 2026, −11,076 on the week), more bearish than in 92% of weeks over the past 3 years. Stretched to the bearish side, which leaves room for a rebound.",
      "cot": {
-      "date": "2026-12-16",
-      "net": -88451,
-      "chg": -9489,
-      "pct": 12,
-      "weeks": 157
+      "date": "2026-12-21",
+      "net": -99527,
+      "chg": -11076,
+      "pct": 8,
+      "weeks": 158
      }
     }
    ],
@@ -892,13 +892,13 @@
     ],
     [
      "Speculators (COT)",
-     "net short 88,451",
-     "12th percentile, 16 Dec 2026"
+     "net short 99,527",
+     "8th percentile, 21 Dec 2026"
     ]
    ],
    "price": {
-    "perUSD": 1.5396,
-    "date": "2026-12-22"
+    "perUSD": 1.5393,
+    "date": "2026-12-23"
    }
   },
   "NZD": {
@@ -971,14 +971,14 @@
      "k": "cot",
      "score": 0,
      "by": "formula",
-     "asOf": "2026-12-16",
-     "reason": "Large speculators are net short 45,911 contracts (16 Dec 2026, +362 on the week), more bearish than in 75% of weeks over the past 3 years. Not extreme, so it does not count either way.",
+     "asOf": "2026-12-21",
+     "reason": "Large speculators are net short 45,021 contracts (21 Dec 2026, +890 on the week), more bearish than in 73% of weeks over the past 3 years. Not extreme, so it does not count either way.",
      "cot": {
-      "date": "2026-12-16",
-      "net": -45911,
-      "chg": 362,
-      "pct": 25,
-      "weeks": 157
+      "date": "2026-12-21",
+      "net": -45021,
+      "chg": 890,
+      "pct": 27,
+      "weeks": 158
      }
     }
    ],
@@ -1005,13 +1005,13 @@
     ],
     [
      "Speculators (COT)",
-     "net short 45,911",
-     "25th percentile, 16 Dec 2026"
+     "net short 45,021",
+     "27th percentile, 21 Dec 2026"
     ]
    ],
    "price": {
-    "perUSD": 1.8587,
-    "date": "2026-12-22"
+    "perUSD": 1.8608,
+    "date": "2026-12-23"
    }
   },
   "CHF": {
@@ -1084,14 +1084,14 @@
      "k": "cot",
      "score": 0,
      "by": "formula",
-     "asOf": "2026-12-16",
-     "reason": "Large speculators are net short 20,840 contracts (16 Dec 2026, +2,868 on the week), more bullish than in 84% of weeks over the past 3 years. Not extreme, so it does not count either way.",
+     "asOf": "2026-12-21",
+     "reason": "Large speculators are net short 21,578 contracts (21 Dec 2026, −738 on the week), more bullish than in 82% of weeks over the past 3 years. Not extreme, so it does not count either way.",
      "cot": {
-      "date": "2026-12-16",
-      "net": -20840,
-      "chg": 2868,
-      "pct": 84,
-      "weeks": 157
+      "date": "2026-12-21",
+      "net": -21578,
+      "chg": -738,
+      "pct": 82,
+      "weeks": 158
      }
     }
    ],
@@ -1118,13 +1118,13 @@
     ],
     [
      "Speculators (COT)",
-     "net short 20,840",
-     "84th percentile, 16 Dec 2026"
+     "net short 21,578",
+     "82th percentile, 21 Dec 2026"
     ]
    ],
    "price": {
-    "perUSD": 0.86501,
-    "date": "2026-12-22"
+    "perUSD": 0.86617,
+    "date": "2026-12-23"
    }
   },
   "SEK": {
@@ -1223,8 +1223,8 @@
     ]
    ],
    "price": {
-    "perUSD": 10.529,
-    "date": "2026-12-22"
+    "perUSD": 10.5109,
+    "date": "2026-12-23"
    }
   },
   "NOK": {
@@ -1323,8 +1323,8 @@
     ]
    ],
    "price": {
-    "perUSD": 9.9242,
-    "date": "2026-12-22"
+    "perUSD": 9.9504,
+    "date": "2026-12-23"
    }
   }
  },
@@ -1337,17 +1337,17 @@
    "l": -1,
    "drv": "GBP ahead on real rate",
    "note": "",
-   "price": 0.83609
+   "price": 0.8367
   },
   {
    "p": "EUR/AUD",
    "b": "EUR",
    "q": "AUD",
-   "g": 21,
+   "g": 18,
    "l": 1,
    "drv": "EUR ahead on policy direction",
    "note": "",
-   "price": 1.64584
+   "price": 1.64367
   },
   {
    "p": "EUR/NZD",
@@ -1357,7 +1357,7 @@
    "l": 1,
    "drv": "EUR ahead on policy direction",
    "note": "",
-   "price": 1.98696
+   "price": 1.98697
   },
   {
    "p": "EUR/USD",
@@ -1367,7 +1367,7 @@
    "l": -1,
    "drv": "USD ahead on real rate",
    "note": "The ECB leadership change in February adds event risk.",
-   "price": 1.069
+   "price": 1.06781
   },
   {
    "p": "EUR/CAD",
@@ -1377,7 +1377,7 @@
    "l": 0,
    "drv": "CAD ahead on risk and geopolitics",
    "note": "",
-   "price": 1.53456
+   "price": 1.53561
   },
   {
    "p": "EUR/CHF",
@@ -1387,7 +1387,7 @@
    "l": 0,
    "drv": "EUR ahead on policy direction",
    "note": "",
-   "price": 0.924699
+   "price": 0.924901
   },
   {
    "p": "EUR/NOK",
@@ -1397,7 +1397,7 @@
    "l": 0,
    "drv": "NOK ahead on real rate",
    "note": "",
-   "price": 10.609
+   "price": 10.6251
   },
   {
    "p": "EUR/SEK",
@@ -1407,7 +1407,7 @@
    "l": 0,
    "drv": "SEK ahead on growth",
    "note": "",
-   "price": 11.2555
+   "price": 11.2236
   },
   {
    "p": "EUR/JPY",
@@ -1417,17 +1417,17 @@
    "l": 1,
    "drv": "EUR ahead on real rate",
    "note": "",
-   "price": 172.837
+   "price": 172.728
   },
   {
    "p": "GBP/AUD",
    "b": "GBP",
    "q": "AUD",
-   "g": 39,
+   "g": 36,
    "l": 1,
    "drv": "GBP ahead on policy direction",
    "note": "",
-   "price": 1.9685
+   "price": 1.96447
   },
   {
    "p": "GBP/NZD",
@@ -1437,7 +1437,7 @@
    "l": 2,
    "drv": "GBP ahead on real rate",
    "note": "",
-   "price": 2.37649
+   "price": 2.37477
   },
   {
    "p": "GBP/USD",
@@ -1447,7 +1447,7 @@
    "l": -1,
    "drv": "USD ahead on risk and geopolitics",
    "note": "",
-   "price": 1.27858
+   "price": 1.27621
   },
   {
    "p": "GBP/CAD",
@@ -1457,7 +1457,7 @@
    "l": 1,
    "drv": "GBP ahead on jobs",
    "note": "",
-   "price": 1.8354
+   "price": 1.83532
   },
   {
    "p": "GBP/CHF",
@@ -1467,7 +1467,7 @@
    "l": 1,
    "drv": "GBP ahead on real rate",
    "note": "",
-   "price": 1.10598
+   "price": 1.10541
   },
   {
    "p": "GBP/NOK",
@@ -1477,7 +1477,7 @@
    "l": 1,
    "drv": "GBP ahead on jobs",
    "note": "",
-   "price": 12.6888
+   "price": 12.6988
   },
   {
    "p": "GBP/SEK",
@@ -1487,7 +1487,7 @@
    "l": 1,
    "drv": "GBP ahead on real rate",
    "note": "",
-   "price": 13.4621
+   "price": 13.4141
   },
   {
    "p": "GBP/JPY",
@@ -1497,77 +1497,77 @@
    "l": 1,
    "drv": "GBP ahead on real rate",
    "note": "",
-   "price": 206.72
+   "price": 206.44
   },
   {
    "p": "AUD/NZD",
    "b": "AUD",
    "q": "NZD",
-   "g": 16,
+   "g": 19,
    "l": 1,
    "drv": "AUD ahead on real rate",
    "note": "Both banks decide on 8 and 9 Dec.",
-   "price": 1.20726
+   "price": 1.20886
   },
   {
    "p": "AUD/USD",
    "b": "AUD",
    "q": "USD",
-   "g": -58,
+   "g": -55,
    "l": -2,
    "drv": "USD ahead on policy direction",
    "note": "",
-   "price": 0.649519
+   "price": 0.649646
   },
   {
    "p": "AUD/CAD",
    "b": "AUD",
    "q": "CAD",
-   "g": -7,
+   "g": -4,
    "l": 0,
    "drv": "CAD ahead on policy direction",
    "note": "",
-   "price": 0.932385
+   "price": 0.934256
   },
   {
    "p": "AUD/CHF",
    "b": "AUD",
    "q": "CHF",
-   "g": -8,
+   "g": -5,
    "l": 0,
    "drv": "AUD ahead on real rate",
    "note": "",
-   "price": 0.561841
+   "price": 0.562704
   },
   {
    "p": "AUD/NOK",
    "b": "AUD",
    "q": "NOK",
-   "g": -21,
+   "g": -18,
    "l": -1,
    "drv": "NOK ahead on policy direction",
    "note": "",
-   "price": 6.44596
+   "price": 6.46424
   },
   {
    "p": "AUD/SEK",
    "b": "AUD",
    "q": "SEK",
-   "g": -10,
+   "g": -7,
    "l": 0,
    "drv": "SEK ahead on policy direction",
    "note": "",
-   "price": 6.83879
+   "price": 6.82836
   },
   {
    "p": "AUD/JPY",
    "b": "AUD",
    "q": "JPY",
-   "g": -2,
+   "g": 1,
    "l": 0,
    "drv": "AUD ahead on real rate",
    "note": "",
-   "price": 105.014
+   "price": 105.087
   },
   {
    "p": "NZD/USD",
@@ -1577,7 +1577,7 @@
    "l": -2,
    "drv": "USD ahead on real rate",
    "note": "New Zealand election campaign under way.",
-   "price": 0.53801
+   "price": 0.537403
   },
   {
    "p": "NZD/CAD",
@@ -1587,7 +1587,7 @@
    "l": -1,
    "drv": "CAD ahead on real rate",
    "note": "",
-   "price": 0.772314
+   "price": 0.77284
   },
   {
    "p": "NZD/CHF",
@@ -1597,7 +1597,7 @@
    "l": -1,
    "drv": "CHF ahead on growth",
    "note": "",
-   "price": 0.465384
+   "price": 0.465483
   },
   {
    "p": "NZD/NOK",
@@ -1607,7 +1607,7 @@
    "l": -1,
    "drv": "NOK ahead on real rate",
    "note": "",
-   "price": 5.33932
+   "price": 5.34738
   },
   {
    "p": "NZD/SEK",
@@ -1617,7 +1617,7 @@
    "l": -1,
    "drv": "SEK ahead on growth",
    "note": "",
-   "price": 5.66471
+   "price": 5.64859
   },
   {
    "p": "NZD/JPY",
@@ -1627,7 +1627,7 @@
    "l": -1,
    "drv": "JPY ahead on policy direction",
    "note": "",
-   "price": 86.9855
+   "price": 86.9304
   },
   {
    "p": "USD/CAD",
@@ -1637,7 +1637,7 @@
    "l": 2,
    "drv": "USD ahead on growth",
    "note": "",
-   "price": 1.4355
+   "price": 1.4381
   },
   {
    "p": "USD/CHF",
@@ -1647,7 +1647,7 @@
    "l": 2,
    "drv": "USD ahead on real rate",
    "note": "",
-   "price": 0.86501
+   "price": 0.86617
   },
   {
    "p": "USD/NOK",
@@ -1657,7 +1657,7 @@
    "l": 1,
    "drv": "USD ahead on jobs",
    "note": "",
-   "price": 9.9242
+   "price": 9.9504
   },
   {
    "p": "USD/SEK",
@@ -1667,7 +1667,7 @@
    "l": 2,
    "drv": "USD ahead on real rate",
    "note": "",
-   "price": 10.529
+   "price": 10.5109
   },
   {
    "p": "USD/JPY",
@@ -1677,7 +1677,7 @@
    "l": 2,
    "drv": "USD ahead on real rate",
    "note": "Near 157: Japan has stepped in to buy yen near these levels before.",
-   "price": 161.68
+   "price": 161.76
   },
   {
    "p": "CAD/CHF",
@@ -1687,7 +1687,7 @@
    "l": 0,
    "drv": "CAD ahead on policy direction",
    "note": "",
-   "price": 0.602584
+   "price": 0.602302
   },
   {
    "p": "CAD/NOK",
@@ -1697,7 +1697,7 @@
    "l": 0,
    "drv": "CAD ahead on policy direction",
    "note": "",
-   "price": 6.91341
+   "price": 6.91913
   },
   {
    "p": "CAD/SEK",
@@ -1707,7 +1707,7 @@
    "l": 0,
    "drv": "SEK ahead on growth",
    "note": "",
-   "price": 7.33473
+   "price": 7.30888
   },
   {
    "p": "CAD/JPY",
@@ -1717,7 +1717,7 @@
    "l": 0,
    "drv": "JPY ahead on jobs",
    "note": "",
-   "price": 112.63
+   "price": 112.482
   },
   {
    "p": "CHF/NOK",
@@ -1727,7 +1727,7 @@
    "l": 0,
    "drv": "NOK ahead on real rate",
    "note": "",
-   "price": 11.4729
+   "price": 11.4878
   },
   {
    "p": "CHF/SEK",
@@ -1737,7 +1737,7 @@
    "l": 0,
    "drv": "SEK ahead on policy direction",
    "note": "",
-   "price": 12.1721
+   "price": 12.1349
   },
   {
    "p": "CHF/JPY",
@@ -1747,7 +1747,7 @@
    "l": 0,
    "drv": "JPY ahead on policy direction",
    "note": "",
-   "price": 186.911
+   "price": 186.753
   },
   {
    "p": "NOK/SEK",
@@ -1757,7 +1757,7 @@
    "l": 0,
    "drv": "NOK ahead on real rate",
    "note": "",
-   "price": 1.06094
+   "price": 1.05633
   },
   {
    "p": "NOK/JPY",
@@ -1767,7 +1767,7 @@
    "l": 1,
    "drv": "NOK ahead on real rate",
    "note": "",
-   "price": 16.2915
+   "price": 16.2566
   },
   {
    "p": "SEK/JPY",
@@ -1777,7 +1777,7 @@
    "l": 0,
    "drv": "SEK ahead on real rate",
    "note": "",
-   "price": 15.3557
+   "price": 15.3897
   }
  ],
  "indices": {
@@ -1786,7 +1786,7 @@
    "contract": "NQ futures",
    "home": "USD",
    "kind": "index",
-   "score": 10,
+   "score": 7,
    "bias": 0,
    "defs": [
     {
@@ -1889,25 +1889,25 @@
     },
     {
      "k": "cot",
-     "score": 0,
+     "score": -1,
      "by": "formula",
-     "asOf": "2026-12-16",
-     "reason": "Large speculators are net long 22,343 contracts (16 Dec 2026, +4,912 on the week), more bullish than in 57% of weeks over the past 3 years. Not extreme, so it does not count either way.",
+     "asOf": "2026-12-21",
+     "reason": "Large speculators are net long 41,209 contracts (21 Dec 2026, +18,866 on the week), more bullish than in 88% of weeks over the past 3 years. Stretched to the bullish side, which leaves room for a pullback.",
      "cot": {
-      "date": "2026-12-16",
-      "net": 22343,
-      "chg": 4912,
-      "pct": 57,
-      "weeks": 157
+      "date": "2026-12-21",
+      "net": 41209,
+      "chg": 18866,
+      "pct": 88,
+      "weeks": 158
      }
     }
    ],
    "cot": {
-    "date": "2026-12-16",
-    "net": 22343,
-    "chg": 4912,
-    "pct": 57,
-    "weeks": 157
+    "date": "2026-12-21",
+    "net": 41209,
+    "chg": 18866,
+    "pct": 88,
+    "weeks": 158
    }
   },
   "ES": {
@@ -2020,23 +2020,23 @@
      "k": "cot",
      "score": 0,
      "by": "formula",
-     "asOf": "2026-12-16",
-     "reason": "Large speculators are net short 46,234 contracts (16 Dec 2026, −8,649 on the week), more bullish than in 71% of weeks over the past 3 years. Not extreme, so it does not count either way.",
+     "asOf": "2026-12-21",
+     "reason": "Large speculators are net short 112,151 contracts (21 Dec 2026, −65,917 on the week), more bearish than in 58% of weeks over the past 3 years. Not extreme, so it does not count either way.",
      "cot": {
-      "date": "2026-12-16",
-      "net": -46234,
-      "chg": -8649,
-      "pct": 71,
-      "weeks": 157
+      "date": "2026-12-21",
+      "net": -112151,
+      "chg": -65917,
+      "pct": 42,
+      "weeks": 158
      }
     }
    ],
    "cot": {
-    "date": "2026-12-16",
-    "net": -46234,
-    "chg": -8649,
-    "pct": 71,
-    "weeks": 157
+    "date": "2026-12-21",
+    "net": -112151,
+    "chg": -65917,
+    "pct": 42,
+    "weeks": 158
    }
   },
   "RTY": {
@@ -2149,23 +2149,23 @@
      "k": "cot",
      "score": 0,
      "by": "formula",
-     "asOf": "2026-12-16",
-     "reason": "Large speculators are net short 17,046 contracts (16 Dec 2026, +8,305 on the week), more bullish than in 57% of weeks over the past 3 years. Not extreme, so it does not count either way.",
+     "asOf": "2026-12-21",
+     "reason": "Large speculators are net short 51,252 contracts (21 Dec 2026, −34,206 on the week), more bearish than in 79% of weeks over the past 3 years. Not extreme, so it does not count either way.",
      "cot": {
-      "date": "2026-12-16",
-      "net": -17046,
-      "chg": 8305,
-      "pct": 57,
-      "weeks": 157
+      "date": "2026-12-21",
+      "net": -51252,
+      "chg": -34206,
+      "pct": 21,
+      "weeks": 158
      }
     }
    ],
    "cot": {
-    "date": "2026-12-16",
-    "net": -17046,
-    "chg": 8305,
-    "pct": 57,
-    "weeks": 157
+    "date": "2026-12-21",
+    "net": -51252,
+    "chg": -34206,
+    "pct": 21,
+    "weeks": 158
    }
   },
   "US30": {
@@ -2278,23 +2278,23 @@
      "k": "cot",
      "score": 0,
      "by": "formula",
-     "asOf": "2026-12-16",
-     "reason": "Large speculators are net long 2,631 contracts (16 Dec 2026, +478 on the week), more bearish than in 59% of weeks over the past 3 years. Not extreme, so it does not count either way.",
+     "asOf": "2026-12-21",
+     "reason": "Large speculators are net long 400 contracts (21 Dec 2026, −2,231 on the week), more bearish than in 71% of weeks over the past 3 years. Not extreme, so it does not count either way.",
      "cot": {
-      "date": "2026-12-16",
-      "net": 2631,
-      "chg": 478,
-      "pct": 41,
-      "weeks": 157
+      "date": "2026-12-21",
+      "net": 400,
+      "chg": -2231,
+      "pct": 29,
+      "weeks": 158
      }
     }
    ],
    "cot": {
-    "date": "2026-12-16",
-    "net": 2631,
-    "chg": 478,
-    "pct": 41,
-    "weeks": 157
+    "date": "2026-12-21",
+    "net": 400,
+    "chg": -2231,
+    "pct": 29,
+    "weeks": 158
    }
   },
   "GER40": {
@@ -2522,23 +2522,23 @@
      "k": "cot",
      "score": 0,
      "by": "formula",
-     "asOf": "2026-12-16",
-     "reason": "Large speculators are net long 2,603 contracts (16 Dec 2026, −564 on the week), more bearish than in 78% of weeks over the past 3 years. Not extreme, so it does not count either way.",
+     "asOf": "2026-12-21",
+     "reason": "Large speculators are net long 2,473 contracts (21 Dec 2026, −130 on the week), more bearish than in 80% of weeks over the past 3 years. Not extreme, so it does not count either way.",
      "cot": {
-      "date": "2026-12-16",
-      "net": 2603,
-      "chg": -564,
-      "pct": 22,
-      "weeks": 157
+      "date": "2026-12-21",
+      "net": 2473,
+      "chg": -130,
+      "pct": 20,
+      "weeks": 158
      }
     }
    ],
    "cot": {
-    "date": "2026-12-16",
-    "net": 2603,
-    "chg": -564,
-    "pct": 22,
-    "weeks": 157
+    "date": "2026-12-21",
+    "net": 2473,
+    "chg": -130,
+    "pct": 20,
+    "weeks": 158
    }
   },
   "XAUUSD": {
@@ -2638,23 +2638,23 @@
      "k": "cot",
      "score": 0,
      "by": "formula",
-     "asOf": "2026-12-16",
-     "reason": "Large speculators are net long 168,557 contracts (16 Dec 2026, +844 on the week), more bearish than in 81% of weeks over the past 3 years. Not extreme, so it does not count either way.",
+     "asOf": "2026-12-21",
+     "reason": "Large speculators are net long 169,813 contracts (21 Dec 2026, +1,256 on the week), more bearish than in 80% of weeks over the past 3 years. Not extreme, so it does not count either way.",
      "cot": {
-      "date": "2026-12-16",
-      "net": 168557,
-      "chg": 844,
-      "pct": 19,
-      "weeks": 157
+      "date": "2026-12-21",
+      "net": 169813,
+      "chg": 1256,
+      "pct": 20,
+      "weeks": 158
      }
     }
    ],
    "cot": {
-    "date": "2026-12-16",
-    "net": 168557,
-    "chg": 844,
-    "pct": 19,
-    "weeks": 157
+    "date": "2026-12-21",
+    "net": 169813,
+    "chg": 1256,
+    "pct": 20,
+    "weeks": 158
    }
   },
   "XAGUSD": {
@@ -2754,23 +2754,23 @@
      "k": "cot",
      "score": 2,
      "by": "formula",
-     "asOf": "2026-12-16",
-     "reason": "Large speculators are net long 13,527 contracts (16 Dec 2026, −378 on the week), more bearish than in 99% of weeks over the past 3 years. Stretched to the bearish side, which leaves room for a rebound.",
+     "asOf": "2026-12-21",
+     "reason": "Large speculators are net long 11,837 contracts (21 Dec 2026, −1,690 on the week), more bearish than in 100% of weeks over the past 3 years. Stretched to the bearish side, which leaves room for a rebound.",
      "cot": {
-      "date": "2026-12-16",
-      "net": 13527,
-      "chg": -378,
-      "pct": 1,
-      "weeks": 157
+      "date": "2026-12-21",
+      "net": 11837,
+      "chg": -1690,
+      "pct": 0,
+      "weeks": 158
      }
     }
    ],
    "cot": {
-    "date": "2026-12-16",
-    "net": 13527,
-    "chg": -378,
-    "pct": 1,
-    "weeks": 157
+    "date": "2026-12-21",
+    "net": 11837,
+    "chg": -1690,
+    "pct": 0,
+    "weeks": 158
    }
   },
   "BTCUSD": {
@@ -2870,23 +2870,23 @@
      "k": "cot",
      "score": 0,
      "by": "formula",
-     "asOf": "2026-12-16",
-     "reason": "Large speculators are net short 1,075 contracts (16 Dec 2026, −1,311 on the week), more bearish than in 75% of weeks over the past 3 years. Not extreme, so it does not count either way.",
+     "asOf": "2026-12-21",
+     "reason": "Large speculators are net long 739 contracts (21 Dec 2026, +1,814 on the week), more bullish than in 67% of weeks over the past 3 years. Not extreme, so it does not count either way.",
      "cot": {
-      "date": "2026-12-16",
-      "net": -1075,
-      "chg": -1311,
-      "pct": 25,
-      "weeks": 157
+      "date": "2026-12-21",
+      "net": 739,
+      "chg": 1814,
+      "pct": 67,
+      "weeks": 158
      }
     }
    ],
    "cot": {
-    "date": "2026-12-16",
-    "net": -1075,
-    "chg": -1311,
-    "pct": 25,
-    "weeks": 157
+    "date": "2026-12-21",
+    "net": 739,
+    "chg": 1814,
+    "pct": 67,
+    "weeks": 158
    }
   }
  },

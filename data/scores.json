@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-25T12:29:05.913Z",
- "date": "2026-12-25",
+ "updated": "2026-12-26T11:50:32.146Z",
+ "date": "2026-12-26",
  "status": {
   "sources": {
    "BIS policy rates (all 10)": "error: HTTP 503",
@@ -11,7 +11,7 @@
    "Canada CPI-trim and CPI-median (Bank of Canada)": "ok",
    "Australia trimmed mean (RBA)": "ok",
    "Swiss core CPI (SNB)": "ok",
-   "Sweden CPIF (Statistics Sweden)": "ok",
+   "Sweden CPIF (Statistics Sweden)": "error: HTTP 500",
    "Norway CPI-ATE (Statistics Norway)": "ok"
   },
   "fred": "ok",
@@ -21,22 +21,22 @@
    "ok": [
     "Fed",
     "Fed speeches",
+    "RBA",
     "BoE",
     "BoC speeches",
     "BoC",
-    "BoJ",
-    "BoE speeches",
-    "RBNZ",
     "ECB",
-    "investingLive",
-    "RBA",
-    "Norges Bank",
+    "BoE speeches",
+    "BoJ",
     "Riksbank",
+    "RBNZ",
+    "Norges Bank",
+    "investingLive",
     "Action Forex",
     "SNB"
    ],
    "failed": [],
-   "items": 69
+   "items": 63
   },
   "statements": "read in full: CAD (Bank of Canada raises the policy rate by 25 basis points to )",
   "ai": "ok: 0 of 19 assets judged"

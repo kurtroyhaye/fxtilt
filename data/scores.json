@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-26T11:50:32.146Z",
- "date": "2026-12-26",
+ "updated": "2026-12-27T11:57:16.447Z",
+ "date": "2026-12-27",
  "status": {
   "sources": {
    "BIS policy rates (all 10)": "error: HTTP 503",
@@ -11,7 +11,7 @@
    "Canada CPI-trim and CPI-median (Bank of Canada)": "ok",
    "Australia trimmed mean (RBA)": "ok",
    "Swiss core CPI (SNB)": "ok",
-   "Sweden CPIF (Statistics Sweden)": "error: HTTP 500",
+   "Sweden CPIF (Statistics Sweden)": "ok",
    "Norway CPI-ATE (Statistics Norway)": "ok"
   },
   "fred": "ok",
@@ -19,24 +19,24 @@
   "fx": "ok",
   "feeds": {
    "ok": [
-    "Fed",
     "Fed speeches",
+    "Fed",
     "RBA",
     "BoE",
+    "BoE speeches",
     "BoC speeches",
     "BoC",
-    "ECB",
-    "BoE speeches",
     "BoJ",
-    "Riksbank",
-    "RBNZ",
+    "ECB",
     "Norges Bank",
+    "RBNZ",
     "investingLive",
-    "Action Forex",
-    "SNB"
+    "Riksbank",
+    "SNB",
+    "Action Forex"
    ],
    "failed": [],
-   "items": 63
+   "items": 56
   },
   "statements": "read in full: CAD (Bank of Canada raises the policy rate by 25 basis points to )",
   "ai": "ok: 0 of 19 assets judged"
@@ -258,7 +258,7 @@
       "net": 18371,
       "chg": 754,
       "pct": 94,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -378,7 +378,7 @@
       "net": -83079,
       "chg": -2785,
       "pct": 6,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -495,13 +495,13 @@
      "score": 0,
      "by": "formula",
      "asOf": "2026-12-21",
-     "reason": "Large speculators are net short 20,938 contracts (21 Dec 2026, −10,833 on the week), more bearish than in 59% of weeks over the past 3 years. Not extreme, so it does not count either way.",
+     "reason": "Large speculators are net short 20,938 contracts (21 Dec 2026, −10,833 on the week), more bearish than in 58% of weeks over the past 3 years. Not extreme, so it does not count either way.",
      "cot": {
       "date": "2026-12-21",
       "net": -20938,
       "chg": -10833,
-      "pct": 41,
-      "weeks": 158
+      "pct": 42,
+      "weeks": 157
      }
     }
    ],
@@ -534,7 +534,7 @@
     [
      "Speculators (COT)",
      "net short 20,938",
-     "41th percentile, 21 Dec 2026"
+     "42th percentile, 21 Dec 2026"
     ]
    ],
    "price": {
@@ -613,13 +613,13 @@
      "score": 0,
      "by": "formula",
      "asOf": "2026-12-21",
-     "reason": "Large speculators are net long 17,512 contracts (21 Dec 2026, +12,688 on the week), more bullish than in 57% of weeks over the past 3 years. Not extreme, so it does not count either way.",
+     "reason": "Large speculators are net long 17,512 contracts (21 Dec 2026, +12,688 on the week), more bullish than in 56% of weeks over the past 3 years. Not extreme, so it does not count either way.",
      "cot": {
       "date": "2026-12-21",
       "net": 17512,
       "chg": 12688,
-      "pct": 57,
-      "weeks": 158
+      "pct": 56,
+      "weeks": 157
      }
     }
    ],
@@ -657,7 +657,7 @@
     [
      "Speculators (COT)",
      "net long 17,512",
-     "57th percentile, 21 Dec 2026"
+     "56th percentile, 21 Dec 2026"
     ]
    ],
    "price": {
@@ -742,7 +742,7 @@
       "net": -138684,
       "chg": -12595,
       "pct": 27,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -860,7 +860,7 @@
       "net": -99527,
       "chg": -11076,
       "pct": 8,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -978,7 +978,7 @@
       "net": -45021,
       "chg": 890,
       "pct": 27,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -1091,7 +1091,7 @@
       "net": -21578,
       "chg": -738,
       "pct": 82,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -1898,7 +1898,7 @@
       "net": 41209,
       "chg": 18866,
       "pct": 88,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -1907,7 +1907,7 @@
     "net": 41209,
     "chg": 18866,
     "pct": 88,
-    "weeks": 158
+    "weeks": 157
    }
   },
   "ES": {
@@ -2027,7 +2027,7 @@
       "net": -112151,
       "chg": -65917,
       "pct": 42,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -2036,7 +2036,7 @@
     "net": -112151,
     "chg": -65917,
     "pct": 42,
-    "weeks": 158
+    "weeks": 157
    }
   },
   "RTY": {
@@ -2156,7 +2156,7 @@
       "net": -51252,
       "chg": -34206,
       "pct": 21,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -2165,7 +2165,7 @@
     "net": -51252,
     "chg": -34206,
     "pct": 21,
-    "weeks": 158
+    "weeks": 157
    }
   },
   "US30": {
@@ -2285,7 +2285,7 @@
       "net": 400,
       "chg": -2231,
       "pct": 29,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -2294,7 +2294,7 @@
     "net": 400,
     "chg": -2231,
     "pct": 29,
-    "weeks": 158
+    "weeks": 157
    }
   },
   "GER40": {
@@ -2529,7 +2529,7 @@
       "net": 2473,
       "chg": -130,
       "pct": 20,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -2538,7 +2538,7 @@
     "net": 2473,
     "chg": -130,
     "pct": 20,
-    "weeks": 158
+    "weeks": 157
    }
   },
   "XAUUSD": {
@@ -2639,13 +2639,13 @@
      "score": 0,
      "by": "formula",
      "asOf": "2026-12-21",
-     "reason": "Large speculators are net long 169,813 contracts (21 Dec 2026, +1,256 on the week), more bearish than in 80% of weeks over the past 3 years. Not extreme, so it does not count either way.",
+     "reason": "Large speculators are net long 169,813 contracts (21 Dec 2026, +1,256 on the week), more bearish than in 79% of weeks over the past 3 years. Not extreme, so it does not count either way.",
      "cot": {
       "date": "2026-12-21",
       "net": 169813,
       "chg": 1256,
-      "pct": 20,
-      "weeks": 158
+      "pct": 21,
+      "weeks": 157
      }
     }
    ],
@@ -2653,8 +2653,8 @@
     "date": "2026-12-21",
     "net": 169813,
     "chg": 1256,
-    "pct": 20,
-    "weeks": 158
+    "pct": 21,
+    "weeks": 157
    }
   },
   "XAGUSD": {
@@ -2761,7 +2761,7 @@
       "net": 11837,
       "chg": -1690,
       "pct": 0,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -2770,7 +2770,7 @@
     "net": 11837,
     "chg": -1690,
     "pct": 0,
-    "weeks": 158
+    "weeks": 157
    }
   },
   "BTCUSD": {
@@ -2877,7 +2877,7 @@
       "net": 739,
       "chg": 1814,
       "pct": 67,
-      "weeks": 158
+      "weeks": 157
      }
     }
    ],
@@ -2886,7 +2886,7 @@
     "net": 739,
     "chg": 1814,
     "pct": 67,
-    "weeks": 158
+    "weeks": 157
    }
   }
  },

@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-27T11:57:16.447Z",
- "date": "2026-12-27",
+ "updated": "2026-12-28T14:41:49.012Z",
+ "date": "2026-12-28",
  "status": {
   "sources": {
    "BIS policy rates (all 10)": "error: HTTP 503",
@@ -19,24 +19,24 @@
   "fx": "ok",
   "feeds": {
    "ok": [
-    "Fed speeches",
     "Fed",
-    "RBA",
-    "BoE",
-    "BoE speeches",
+    "Fed speeches",
     "BoC speeches",
     "BoC",
-    "BoJ",
+    "BoE",
+    "BoE speeches",
+    "RBA",
     "ECB",
+    "BoJ",
     "Norges Bank",
-    "RBNZ",
     "investingLive",
     "Riksbank",
-    "SNB",
-    "Action Forex"
+    "RBNZ",
+    "Action Forex",
+    "SNB"
    ],
    "failed": [],
-   "items": 56
+   "items": 53
   },
   "statements": "read in full: CAD (Bank of Canada raises the policy rate by 25 basis points to )",
   "ai": "ok: 0 of 19 assets judged"
